@@ -123,7 +123,7 @@ function Index() {
             <span className="text-xl font-extrabold text-primary">RevuTap</span>
             <p className="mt-1 text-sm text-muted-foreground">© 2026 RevuTap. All rights reserved.</p>
           </div>
-          <a href="mailto:hello@revutap.com" className="inline-flex items-center gap-2 font-medium transition-colors hover:text-primary"><Mail className="h-4 w-4" /> hello@revutap.com</a>
+          <a href="mailto:revutapkk@gmail.com" className="inline-flex items-center gap-2 font-medium transition-colors hover:text-primary"><Mail className="h-4 w-4" /> revutapkk@gmail.com</a>
           <div className="flex gap-3">
             {[Instagram, Facebook, Linkedin].map((Icon, i) => (
               <a key={i} href="#" aria-label="Social link" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:border-primary hover:text-primary"><Icon className="h-4 w-4" /></a>
@@ -147,7 +147,7 @@ function PriceCard({ name, price, tagline, features, cta, featured }: { name: st
           <li key={f} className="flex items-center gap-3"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-primary"><Check className="h-3.5 w-3.5" /></span>{f}</li>
         ))}
       </ul>
-      <a href="mailto:hello@revutap.com" className={`mt-10 w-full ${featured ? btnPrimary : btnSecondary}`}>{cta}</a>
+      <a href="mailto:revutapkk@gmail.com" className={`mt-10 w-full ${featured ? btnPrimary : btnSecondary}`}>{cta}</a>
     </div>
   );
 }
