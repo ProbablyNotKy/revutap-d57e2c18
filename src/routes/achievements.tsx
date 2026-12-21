@@ -173,8 +173,8 @@ function AchievementsPage() {
         </div>
         <h3 className="mt-10 text-lg font-bold">Our customers at the booth</h3>
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          {boothCustomerPhotos.length} customers and groups who bought from us on the day, from our
-          Instagram thank-you posts. Click a photo to open the post.
+          Some of the customers who visited our booth on the day, from our Instagram thank-you
+          posts. Click a photo to open the post.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-3 md:grid-cols-5 lg:grid-cols-7">
           {boothCustomerPhotos.map((p, i) => (
