@@ -138,12 +138,6 @@ function AchievementsPage() {
             ],
           ]}
         />
-        <div className="mt-6">
-          <Todo>
-            Before and after Google review counts for at least one client. This is the strongest
-            proof RevuTAP works.
-          </Todo>
-        </div>
       </Section>
 
       <Section

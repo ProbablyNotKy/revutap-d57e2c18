@@ -95,7 +95,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
 4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even calculator starts at RM52.95 and can be changed for demos.
 5. eUsahawan portal screenshot for every member.
-6. Customer feedback form results and client testimonials; before and after Google review counts for at least one client. The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
+6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
 7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
