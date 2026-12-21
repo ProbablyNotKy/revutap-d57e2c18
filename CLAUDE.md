@@ -92,11 +92,11 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
-3. Confirm Instagram post count, total interactions on both platforms and insight screenshots. Public follower counts and TikTok post count added.
+3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
 4. Financial figures still missing: fixed costs (for the break-even point). Sales and financial charts use recorded receipts and costs. The break-even calculator accepts a temporary value.
 5. eUsahawan portal screenshot for every member.
-6. Customer feedback results and client testimonials; before and after Google review counts for at least one client.
-7. Campaign and booth posts linked. Add booth photos and a redacted WhatsApp outreach example.
+6. Customer feedback form results and client testimonials; before and after Google review counts for at least one client. The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
+7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
 10. Check the drafted vision, mission, objectives, BMC and problems list against what the team actually submitted.
