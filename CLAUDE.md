@@ -62,7 +62,7 @@ This repository is the team's **report website**. It started as a one-page sales
 | `/` | `src/routes/index.tsx` | Cinematic teaser video, practicum, industry, product overview, problem and solution |
 | `/team` | `src/routes/team/index.tsx` | Who is in the company, management of group tasks, timeline |
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
-| `/product` | `src/routes/product.tsx` | Interactive 3D stand (`src/components/site/Stand3D.tsx`, three.js, lazy-loaded), product, uniqueness comparison, how it works, pricing, Business Model Canvas |
+| `/product` | `src/routes/product.tsx` | Dark full-screen hero with the interactive 3D stand (`ProductHero.tsx` + `Stand3D.tsx`, three.js, lazy-loaded), product, uniqueness comparison, how it works, pricing, Business Model Canvas |
 | `/marketing` | `src/routes/marketing.tsx` | Digital and traditional channels, B2B sales process, teaser, soft-sell and hard-sell content, events |
 | `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table, customer feedback |
 | `/financial` | `src/routes/financial.tsx` | Capital, costing, break-even, sales, expenses, statements, transaction record, eUsahawan screenshots |

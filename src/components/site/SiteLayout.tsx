@@ -36,7 +36,8 @@ const navActiveOverlayClass = "bg-white/15 text-white";
 /** On the home page the header floats over the teaser video until the visitor scrolls past it. */
 function useOverlayHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
+  // Pages that open with a full-screen dark hero.
+  const isHome = pathname === "/" || pathname === "/product";
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!isHome) return;
