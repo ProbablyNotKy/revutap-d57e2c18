@@ -107,14 +107,20 @@ function ProductPage() {
           <ImageSlot label="Product photo: stand on a counter" />
           <img
             src="/product/stand-black.jpg"
+            srcSet="/product/stand-black-480.jpg 480w, /product/stand-black-800.jpg 800w, /product/stand-black-1200.jpg 1200w, /product/stand-black.jpg 1920w"
+            sizes="(min-width: 768px) 33vw, 92vw"
             alt="RevuTAP acrylic stand with the black insert, showing the Google review QR code and tap prompt"
             loading="lazy"
+            decoding="async"
             className="aspect-[4/3] w-full rounded-2xl object-cover"
           />
           <img
             src="/product/stand-white.jpg"
+            srcSet="/product/stand-white-480.jpg 480w, /product/stand-white-800.jpg 800w, /product/stand-white-1200.jpg 1200w, /product/stand-white.jpg 1920w"
+            sizes="(min-width: 768px) 33vw, 92vw"
             alt="RevuTAP acrylic stand with the white insert, showing the Google review QR code and tap prompt"
             loading="lazy"
+            decoding="async"
             className="aspect-[4/3] w-full rounded-2xl object-cover"
           />
         </div>
