@@ -64,7 +64,7 @@ This repository is the team's **report website**. It started as a one-page sales
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
 | `/product` | `src/routes/product.tsx` | Product, uniqueness comparison, how it works, pricing, Business Model Canvas |
 | `/marketing` | `src/routes/marketing.tsx` | Digital and traditional channels, B2B sales process, teaser, soft-sell and hard-sell content, events |
-| `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table and calculator, customer feedback |
+| `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table, customer feedback |
 | `/financial` | `src/routes/financial.tsx` | Capital, costing, break-even, sales, expenses, statements, transaction record, eUsahawan screenshots |
 | `/problems-and-future` | `src/routes/problems-and-future.tsx` | Section 2: problems, solutions, what to do better, future plans |
 | `/appendix` | `src/routes/appendix.tsx` | Transaction documents, social screenshots and insights, postings, feedback, gallery |
@@ -72,7 +72,7 @@ This repository is the team's **report website**. It started as a one-page sales
 Shared pieces:
 - `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links.
 - `src/components/site/report.tsx`: `PageHero`, `Section`, `Card`, `DataTable`, and the placeholder components below.
-- `src/components/site/Engagement.tsx`: engagement table and live calculator.
+- `src/components/site/Engagement.tsx`: engagement table (the live calculator was removed from Achievements at the owner's request).
 - `src/components/site/Bmc.tsx`: Business Model Canvas.
 - `src/content/team.ts`: members and portfolio text. `src/content/social.ts`: followers, posts and total engagement per platform (rates are calculated automatically).
 

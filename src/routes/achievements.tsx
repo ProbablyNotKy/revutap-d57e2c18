@@ -12,11 +12,34 @@ import {
   TBC,
   Todo,
 } from "@/components/site/report";
-import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
+import { EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
 import { boothCustomerPhotos, postsOfType } from "@/content/instagram";
 import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
+
+const expoLessons = [
+  {
+    title: "Best seller by revenue: special squishies",
+    text: "Only 8 sold, but at RM10 each they brought in RM80, the most of any product. Customers were happy to pay more for something that felt special.",
+  },
+  {
+    title: "Best seller by volume: stickers",
+    text: "81 stickers sold in 27 bundles of three for RM1. A cheap, easy buy that got people to stop at the booth.",
+  },
+  {
+    title: "Price to what the customer sees",
+    text: "The ornaments were smaller than we expected, so we cut the price from RM6 to RM3 (mini) and RM4 (standard). We then sold 31 ornaments for RM110.",
+  },
+  {
+    title: "Buy less, test demand first",
+    text: "We bought 292 stickers and sold 81. Next time we would buy a small first batch, watch what sells, and restock only the winners.",
+  },
+  {
+    title: "Small items open the conversation",
+    text: "Cheap impulse items drew students and visitors to the booth, which gave us the chance to explain RevuTAP and show the NFC stand.",
+  },
+];
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({ meta: [{ title: "Achievements — RevuTAP" }] }),
@@ -194,10 +217,13 @@ function AchievementsPage() {
             </a>
           ))}
         </div>
-        <div className="mt-6">
-          <Todo>
-            What we learned on the day (best seller, what customers asked, what we'd change).
-          </Todo>
+        <h3 className="mt-10 text-lg font-bold">What we learned on the day</h3>
+        <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {expoLessons.map((l) => (
+            <Card key={l.title} title={l.title}>
+              {l.text}
+            </Card>
+          ))}
         </div>
       </Section>
 
@@ -251,9 +277,6 @@ function AchievementsPage() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
           <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
-        </div>
-        <div className="mt-8">
-          <EngagementCalculator />
         </div>
       </Section>
 
