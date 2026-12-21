@@ -36,9 +36,16 @@ export function SiteHeader() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
         <Link
           to="/"
-          className="text-2xl font-extrabold tracking-tight text-primary"
+          className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-primary"
           onClick={() => setOpen(false)}
         >
+          <img
+            src="/brand/revutap-logo-96.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10"
+          />
           RevuTap
         </Link>
         <div className="hidden items-center gap-1 xl:flex">
@@ -91,7 +98,16 @@ export function SiteFooter() {
     <footer id="contact" className="border-t border-border py-12">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
         <div className="text-center md:text-left">
-          <span className="text-xl font-extrabold text-primary">RevuTap</span>
+          <span className="flex items-center justify-center gap-2 text-xl font-extrabold text-primary md:justify-start">
+            <img
+              src="/brand/revutap-logo-96.png"
+              alt=""
+              width={48}
+              height={48}
+              className="h-12 w-12"
+            />
+            RevuTap
+          </span>
           <p className="mt-1 text-sm text-muted-foreground">
             Five stars, one tap away. Kota Kinabalu, Sabah.
           </p>

@@ -83,6 +83,13 @@ function Index() {
             height={1200}
             className="w-full rounded-3xl object-cover shadow-elegant"
           />
+          <img
+            src="/brand/revutap-logo-192.png"
+            alt="RevuTap logo: 5 stars, one tap away"
+            width={144}
+            height={144}
+            className="absolute -bottom-6 -left-3 h-24 w-24 md:-bottom-8 md:-left-8 rotate-[-8deg] rounded-full shadow-elegant md:h-36 md:w-36"
+          />
         </div>
       </section>
 
