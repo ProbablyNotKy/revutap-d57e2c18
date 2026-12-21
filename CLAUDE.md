@@ -46,7 +46,7 @@ This repository is the team's **report website**. It started as a one-page sales
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
-- Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks.
+- Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks. Layout note (22 Dec 2026, at the owner's request): the Team page now opens with `TeamHero.tsx` (the member ring); the data still comes only from `src/content/team.ts`, so editing members there updates the ring and the grid together.
 - Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM1,962.86; balance sheet: cash RM1,962.86 = capital RM320 + retained profit RM1,642.86, no liabilities. Totals are calculated in `src/content/results.ts`.
 
 ## Tech stack
@@ -60,7 +60,7 @@ This repository is the team's **report website**. It started as a one-page sales
 | Route | File | Covers |
 | --- | --- | --- |
 | `/` | `src/routes/index.tsx` | Cinematic teaser video, practicum, industry, product overview, problem and solution |
-| `/team` | `src/routes/team/index.tsx` | Who is in the company, management of group tasks, timeline |
+| `/team` | `src/routes/team/index.tsx` | Dark full-screen opener with a revolving 3D ring of member cards (`TeamHero.tsx`; drag, swipe, arrows, tap the front card to open a portfolio), then the member grid slides up over it (`TeamSheet`). Who is in the company, management of group tasks, timeline |
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
 | `/product` | `src/routes/product.tsx` | Dark full-screen hero with the interactive 3D stand (`ProductHero.tsx` + `Stand3D.tsx`, three.js, lazy-loaded), product, uniqueness comparison, how it works, pricing, Business Model Canvas |
 | `/marketing` | `src/routes/marketing.tsx` | Digital and traditional channels, B2B sales process, teaser, soft-sell and hard-sell content, events |
@@ -70,7 +70,7 @@ This repository is the team's **report website**. It started as a one-page sales
 | `/appendix` | `src/routes/appendix.tsx` | Transaction documents, social screenshots and insights, postings, feedback, gallery |
 
 Shared pieces:
-- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links. The header turns transparent over the dark full-screen heroes on Home, Product, Achievements and Financial (list in `useOverlayHeader`).
+- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links. The header turns transparent over the dark full-screen heroes on Home, Product, Achievements and Financial (list in `useOverlayHeader`). On Team the hero is taller (sticky), so it marks its end with `data-dark-hero`.
 - `src/components/site/report.tsx`: `PageHero`, `Section`, `Card`, `DataTable`, and the placeholder components below.
 - `src/components/site/Engagement.tsx`: engagement table (the live calculator was removed from Achievements at the owner's request).
 - `src/components/site/Bmc.tsx`: Business Model Canvas.

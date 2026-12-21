@@ -37,11 +37,19 @@ const navActiveOverlayClass = "bg-white/15 text-white";
 function useOverlayHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Pages that open with a full-screen dark hero.
-  const isHome = ["/", "/product", "/achievements", "/financial"].includes(pathname);
+  const isHome = ["/", "/product", "/achievements", "/financial", "/team"].includes(pathname);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!isHome) return;
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.75);
+    const onScroll = () => {
+      // A taller hero (e.g. Team's sticky ring) marks itself with data-dark-hero.
+      const hero = document.querySelector("[data-dark-hero]");
+      setScrolled(
+        hero
+          ? hero.getBoundingClientRect().bottom < 80
+          : window.scrollY > window.innerHeight * 0.75,
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -49,7 +57,7 @@ function useOverlayHeader() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [isHome]);
+  }, [isHome, pathname]);
   return isHome && !scrolled;
 }
 
