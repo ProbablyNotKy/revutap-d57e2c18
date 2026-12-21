@@ -7,6 +7,9 @@ import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
 import {
   contributionPerStand,
   costPerStand,
+  DELIVERY_ESTIMATE,
+  MARKETING_COST,
+  SOFTWARE_COST,
   irlCost,
   irlGrossProfit,
   irlRevenue,
@@ -17,6 +20,9 @@ import {
 const totalSales = irlRevenue + expoSalesTotal; // 2,249.00
 const costOfSales = irlCost + expoCostTotal; // 553.19
 const grossProfit = totalSales - costOfSales; // 1,695.81
+const otherExpenses = MARKETING_COST + SOFTWARE_COST + DELIVERY_ESTIMATE; // 45.00 (delivery is an estimate)
+const netProfit = grossProfit - otherExpenses; // 1,650.81
+const totalExpenses = costOfSales + otherExpenses; // 598.19
 const pct = (n: number) => `${n.toFixed(1)}%`;
 
 export const Route = createFileRoute("/financial")({
@@ -34,8 +40,8 @@ function FinancialPage() {
       />
       <div className="mx-auto max-w-6xl px-6 pt-10">
         <Todo>
-          Every amount still marked "RM —" (capital, marketing, delivery and fixed costs). Stand
-          costs, sales and expo figures are filled in and calculate automatically.
+          Every amount still marked "RM —" (start-up capital, fixed costs, opening cash). Stand
+          costs, sales and expo figures are real. Delivery is an estimate (no real shipment).
         </Todo>
       </div>
 
@@ -139,14 +145,20 @@ function FinancialPage() {
               rm(irlCost),
             ],
             ["Expo", "Expo stock and packaging", rm(expoCostTotal)],
-            ["—", "Marketing", <TBC key="b" />],
-            ["—", "Delivery / postage", <TBC key="c" />],
+            ["—", "Marketing: FREE (phone calls and personal connections)", rm(MARKETING_COST)],
+            ["—", "Software and website: FREE (built in-house by the team)", rm(SOFTWARE_COST)],
+            [
+              "Dec 2026",
+              <span key="d">
+                Delivery to Labuan, 50 stands (~10 kg courier parcel){" "}
+                <span className="rounded bg-star/15 px-1.5 py-0.5 text-xs font-semibold text-foreground">
+                  Estimate
+                </span>
+              </span>,
+              rm(DELIVERY_ESTIMATE),
+            ],
           ]}
-          foot={[
-            "",
-            "Total expenses so far (marketing and delivery still to add)",
-            rm(costOfSales),
-          ]}
+          foot={["", "Total expenses (incl. estimated delivery)", rm(totalExpenses)]}
         />
       </Section>
 
@@ -155,13 +167,15 @@ function FinancialPage() {
           <Card title="Income statement">
             <p>
               Sales: {rm(totalSales)} · Cost of sales: {rm(costOfSales)} · Gross profit:{" "}
-              {rm(grossProfit)} · Other expenses: RM — · Net profit: RM —
+              {rm(grossProfit)} · Marketing and software: {rm(MARKETING_COST + SOFTWARE_COST)}{" "}
+              (free) · Delivery (estimate): {rm(DELIVERY_ESTIMATE)} ·{" "}
+              <strong className="text-foreground">Net profit: {rm(netProfit)}</strong>
             </p>
           </Card>
           <Card title="Cash flow statement">
             <p>
-              Opening cash: RM — · Cash in: {rm(totalSales)} · Cash out: {rm(costOfSales)} + other
-              expenses · Closing cash: RM —
+              Opening cash: RM — · Cash in: {rm(totalSales)} · Cash out: {rm(totalExpenses)} · Net
+              cash flow: {rm(totalSales - totalExpenses)} · Closing cash: RM —
             </p>
           </Card>
           <Card title="Balance sheet">

@@ -52,7 +52,7 @@ function MarketingPage() {
       <PageHero
         eyebrow="Marketing"
         title="How we promoted RevuTap"
-        intro="RevuTap sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals."
+        intro="RevuTap sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
       />
 
       <Section title="Digital channels">

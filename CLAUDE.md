@@ -42,7 +42,7 @@ This repository is the team's **report website**. It started as a one-page sales
   - 10/12/2026 delivery
   - 12/12/2026 balance RM1,000, payment advice IRL-PA-2026-047, receipt RT-OR-2026-002
 - Course expo: stands are B2B, so the team sold separate consumer products at the expo. Sales RM249.00 (stickers 27 bundles/81 pcs at RM1, mini ornaments 14 at RM3, standard ornaments 17 at RM4, normal squishies 4 at RM8, special squishies 8 at RM10). Costs RM123.48 (stickers 292 pcs RM18.33, ornaments 53 pcs RM47.34, squishies 15 pcs RM55.31, packaging RM2.50). Profit RM125.52. Data lives in `src/content/expo.ts`. Expo name, date and photos still to add.
-- Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
+- Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Marketing cost RM0 (free: calls and personal connections). Software and website RM0 (free, built in-house). Delivery RM45.00 is an ESTIMATE (courier KK to Labuan, ~10 kg), not a real cost, because there was no real shipment; keep it labelled as an estimate. Net profit so far RM1,650.81. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
@@ -92,7 +92,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 1. Team: real names, student IDs, roles and photos for members 2 to 5 in `src/content/team.ts`. Confirm the team size (5 assumed).
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
 3. Social numbers for Instagram and TikTok in `src/content/social.ts`, plus insight screenshots.
-4. Financial figures still missing: start-up capital, fixed costs (for break-even), marketing and delivery expenses, opening/closing cash, balance sheet. Stand costs, sales and expo figures are done.
+4. Financial figures still missing: start-up capital, fixed costs (for break-even), opening/closing cash, balance sheet. Stand costs, sales and expo figures are done.
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback results and client testimonials; before and after Google review counts for at least one client.
 7. Real teaser, soft-sell and hard-sell posts; event or booth photos.
