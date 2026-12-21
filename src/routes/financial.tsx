@@ -4,6 +4,20 @@ import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/comp
 import { team } from "@/content/team";
 import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
+import {
+  contributionPerStand,
+  costPerStand,
+  irlCost,
+  irlGrossProfit,
+  irlRevenue,
+  SELLING_PRICE,
+  unitCosts,
+} from "@/content/costing";
+
+const totalSales = irlRevenue + expoSalesTotal; // 2,249.00
+const costOfSales = irlCost + expoCostTotal; // 553.19
+const grossProfit = totalSales - costOfSales; // 1,695.81
+const pct = (n: number) => `${n.toFixed(1)}%`;
 
 export const Route = createFileRoute("/financial")({
   head: () => ({ meta: [{ title: "Financial — RevuTap" }] }),
@@ -20,8 +34,8 @@ function FinancialPage() {
       />
       <div className="mx-auto max-w-6xl px-6 pt-10">
         <Todo>
-          Every amount marked "RM —". Replace it with your real figures, or upload screenshots of
-          your spreadsheet in the slots instead.
+          Every amount still marked "RM —" (capital, marketing, delivery and fixed costs). Stand
+          costs, sales and expo figures are filled in and calculate automatically.
         </Todo>
       </div>
 
@@ -42,20 +56,23 @@ function FinancialPage() {
         intro="Cost to make one stand compared with the selling price."
       >
         <DataTable
-          head={["Item", "Cost per stand"]}
-          rows={[
-            ["Acrylic stand", <TBC key="a" />],
-            ["NFC sticker", <TBC key="b" />],
-            ["Printed insert", <TBC key="c" />],
-            ["Packaging", <TBC key="d" />],
-          ]}
-          foot={["Total cost per stand", <TBC key="e" />]}
+          head={["Item", "Cost per stand", "Note"]}
+          rows={unitCosts.map((c) => [c.item, rm(c.cost), c.note])}
+          foot={["Total cost per stand", rm(costPerStand), ""]}
         />
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <Card title="Starter Pack">RM40 for 1 stand</Card>
-          <Card title="Enterprise Package">RM350 for 10 stands (RM35 each)</Card>
-          <Card title="Bulk B2B order">
-            RM40 per stand, 50 stands for RM2,000 (Island Rollers Legacy)
+          <Card title="Starter Pack">
+            RM40 for 1 stand. Profit {rm(SELLING_PRICE - costPerStand)} per stand (
+            {pct(((SELLING_PRICE - costPerStand) / SELLING_PRICE) * 100)} margin).
+          </Card>
+          <Card title="Enterprise Package">
+            RM350 for 10 stands (RM35 each). Profit {rm(350 - costPerStand * 10)} per package (
+            {pct(((350 - costPerStand * 10) / 350) * 100)} margin).
+          </Card>
+          <Card title="Bulk B2B order (Island Rollers Legacy)">
+            50 stands for {rm(irlRevenue)}. Cost {rm(irlCost)} (RM360.00 acrylic + RM19.71 NFC +
+            RM50.00 inserts). Gross profit {rm(irlGrossProfit)} (
+            {pct((irlGrossProfit / irlRevenue) * 100)} margin).
           </Card>
         </div>
       </Section>
@@ -66,21 +83,32 @@ function FinancialPage() {
             Break-even units = Fixed costs ÷ (Selling price − Cost per stand)
           </p>
           <p className="mt-3">
-            Fixed costs: RM — · Selling price: RM40 · Cost per stand: RM — · Break-even: — stands
+            Selling price RM40.00 − cost per stand {rm(costPerStand)} = {rm(contributionPerStand)}{" "}
+            towards fixed costs from every stand sold.
+          </p>
+          <p className="mt-2">
+            Fixed costs (demo stands, marketing, etc.): RM — · Break-even: RM — ÷{" "}
+            {rm(contributionPerStand)} = — stands
           </p>
         </Card>
+        <div className="mt-6">
+          <Todo>
+            Fixed costs (anything not tied to a single stand, e.g. demo stands, marketing, printing
+            tests). The break-even number of stands follows from it.
+          </Todo>
+        </div>
       </Section>
 
       <Section title="Sales" muted>
         <DataTable
           head={["Date", "Client", "Description", "Amount"]}
           rows={[
-            ["24/11/2026", "Island Rollers Legacy", "50% deposit, 50 stands", "RM1,000"],
-            ["12/12/2026", "Island Rollers Legacy", "Balance on delivery", "RM1,000"],
+            ["24/11/2026", "Island Rollers Legacy", "50% deposit, 50 stands", "RM1,000.00"],
+            ["12/12/2026", "Island Rollers Legacy", "Balance on delivery", "RM1,000.00"],
             ["Expo", "Expo customers", "Stickers, ornaments and squishies", rm(expoSalesTotal)],
             ["—", "—", "Other sales", <TBC key="a" />],
           ]}
-          foot={["", "", "Total sales", <TBC key="b" />]}
+          foot={["", "", "Total sales so far", rm(totalSales)]}
         />
       </Section>
 
@@ -105,12 +133,20 @@ function FinancialPage() {
         <DataTable
           head={["Date", "Item", "Amount"]}
           rows={[
-            ["—", "Materials (acrylic, NFC, printing)", <TBC key="a" />],
+            [
+              "Nov 2026",
+              "Island Rollers order: 50 acrylic stands, 50 NFC stickers, 50 inserts",
+              rm(irlCost),
+            ],
             ["Expo", "Expo stock and packaging", rm(expoCostTotal)],
             ["—", "Marketing", <TBC key="b" />],
             ["—", "Delivery / postage", <TBC key="c" />],
           ]}
-          foot={["", "Total expenses", <TBC key="d" />]}
+          foot={[
+            "",
+            "Total expenses so far (marketing and delivery still to add)",
+            rm(costOfSales),
+          ]}
         />
       </Section>
 
@@ -118,12 +154,15 @@ function FinancialPage() {
         <div className="grid gap-6 md:grid-cols-3">
           <Card title="Income statement">
             <p>
-              Sales: RM — · Cost of sales: RM — · Gross profit: RM — · Expenses: RM — · Net profit:
-              RM —
+              Sales: {rm(totalSales)} · Cost of sales: {rm(costOfSales)} · Gross profit:{" "}
+              {rm(grossProfit)} · Other expenses: RM — · Net profit: RM —
             </p>
           </Card>
           <Card title="Cash flow statement">
-            <p>Opening cash: RM — · Cash in: RM — · Cash out: RM — · Closing cash: RM —</p>
+            <p>
+              Opening cash: RM — · Cash in: {rm(totalSales)} · Cash out: {rm(costOfSales)} + other
+              expenses · Closing cash: RM —
+            </p>
           </Card>
           <Card title="Balance sheet">
             <p>Assets: RM — · Liabilities: RM — · Owners' equity: RM —</p>
