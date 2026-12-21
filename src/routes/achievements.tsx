@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Flag, Target } from "lucide-react";
 import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
 import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
+import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
+import { b2bSalesTotal, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({ meta: [{ title: "Achievements — RevuTap" }] }),
@@ -11,7 +13,7 @@ export const Route = createFileRoute("/achievements")({
 const stats = [
   { value: "50", label: "Stands sold to our first B2B client" },
   { value: "RM2,000", label: "Revenue from the first order" },
-  { value: "—", label: "Total stands sold (all clients)" },
+  { value: rm(expoSalesTotal), label: "Sales at the course expo (profit RM125.52)" },
   { value: "—", label: "Instagram + TikTok followers" },
 ];
 
@@ -90,6 +92,11 @@ function AchievementsPage() {
               "Review count before vs after for each client",
               "To confirm",
             ],
+            [
+              "Gain direct selling experience at the expo",
+              "RM249.00 sales, RM125.52 profit from consumer products",
+              "Yes",
+            ],
             ["Build an online presence", "Instagram and TikTok accounts launched", "Yes"],
             [
               "Practise the full sales cycle",
@@ -106,14 +113,37 @@ function AchievementsPage() {
         </div>
       </Section>
 
+      <Section
+        id="expo"
+        title="Expo experience"
+        intro="RevuTap's NFC stands are sold to businesses, not to the students and visitors at the course expo. So for the expo we sold separate, low-cost consumer products: stickers, ornaments and squishies. It let us practise direct selling, pricing and handling cash face to face."
+      >
+        <ExpoSummary />
+        <div className="mt-8">
+          <ExpoSalesTable />
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <ImageSlot label="Expo booth photo" />
+          <ImageSlot label="Products on display" />
+          <ImageSlot label="Team serving customers" />
+        </div>
+        <div className="mt-6">
+          <Todo>
+            Expo name, date and venue, booth photos, and what we learned (best seller, what
+            customers asked, what we'd change).
+          </Todo>
+        </div>
+      </Section>
+
       <Section title="Sales" muted>
         <DataTable
-          head={["Client", "Location", "Stands", "Amount"]}
+          head={["Customer", "Location", "Quantity", "Amount"]}
           rows={[
-            ["Island Rollers Legacy", "Labuan", "50", "RM2,000"],
-            ["Next client", "—", "—", <TBC key="t" />],
+            ["Island Rollers Legacy (B2B)", "Labuan", "50 stands", "RM2,000.00"],
+            ["Course expo (consumer products)", "Expo booth", "124 pieces", rm(expoSalesTotal)],
+            ["Other B2B clients", "—", "—", <TBC key="t" />],
           ]}
-          foot={["Total", "", "—", <TBC key="t" />]}
+          foot={["Total confirmed so far", "", "", rm(b2bSalesTotal + expoSalesTotal)]}
         />
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <ImageSlot label="Chart: sales by month" />

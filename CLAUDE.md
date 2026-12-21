@@ -41,6 +41,7 @@ This repository is the team's **report website**. It started as a one-page sales
   - 24/11/2026 invoice RT-INV-2026-001, 50% deposit RM1,000, payment advice IRL-PA-2026-041, receipt RT-OR-2026-001
   - 10/12/2026 delivery
   - 12/12/2026 balance RM1,000, payment advice IRL-PA-2026-047, receipt RT-OR-2026-002
+- Course expo: stands are B2B, so the team sold separate consumer products at the expo. Sales RM249.00 (stickers 27 bundles/81 pcs at RM1, mini ornaments 14 at RM3, standard ornaments 17 at RM4, normal squishies 4 at RM8, special squishies 8 at RM10). Costs RM123.48 (stickers 292 pcs RM18.33, ornaments 53 pcs RM47.34, squishies 15 pcs RM55.31, packaging RM2.50). Profit RM125.52. Data lives in `src/content/expo.ts`. Expo name, date and photos still to add.
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
 import { team } from "@/content/team";
+import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
+import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/financial")({
   head: () => ({ meta: [{ title: "Financial — RevuTap" }] }),
@@ -75,10 +77,28 @@ function FinancialPage() {
           rows={[
             ["24/11/2026", "Island Rollers Legacy", "50% deposit, 50 stands", "RM1,000"],
             ["12/12/2026", "Island Rollers Legacy", "Balance on delivery", "RM1,000"],
+            ["Expo", "Expo customers", "Stickers, ornaments and squishies", rm(expoSalesTotal)],
             ["—", "—", "Other sales", <TBC key="a" />],
           ]}
           foot={["", "", "Total sales", <TBC key="b" />]}
         />
+      </Section>
+
+      <Section
+        title="Expo sales and costs"
+        intro="For the course expo we sold separate consumer products, because RevuTap's stands are a B2B product. Costs are everything bought for the expo, including stock left over."
+      >
+        <ExpoSummary />
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h3 className="mb-3 text-lg font-bold">Sales</h3>
+            <ExpoSalesTable />
+          </div>
+          <div>
+            <h3 className="mb-3 text-lg font-bold">Costs</h3>
+            <ExpoCostTable />
+          </div>
+        </div>
       </Section>
 
       <Section title="Expenses">
@@ -86,6 +106,7 @@ function FinancialPage() {
           head={["Date", "Item", "Amount"]}
           rows={[
             ["—", "Materials (acrylic, NFC, printing)", <TBC key="a" />],
+            ["Expo", "Expo stock and packaging", rm(expoCostTotal)],
             ["—", "Marketing", <TBC key="b" />],
             ["—", "Delivery / postage", <TBC key="c" />],
           ]}
