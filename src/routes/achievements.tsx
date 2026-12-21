@@ -12,6 +12,8 @@ import {
 } from "@/components/site/report";
 import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
+import { InstagramPostGrid } from "@/components/site/InstagramPosts";
+import { postsOfType } from "@/content/instagram";
 import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/achievements")({
@@ -209,7 +211,8 @@ function AchievementsPage() {
         <EngagementTable />
         <div className="mt-6">
           <Todo>
-            Followers, number of posts and total engagement for each platform, in
+            Instagram followers (198) and posts (12) are in. Still needed: Instagram total
+            engagement from Insights (likes, comments, shares and saves), and all TikTok figures, in
             src/content/social.ts. The rates and average calculate automatically.
           </Todo>
         </div>
@@ -223,13 +226,19 @@ function AchievementsPage() {
       </Section>
 
       <Section title="Customer feedback" muted>
-        <Todo>
-          Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
-          quotes from business owners.
-        </Todo>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Feedback result 1" />
-          <ImageSlot label="Feedback result 2" />
+        <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
+          Customers who bought from our expo booth on 8 December 2026 were happy to pose with their
+          goodies, and we thanked them publicly on Instagram.
+        </p>
+        <InstagramPostGrid posts={postsOfType("Customer feedback")} />
+        <div className="mt-8">
+          <Todo>
+            Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
+            quotes from business owners.
+          </Todo>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <ImageSlot label="Feedback form results" />
           <ImageSlot label="Client testimonial" />
         </div>
       </Section>

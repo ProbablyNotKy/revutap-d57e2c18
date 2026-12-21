@@ -92,11 +92,11 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 1. Team (owned by another teammate): the team has 8 members, so add members 6 to 8, plus real names, student IDs, roles and photos, in `src/content/team.ts`.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
-3. Social numbers for Instagram and TikTok in `src/content/social.ts`, plus insight screenshots.
+3. Social numbers in `src/content/social.ts`: Instagram followers (198) and posts (12) are in, read from the public profile on 21 Dec 2026. Still needed: Instagram total engagement from Insights (shares and saves are not public, and likes on the two 15 Nov posts are hidden), all TikTok figures, and insight screenshots.
 4. Financial figures still missing: fixed costs (for the break-even point). Everything else on the Financial page is filled in.
 5. eUsahawan portal screenshot for every member.
-6. Customer feedback results and client testimonials; before and after Google review counts for at least one client.
-7. Real teaser, soft-sell and hard-sell posts; event or booth photos.
+6. Customer feedback form results and client testimonials; before and after Google review counts for at least one client. (The three Instagram thank-you posts from the expo are already on Achievements and Appendix.)
+7. Done: Instagram teaser, soft-sell, hard-sell and feedback posts are in `src/content/instagram.ts` with images in `public/photos/instagram/` (the pricing poster's phone number is blurred). Still open: TikTok posts, the WhatsApp outreach message, photos of pitching events or business visits.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
 10. Check the drafted vision, mission, objectives, BMC and problems list against what the team actually submitted.

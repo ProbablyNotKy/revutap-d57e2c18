@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
 import { Card, ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
+import { InstagramPostGrid } from "@/components/site/InstagramPosts";
+import { postsOfType } from "@/content/instagram";
 
 export const Route = createFileRoute("/marketing")({
   head: () => ({ meta: [{ title: "Marketing — RevuTap" }] }),
@@ -32,8 +34,11 @@ const salesSteps = [
 const contentTypes = [
   {
     title: "Teaser",
-    image: null,
-    text: "Before launch: mystery posts and 'coming soon' videos to build curiosity about tap-to-review.",
+    image: {
+      src: "/photos/instagram/reel-coming-to-you.jpg",
+      alt: "Cover of the 'RevuTap is coming to you!' reel",
+    },
+    text: "Short reels that build curiosity before the expo, like 'RevuTap is coming to you!' (3 Dec 2026) and 'It started with an unexpected moment…' (5 Dec 2026).",
   },
   {
     title: "Soft-sell",
@@ -164,20 +169,49 @@ function MarketingPage() {
           ))}
         </div>
         <div className="mt-6">
-          <Todo>
-            A teaser post or video (screenshot or link), and the WhatsApp message used for outreach.
-          </Todo>
+          <Todo>The WhatsApp message used for outreach (screenshot or text).</Todo>
         </div>
       </Section>
 
-      <Section title="Stalls, events and visits">
-        <Todo>
-          Photos and a short write-up of any booth, expo day, pitching event or business visit.
-        </Todo>
+      <Section
+        title="Our Instagram posts"
+        intro="The posts we published on @official.revutap, grouped by type. Likes and comments are the public counts on 21 Dec 2026. Click a post to open it on Instagram."
+      >
+        {(["Teaser", "Soft-sell", "Hard-sell"] as const).map((t) => (
+          <div key={t} className="mt-8 first:mt-0">
+            <h3 className="mb-4 text-xl font-bold">{t}</h3>
+            <InstagramPostGrid posts={postsOfType(t)} />
+          </div>
+        ))}
+      </Section>
+
+      <Section title="Stalls, events and visits" muted>
+        <p className="max-w-3xl leading-relaxed text-muted-foreground">
+          On 8 December 2026 we ran Booth D20 L at the Karnival Keusahawanan APK, Foyer PPIB, UMS.
+          We promoted it on Instagram beforehand with teaser reels, a site map and a price list, and
+          afterwards thanked our customers in a series of posts.
+        </p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Event photo 1" />
-          <ImageSlot label="Event photo 2" />
-          <ImageSlot label="Event photo 3" />
+          <Photo
+            src="/photos/instagram/thanks-dr-thara.jpg"
+            alt="Dr Thara with RevuTap team members at the booth"
+            caption="Dr Thara buying goodies at our booth"
+          />
+          <Photo
+            src="/photos/instagram/thanks-booth-support.jpg"
+            alt="Two customers at the RevuTap booth"
+            caption="Customers at Booth D20 L"
+            fit="contain"
+          />
+          <Photo
+            src="/photos/instagram/thanks-goodies.jpg"
+            alt="A customer holding goodies bought at the RevuTap booth"
+            caption="A happy customer with her goodies"
+            fit="contain"
+          />
+        </div>
+        <div className="mt-6">
+          <Todo>Photos and a short write-up of any pitching event or business visit.</Todo>
         </div>
       </Section>
     </>

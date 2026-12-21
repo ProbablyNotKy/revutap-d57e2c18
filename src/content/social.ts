@@ -19,8 +19,11 @@ export const platforms: Platform[] = [
     name: "Instagram",
     handle: "@official.revutap",
     url: "https://www.instagram.com/official.revutap/",
-    followers: null,
-    posts: null,
+    // Public profile on 21 Dec 2026: 198 followers, 12 posts.
+    // Total engagement needs Insights (shares and saves, and the likes on the two
+    // 15 Nov posts, which are hidden publicly). Public likes on the other 10 posts: 48.
+    followers: 198,
+    posts: 12,
     totalEngagement: null,
   },
   {
