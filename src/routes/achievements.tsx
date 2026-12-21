@@ -121,11 +121,6 @@ function AchievementsPage() {
               "Yes",
             ],
             [
-              "Help clients collect more Google reviews",
-              "Review count before vs after for each client",
-              "To confirm",
-            ],
-            [
               "Gain direct selling experience at the expo",
               "RM249.00 sales, RM125.52 profit from consumer products",
               "Yes",
