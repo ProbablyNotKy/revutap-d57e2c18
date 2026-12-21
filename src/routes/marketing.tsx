@@ -163,6 +163,24 @@ function MarketingPage() {
 
       <Section title="Teaser, soft-sell and hard-sell content" muted>
         <Campaigns />
+        <div className="mt-6 max-w-3xl space-y-3 leading-relaxed">
+          <h3 className="text-xl font-bold">What drew attention</h3>
+          <p>
+            In our 21 December public snapshot, the TikTok teaser drew 2,157 views, compared with
+            442 for the package offer and 172 for the educational post. In the 28 days ending 20
+            December, the same teaser recorded 2,143 views. These counts overlap.
+          </p>
+          <p>
+            Reels accounted for 55.1% of Instagram views. Short videos are a good format to test for
+            product demos. We still need to track which posts lead to enquiries.
+          </p>
+          <a
+            className="inline-block font-semibold text-primary underline"
+            href="/achievements#insights"
+          >
+            Compare the dashboard results →
+          </a>
+        </div>
       </Section>
 
       <Section

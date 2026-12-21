@@ -1,3 +1,4 @@
+import { Insights } from "@/components/site/Insights";
 import { SalesCharts } from "@/components/site/Results";
 import { DarkHero } from "@/components/site/DarkHero";
 import { totalSales } from "@/content/results";
@@ -222,7 +223,10 @@ function AchievementsPage() {
         <SalesCharts />
       </Section>
 
+      <Insights />
       <Section
+        id="engagement"
+        muted
         title="Social media engagement"
         intro={
           <>
@@ -234,35 +238,28 @@ function AchievementsPage() {
           </>
         }
       >
+        <p className="mb-3 font-semibold">Public post totals · 22 December 2026</p>
         <EngagementTable />
-        <p className="mt-5 leading-relaxed">
-          In our 21 December 2026 public snapshot, Instagram showed 198 followers and 12 posts, with
-          48 public likes on the 10 posts whose likes are visible. TikTok showed 238 profile likes
-          and 7,373 views across 11 posts. Our{" "}
-          <a
-            className="font-semibold text-primary underline"
-            href="https://www.tiktok.com/@off.revutap/video/7715443521959873844"
-            target="_blank"
-            rel="noreferrer"
-          >
-            teaser
-          </a>{" "}
-          led with 2,157 views. Followers are summed across accounts and may overlap.
-        </p>
-        <div className="mt-6">
-          <Todo>
-            Add both platforms’ total interactions (likes, comments, shares and saves) from Insights
-            and Analytics before calculating rates. Likes on the two 15 Nov Instagram posts are
-            hidden publicly.
-          </Todo>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
-          <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
+        <div className="mt-6 max-w-3xl space-y-3 leading-relaxed">
+          <h3 className="font-bold">Methodology</h3>
+          <p>
+            We counted cumulative interactions on each public post and applied the course formula
+            using the follower count on 22 December. TikTok showed likes, comments, shares and saves
+            for all 11 posts.
+          </p>
+          <p>
+            Instagram showed nine photo or carousel posts and three reels. Like counts were hidden
+            on two posts, and share and save totals were unavailable. We counted 52 visible likes
+            and two comments, so the average engagement rate was at least 2.27%.
+          </p>
+          <p>
+            The dashboard charts above cover shorter periods ending 20 December. We kept those
+            figures separate from the public counts to avoid double counting.
+          </p>
         </div>
       </Section>
 
-      <Section title="Customer feedback" muted>
+      <Section title="Customer feedback">
         <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
           Customers who bought from our expo booth on 8 December 2026 were happy to pose with their
           goodies, and we thanked them publicly on Instagram.

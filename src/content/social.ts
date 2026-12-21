@@ -1,28 +1,16 @@
-/**
- * Social media figures for the engagement-rate calculation.
- * Fill in the numbers (null shows "—" on the site).
- *
- * Course formula: engagement rate = total engagement / total followers / no. of posts × 100
- * Total engagement = likes + comments + shares + saves across all posts.
- */
-export type Platform = {
-  name: string;
-  handle: string;
-  url: string;
-  followers: number | null;
-  posts: number | null;
-  totalEngagement: number | null;
-};
-
-export const platforms: Platform[] = [
+// Cumulative public counters checked on 22 December 2026.
+export const platforms = [
   {
     name: "Instagram",
     handle: "@official.revutap",
     url: "https://www.instagram.com/official.revutap/",
     followers: 198,
-    // 12 posts on the public profile on 21 Dec 2026 (see src/content/instagram.ts).
     posts: 12,
-    totalEngagement: null,
+    likes: 52,
+    comments: 2,
+    shares: null,
+    saves: null,
+    minimum: true,
   },
   {
     name: "TikTok",
@@ -30,20 +18,30 @@ export const platforms: Platform[] = [
     url: "https://www.tiktok.com/@off.revutap",
     followers: 159,
     posts: 11,
-    totalEngagement: null,
+    likes: 238,
+    comments: 22,
+    shares: 88,
+    saves: 8,
+    minimum: false,
   },
-];
-
+].map((p) => ({
+  ...p,
+  totalEngagement: [p.likes, p.comments, p.shares, p.saves]
+    .filter((n): n is number => n !== null)
+    .reduce((sum, n) => sum + n, 0),
+}));
+export type Platform = (typeof platforms)[number];
 export function engagementRate(totalEngagement: number, followers: number, posts: number) {
   if (followers <= 0 || posts <= 0) return null;
   return (totalEngagement / followers / posts) * 100;
 }
-
 export function platformRate(p: Platform) {
-  if (p.followers == null || p.posts == null || p.totalEngagement == null) return null;
   return engagementRate(p.totalEngagement, p.followers, p.posts);
 }
-
+export function rateLabel(p: Platform) {
+  const rate = platformRate(p);
+  return rate === null ? "Pending" : (p.minimum ? "≥ " : "") + rate.toFixed(2) + "%";
+}
 export const followerTotal = platforms.reduce((sum, p) => sum + (p.followers ?? 0), 0);
 export const campaigns = [
   {

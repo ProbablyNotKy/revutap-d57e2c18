@@ -92,7 +92,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`. (The owner asked to hide the draft banner on the portfolio pages, so the `draft` flag in `src/content/team.ts` is now the only record of who has not checked their page yet.)
-3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
+3. Public rates on 22 Dec 2026: Instagram ≥2.27% (54 visible interactions, 198 followers, 12 posts), TikTok 20.35% (356, 159, 11). Keep separate from dashboard screenshots ending 20 Dec. Instagram hidden likes, shares and saves still needed for an exact rate.
 4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even is shown as a fixed result (the interactive calculator was removed at the owner's request).
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.

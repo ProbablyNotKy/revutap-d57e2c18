@@ -46,6 +46,14 @@ const problems = [
 
 const future = [
   {
+    title: "Show the tap first",
+    text: "Our teaser led TikTok views. Next time, we’ll try two openings for the same demo and compare how many viewers ask for a quote.",
+  },
+  {
+    title: "Follow up with local businesses",
+    text: "Most Instagram views came from non-followers. We’ll invite café owners to message us for a demo and record which posts lead to enquiries and orders.",
+  },
+  {
     title: "Do better: start marketing earlier",
     text: "Post teasers and build followers before selling, so prospects can see proof when we visit.",
   },
