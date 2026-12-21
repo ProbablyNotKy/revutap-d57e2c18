@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, FolderOpen, CalendarCheck } from "lucide-react";
-import { Card, DataTable, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, DataTable, ImageSlot, PageHero, Section } from "@/components/site/report";
 import { team } from "@/content/team";
 
 export const Route = createFileRoute("/team/")({
@@ -131,11 +131,6 @@ function TeamPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-6">
-          <Todo>
-            Check the October and November dates and add any events, booths or meetings with photos.
-          </Todo>
-        </div>
       </Section>
     </>
   );
