@@ -1,26 +1,14 @@
-# Revutap
+# RevuTap e-Portfolio website
 
-Implement exactly the screenshot and nothing else
+The RevuTap team's Business e-Portfolio report website.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live site:** https://revutap.vercel.app (auto-deploys from `main` on Vercel)
 
-**Live app**: https://revutap.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a60f53df-7460-45ef-b753-896927a2ff42).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Teammates and AI agents: start with [CLAUDE.md](CLAUDE.md) for the project brief, rules, structure, to-dos and setup. The lecturer's rubric is in [docs/RUBRIC.md](docs/RUBRIC.md).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev     # local preview
+bun run build   # must pass before pushing
+bun run test
 ```

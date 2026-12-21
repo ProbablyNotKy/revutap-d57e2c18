@@ -1,14 +1,10 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
-
-# Project context
+# Agent instructions
 
 Before doing anything in this repository, read [CLAUDE.md](CLAUDE.md). It has the project brief, the standing rules, the site structure, the open to-dos and the team workflow. The lecturer's full rubric is in [docs/RUBRIC.md](docs/RUBRIC.md).
+
+Key rules, in short:
+- The site is live at https://revutap.vercel.app and deploys automatically from `main`. Keep `main` working: run `bun run build` and `bun run test` before pushing.
+- `git pull` before starting. Never force-push, rebase or amend pushed commits.
+- Never invent sales, cost, follower or engagement numbers. Leave placeholders until the team provides real figures.
+- Portfolio pages stay marked as drafts until the member checks their own page.
+- No personal phone numbers, IC numbers or addresses in the repo.
