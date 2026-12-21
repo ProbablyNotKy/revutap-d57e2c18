@@ -53,15 +53,6 @@ function PortfolioPage() {
         </div>
       </section>
 
-      {m.draft && (
-        <div className="mx-auto max-w-6xl px-6 pt-10">
-          <Todo>
-            This portfolio is a draft. The tasks and reflection are based on the role and still need{" "}
-            {m.name}’s review.
-          </Todo>
-        </div>
-      )}
-
       <Section title="Responsibilities">
         <ul className="grid gap-3 md:grid-cols-2">
           {!m.responsibilities.length && <Todo>Responsibilities to confirm.</Todo>}
