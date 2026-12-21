@@ -3,7 +3,7 @@ import { InstagramPostGrid } from "@/components/site/InstagramPosts";
 import { postsOfType } from "@/content/instagram";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, PageHero, Photo, Section, Todo } from "@/components/site/report";
+import { Card, PageHero, Photo, Section } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/marketing")({
@@ -133,9 +133,6 @@ function MarketingPage() {
 
       <Section title="Teaser, soft-sell and hard-sell content" muted>
         <Campaigns />
-        <div className="mt-6">
-          <Todo>Add a redacted WhatsApp outreach example.</Todo>
-        </div>
       </Section>
 
       <Section
