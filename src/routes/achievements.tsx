@@ -1,21 +1,21 @@
 import { SalesCharts } from "@/components/site/Results";
+import { DarkHero } from "@/components/site/DarkHero";
+import { totalSales } from "@/content/results";
 import { followerTotal } from "@/content/social";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Eye, Flag, MapPin, Target } from "lucide-react";
-import {
-  Card,
-  DataTable,
-  ImageSlot,
-  PageHero,
-  Photo,
-  Section,
-  Todo,
-} from "@/components/site/report";
+import { Card, DataTable, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
 import { EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
 import { boothCustomerPhotos, postsOfType } from "@/content/instagram";
-import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
+import { b2bSalesTotal, expoEvent, expoSales, expoSalesTotal, rm } from "@/content/expo";
+
+// 124 items: the piece counts in the expo sales table.
+const expoPieces = expoSales.reduce(
+  (n, s) => n + Number(/(\d+) pieces/.exec(s.quantity)?.[1] ?? 0),
+  0,
+);
 
 const expoLessons = [
   {
@@ -45,23 +45,29 @@ export const Route = createFileRoute("/achievements")({
   component: AchievementsPage,
 });
 
-const stats = [
-  { value: "50", label: "Stands sold to our first B2B client" },
-  { value: "RM2,000", label: "Revenue from the first order" },
-  { value: rm(expoSalesTotal), label: "Sales at the course expo (profit RM125.52)" },
-  { value: String(followerTotal), label: "Instagram + TikTok followers" },
-];
-
 function AchievementsPage() {
   return (
     <>
-      <PageHero
+      <DarkHero
         eyebrow="Achievements"
-        title="What we achieved"
-        intro="Our results against the objectives we set, our sales, our social media reach and what customers said."
+        title={
+          <>
+            Real customers.{" "}
+            <span className="inline-block bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+              Real sales.
+            </span>
+          </>
+        }
+        feature={{ value: totalSales, prefix: "RM", decimals: 2, label: "Total sales so far" }}
+        stats={[
+          { value: 50, label: "Stands sold to our first B2B client, Island Rollers Legacy" },
+          { value: expoSalesTotal, prefix: "RM", label: "Sold at the course expo in one day" },
+          { value: expoPieces, label: "Items sold to students and visitors at our booth" },
+          { value: followerTotal, label: "Instagram and TikTok followers" },
+        ]}
       />
 
-      <Section title="Vision, goals and objectives">
+      <Section id="content" title="Vision, goals and objectives">
         <div className="grid gap-6 md:grid-cols-3">
           <Card
             title={
@@ -99,18 +105,7 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Highlights" muted>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl border border-border bg-card p-6">
-              <p className="text-4xl font-extrabold tracking-tight text-primary">{s.value}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Objectives vs results">
+      <Section title="Objectives vs results" muted>
         <DataTable
           head={["Objective", "Result", "Achieved?"]}
           rows={[
