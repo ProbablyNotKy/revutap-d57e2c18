@@ -209,11 +209,6 @@ function ProductPage() {
         intro="How RevuTAP creates, delivers and captures value, in nine blocks."
       >
         <BusinessModelCanvas />
-        <div className="mt-6">
-          <Todo>
-            Check this canvas against the BMC your team submitted and update any block that differs.
-          </Todo>
-        </div>
       </Section>
     </>
   );

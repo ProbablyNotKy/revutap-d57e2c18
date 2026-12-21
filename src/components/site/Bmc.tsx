@@ -1,88 +1,85 @@
-// Business Model Canvas, shown on the Product page.
+// Business Model Canvas, shown on the Product page (matches the team's submitted BMC).
 type Block = { title: string; items: string[]; area: string };
 
 // Grid areas follow the standard canvas layout on large screens.
 const blocks: Block[] = [
   {
-    title: "Key Partners",
+    title: "Key Partnership",
     area: "lg:col-start-1 lg:row-start-1 lg:row-span-2",
-    items: [
-      "Acrylic stand supplier",
-      "NFC sticker supplier",
-      "Local print shop",
-      "UMS and campus entrepreneurship programme",
-    ],
+    items: ["Wholesale NFC tag manufacturers", "Local acrylic fabricators"],
   },
   {
     title: "Key Activities",
     area: "lg:col-start-2 lg:row-start-1",
     items: [
-      "Designing branded inserts",
-      "Programming NFC tags with each client's review link",
-      "B2B prospecting and outreach",
-      "Social media content",
+      "NFC tag encoding and link QA",
+      "Merchant cold pitching & demos",
+      "Order packaging & on-site setup",
     ],
   },
   {
     title: "Key Resources",
     area: "lg:col-start-2 lg:row-start-2",
     items: [
-      "Team skills in design, sales and finance",
-      "NFC programming phone app",
-      "Instagram and TikTok accounts",
-      "Demo stands",
+      "Direct encoding hardware/software",
+      "Acrylic display inventory stocks",
+      "Brand assets & digital materials",
     ],
   },
   {
-    title: "Value Propositions",
+    title: "Value Proposition",
     area: "lg:col-start-3 lg:row-start-1 lg:row-span-2",
     items: [
-      "One tap opens the Google review form, with no app",
-      "More reviews and a better Google Maps ranking",
-      "Custom branding for each business",
-      "Affordable one-off price from RM40",
+      "Instant 5-star Google review prompt (1 tap)",
+      "Boosts local SEO & Google Maps rank",
+      "Cost-effective one-time payment",
     ],
   },
   {
-    title: "Customer Relationships",
+    title: "Customer Relationship",
     area: "lg:col-start-4 lg:row-start-1",
     items: [
-      "Personal service through WhatsApp",
-      "Free setup and NFC programming",
-      "After-sales support and replacement",
+      "Personalized Onboarding",
+      "Zero-friction after-sales tech support",
+      "Review growth performance follow-ups",
     ],
   },
   {
     title: "Channels",
     area: "lg:col-start-4 lg:row-start-2",
-    items: ["WhatsApp outreach", "Walk-in demos", "Instagram and TikTok", "Website"],
+    items: [
+      "Direct sales (in-person merchant visits in KK)",
+      "Official website & WhatsApp sales",
+      "Social media showcases",
+    ],
   },
   {
     title: "Customer Segments",
     area: "lg:col-start-5 lg:row-start-1 lg:row-span-2",
     items: [
-      "Cafes and restaurants",
-      "Clinics and salons",
-      "Car rentals",
-      "Hotels and tourism operators in Sabah",
+      "Local restaurants, tourist cafes, bakeries, and bars (in KK, Tg. Aru, Gaya Street).",
+      "Boutique hotels, homestays, car rental services",
+      "Barbershops, spas etc.",
+      "Food trucks & pop-up vendors",
     ],
   },
   {
     title: "Cost Structure",
     area: "lg:col-start-1 lg:col-span-3 lg:row-start-3",
     items: [
-      "Acrylic stands, NFC stickers and printing",
-      "Marketing and content",
-      "Delivery and transport",
+      "Direct material costs (NFC chips, acrylic blocks)",
+      "Packaging and branded documentation materials",
+      "Sales & marketing expenses (fuel and transport for in-person pitches)",
     ],
   },
   {
     title: "Revenue Streams",
     area: "lg:col-start-4 lg:col-span-2 lg:row-start-3",
     items: [
-      "One-off sale of stands (Starter RM40, Enterprise RM350)",
-      "Bulk B2B orders",
-      "Future: replacement inserts and multi-branch packages",
+      "B2C Unit Sales: RM 40 / stand",
+      "B2B Enterprise Packages: RM 350 / set",
+      "Custom branding & setup charges",
+      "Replacement tags & expansion packages",
     ],
   },
 ];

@@ -99,7 +99,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
-10. Check the drafted vision, mission, objectives, BMC and problems list against what the team actually submitted.
+10. Check the drafted vision, mission, objectives and problems list against what the team actually submitted. (BMC updated from the submitted canvas.)
 
 ## Getting started (new teammate)
 
