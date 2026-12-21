@@ -32,7 +32,7 @@ function TeamPage() {
       <PageHero
         eyebrow="Our Team"
         title="Who is in RevuTAP"
-        intro="Eight students from APK Section 13 at Universiti Malaysia Sabah. Select a member to view their draft portfolio."
+        intro="Eight students from APK Section 13 at Universiti Malaysia Sabah. Select a member to view their portfolio."
       />
 
       <Section title="Company structure">
@@ -65,7 +65,7 @@ function TeamPage() {
               <p className="text-sm text-primary">{m.role}</p>
               <p className="mt-2 grow text-sm leading-relaxed text-muted-foreground">{m.summary}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                {m.draft ? "View draft portfolio" : "View portfolio"}{" "}
+                View portfolio{" "}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
@@ -76,7 +76,7 @@ function TeamPage() {
       <Section
         title="Management of group tasks"
         muted
-        intro="These draft tasks show how we split the work. Each member will check their own list."
+        intro="How we split the work between the eight of us."
       >
         <DataTable
           head={["Area", "Owner", "Key tasks"]}
