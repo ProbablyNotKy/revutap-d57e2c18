@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, CheckCircle2, Rocket } from "lucide-react";
-import { Card, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, PageHero, Section } from "@/components/site/report";
 
 export const Route = createFileRoute("/problems-and-future")({
   head: () => ({ meta: [{ title: "Problems, Solutions & Future — RevuTAP" }] }),
@@ -124,12 +124,6 @@ function ProblemsPage() {
               {f.text}
             </Card>
           ))}
-        </div>
-        <div className="mt-6">
-          <Todo>
-            Check these problems and suggestions with the team, and add any real problem we have
-            missed.
-          </Todo>
         </div>
       </Section>
     </>
