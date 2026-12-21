@@ -160,3 +160,24 @@ export const formatPostDate = (iso: string) =>
     month: "short",
     year: "numeric",
   });
+
+/**
+ * Every photo from the two expo thank-you carousels (21 Dec 2026), plus the Dr Thara post.
+ * Customers at Booth D20 L on 8 Dec 2026 holding what they bought.
+ */
+const goodiesUrl = "https://www.instagram.com/p/DhN7fCTkhhe/";
+const supportUrl = "https://www.instagram.com/p/DhN7ysDksS1/";
+
+export const boothCustomerPhotos: { src: string; url: string }[] = [
+  { src: "/photos/instagram/thanks-dr-thara.jpg", url: "https://www.instagram.com/p/DhN79JQSMMW/" },
+  { src: "/photos/instagram/thanks-goodies.jpg", url: goodiesUrl },
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
+    src: `/photos/instagram/booth/goodies-${n}.jpg`,
+    url: goodiesUrl,
+  })),
+  { src: "/photos/instagram/thanks-booth-support.jpg", url: supportUrl },
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
+    src: `/photos/instagram/booth/support-${n}.jpg`,
+    url: supportUrl,
+  })),
+];
