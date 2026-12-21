@@ -93,7 +93,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
 3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
-4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even calculator starts at RM52.95 and can be changed for demos.
+4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even is shown as a fixed result (the interactive calculator was removed at the owner's request).
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
 7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.

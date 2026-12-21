@@ -1,4 +1,4 @@
-import { BreakEven, FinancialCharts, ExpoChart } from "@/components/site/Results";
+import { FinancialCharts, ExpoChart } from "@/components/site/Results";
 import {
   totalSales,
   costOfSales,
@@ -11,7 +11,7 @@ import {
 } from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
+import { Card, DataTable, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
 import { team } from "@/content/team";
 import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
@@ -119,17 +119,13 @@ function FinancialPage() {
             <strong className="text-primary">{breakEvenStands} stands</strong>. Selling just 2
             stands covers our fixed costs; the 50-stand order covered them many times over.
           </p>
-          <BreakEven />
         </Card>
       </Section>
 
       <Section title="Sales receipts" muted>
         <DataTable
           head={["Date", "Client", "Description", "Amount"]}
-          rows={[
-            ...receipts.map((r) => [r.date, r.client, r.detail, rm(r.amount)]),
-            ["—", "—", "Other sales", <TBC key="a" />],
-          ]}
+          rows={receipts.map((r) => [r.date, r.client, r.detail, rm(r.amount)])}
           foot={["", "", "Total sales so far", rm(totalSales)]}
         />
       </Section>

@@ -13,6 +13,7 @@ import {
 import hero from "@/assets/hero.jpg";
 import { Card, ImageSlot, Section, Todo } from "@/components/site/report";
 import { navItems } from "@/components/site/SiteLayout";
+import { TeaserHero } from "@/components/site/TeaserHero";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,7 +51,11 @@ const industries = [
 function Index() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-24">
+      <TeaserHero />
+      <section
+        id="intro"
+        className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-24"
+      >
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-accent-foreground">
             <Star className="h-3.5 w-3.5 fill-star text-star" /> APK Section 13 · Entrepreneurship

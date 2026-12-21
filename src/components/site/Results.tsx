@@ -1,15 +1,7 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { rm, expoSalesTotal, expoSales, expoCostTotal } from "@/content/expo";
 import { irlRevenue, irlCost, startupCapital, fixedCosts } from "@/content/costing";
-import {
-  totalSales,
-  totalExpenses,
-  netProfit,
-  closingCash,
-  receipts,
-  breakEvenUnits,
-} from "@/content/results";
+import { totalSales, totalExpenses, netProfit, closingCash, receipts } from "@/content/results";
 
 type Row = [string, number];
 function Bars({ title, rows, note }: { title: string; rows: Row[]; note: string }) {
@@ -135,35 +127,5 @@ export function ExpoChart() {
       rows={rows}
       note={rows[0][0] + " brought in the most revenue at " + rm(rows[0][1]) + "."}
     />
-  );
-}
-export function BreakEven() {
-  const [value, setValue] = useState(fixedCosts.toFixed(2));
-  const result = breakEvenUnits(value);
-  return (
-    <div className="mt-5 border-t border-border pt-5">
-      <label className="block text-sm font-semibold">
-        Fixed costs (RM)
-        <input
-          className="mt-2 block w-full max-w-xs rounded-xl border border-input bg-background px-3 py-2 text-base"
-          type="text"
-          inputMode="decimal"
-          placeholder="e.g. 52.95"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-        />
-      </label>
-      <p aria-live="polite" className="mt-3 font-bold text-primary">
-        {result === null
-          ? value
-            ? "Enter a non-negative amount with up to two decimal places."
-            : "Break-even point pending"
-          : "Break-even at " + result + (result === 1 ? " stand" : " stands")}
-      </p>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Our fixed costs are {rm(fixedCosts)}. Change the figure to see how the break-even point
-        moves. We use the full cost per stand and round up to whole stands.
-      </p>
-    </div>
   );
 }
