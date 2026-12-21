@@ -8,7 +8,7 @@ RevuTap is a student entrepreneurship venture from Kota Kinabalu, Sabah, Malaysi
 
 This repository is the team's **report website**. It started as a one-page sales landing page and is being turned into the graded e-Portfolio report described in docs/RUBRIC.md.
 
-- Live site: https://revutap.lovable.app
+- Live site: Vercel (auto-deploys from `main`) and https://revutap.lovable.app (Lovable's copy)
 - Instagram: https://www.instagram.com/official.revutap/
 - TikTok: https://www.tiktok.com/@off.revutap
 - Business email: revutapkk@gmail.com
@@ -26,7 +26,7 @@ This repository is the team's **report website**. It started as a one-page sales
 - Google review links must use the direct review form format, never a normal Google Maps listing link:
   `https://search.google.com/local/writereview?placeid=<PLACE_ID>`
 - Give copy-paste-ready scripts, messages and checklists without unnecessary preamble.
-- Hosting stays on Lovable's free plan. Do not move the site to Vercel or another host.
+- Hosting is free only: Vercel's Hobby plan, with Lovable's own free hosting as the backup. No paid plans.
 - The individual portfolios were drafted on purpose ("make it up but realistic"), based on the real work of the project. They stay marked as drafts until each member has checked their own page. Never remove a draft marker on someone's behalf.
 - Never invent numbers for sales, costs, followers or engagement. Real figures come from the team. Until then, leave the placeholder.
 - This repository is shared. Do not commit personal phone numbers, IC numbers, home addresses or other private details of members or clients.
@@ -101,9 +101,17 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 ## Workflow for teammates (several people, one repo)
 
 - This repo syncs both ways with Lovable on `main`. A push to `main` appears in the Lovable editor, and a Lovable edit is committed here.
-- The live site only changes when someone clicks **Publish → Update** in Lovable.
+- **Vercel** deploys every push to `main` automatically (production), and every other branch as a preview link. Check the deployment in the Vercel dashboard after pushing.
+- revutap.lovable.app only changes when someone clicks **Publish → Update** in Lovable.
 - Always `git pull` before you start, and push small commits often so others do not conflict with you.
 - Split work by page or file (for example, one person owns `financial.tsx`, another `src/content/team.ts`) to avoid editing the same file at the same time.
-- Keep `main` working: run `bun run build` and `bun run test` before pushing.
+- Keep `main` working: run `bun run build` and `bun run test` before pushing. A broken build on `main` stops the Vercel deploy.
 - Never force-push, rebase or amend commits that are already pushed. That rewrites Lovable's history and can lose work.
 - When you finish an item from the to-do list above, update the list in this file in the same commit.
+
+## Vercel hosting notes
+
+- The app is server-rendered (TanStack Start + nitro), not a static SPA. Nitro detects Vercel during the build and writes `.vercel/output` (Build Output API) with one server function that handles every route. So **do not add a `vercel.json` rewrite to `/index.html`**: there is no `index.html`, and that rewrite would break the site.
+- Vercel settings: Framework Preset "Other", Build Command `bun run build`, leave Output Directory and Install Command empty (bun is detected from `bun.lock`).
+- Locally, `bun run build` builds for Cloudflare (Lovable's default). To test the Vercel output, run `VERCEL=1 bun run build` and check `.vercel/output/` (do not commit it).
+- Vercel's free Hobby plan only deploys commits from a **private** repo when the commit author is the Vercel account owner. Commits by teammates, Lovable or AI agents are blocked unless the repo is public (or the owner redeploys them). If a deploy shows "blocked", that is why.
