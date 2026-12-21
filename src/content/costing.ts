@@ -36,11 +36,5 @@ export const irlGrossProfit = irlRevenue - irlCost; // 1,570.29
 /** Marketing cost: free. The team used calls and personal connections. */
 export const MARKETING_COST = 0;
 
-/**
- * ESTIMATE, not an actual cost: courier of 50 stands (about 10 kg in one box)
- * from Kota Kinabalu to Labuan at intra-East Malaysia courier rates.
- */
-export const DELIVERY_ESTIMATE = 45;
-
 /** Software and website: free, built in-house by the team. */
 export const SOFTWARE_COST = 0;
