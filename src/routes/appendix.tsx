@@ -101,6 +101,12 @@ function AppendixPage() {
             caption="WhatsApp outreach: pitching to a business contact, sharing our website and setting up a video call. Contact details hidden."
             fit="contain"
           />
+          <Photo
+            src="/photos/whatsapp-outreach-beach-club.jpg"
+            alt="WhatsApp message about helping UMS Beach Club get more reviews from UMS students, with the name hidden"
+            caption="WhatsApp outreach: pitching review collection to UMS Beach Club. Name hidden."
+            fit="contain"
+          />
         </div>
       </Section>
 

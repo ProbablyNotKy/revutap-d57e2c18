@@ -129,23 +129,34 @@ function MarketingPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10 grid items-center gap-8 md:grid-cols-5">
-          <div className="md:col-span-2">
-            <h3 className="text-lg font-bold">Outreach in practice</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">
-              A real WhatsApp pitch to a business contact. We kept it casual and local, said who the
-              product is for (restaurants and shops), shared our website so they could see the
-              stand, and set up a video call to walk them through it.
-            </p>
-          </div>
-          <div className="md:col-span-3">
-            <Photo
-              src="/photos/whatsapp-outreach.jpg"
-              alt="WhatsApp chat pitching RevuTAP to a business contact, with the contact's name hidden"
-              caption="Contact's name and photo hidden for privacy."
-              aspect="aspect-[2/1]"
-              fit="contain"
-            />
+        <div className="mt-10">
+          <h3 className="text-lg font-bold">Outreach in practice</h3>
+          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
+            Two real WhatsApp pitches. In the first, we kept it casual and local, said who the
+            product is for (restaurants and shops), shared our website so they could see the stand,
+            and set up a video call to walk them through it. In the second, we pitched the idea of
+            UMS Beach Club collecting more reviews from UMS students, with free games as a possible
+            reward for reviews.
+          </p>
+          <div className="mt-6 grid items-start gap-6 md:grid-cols-5">
+            <div className="md:col-span-3">
+              <Photo
+                src="/photos/whatsapp-outreach.jpg"
+                alt="WhatsApp chat pitching RevuTAP to a business contact, with the contact's name hidden"
+                caption="Pitch to a business contact. Name and photo hidden for privacy."
+                aspect="aspect-[2/1]"
+                fit="contain"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Photo
+                src="/photos/whatsapp-outreach-beach-club.jpg"
+                alt="WhatsApp message about helping UMS Beach Club get more reviews from UMS students, with the name hidden"
+                caption="Pitch about UMS Beach Club reviews. Name hidden for privacy."
+                aspect="aspect-square"
+                fit="contain"
+              />
+            </div>
           </div>
         </div>
       </Section>
