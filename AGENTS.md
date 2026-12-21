@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+# Project context
+
+Before doing anything in this repository, read [CLAUDE.md](CLAUDE.md). It has the project brief, the standing rules, the site structure, the open to-dos and the team workflow. The lecturer's full rubric is in [docs/RUBRIC.md](docs/RUBRIC.md).
