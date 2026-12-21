@@ -129,24 +129,13 @@ function MarketingPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10 grid items-center gap-8 md:grid-cols-5">
-          <div className="md:col-span-2">
-            <h3 className="text-lg font-bold">Outreach in practice</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">
-              A real WhatsApp pitch to a business contact. We kept it casual and local, said who the
-              product is for (restaurants and shops), shared our website so they could see the
-              stand, and set up a video call to walk them through it.
-            </p>
-          </div>
-          <div className="md:col-span-3">
-            <Photo
-              src="/photos/whatsapp-outreach.jpg"
-              alt="WhatsApp chat pitching RevuTAP to a business contact, with the contact's name hidden"
-              caption="Contact's name and photo hidden for privacy."
-              aspect="aspect-[2/1]"
-              fit="contain"
-            />
-          </div>
+        <div className="mt-10 max-w-3xl">
+          <h3 className="text-lg font-bold">Outreach in practice</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">
+            We pitched over WhatsApp first: a casual, local message saying who the product is for
+            (restaurants and shops), then a link to our website so the owner could see the stand,
+            then a video call to walk them through it.
+          </p>
         </div>
       </Section>
 
