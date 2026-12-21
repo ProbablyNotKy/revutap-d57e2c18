@@ -9,7 +9,6 @@ import {
   PageHero,
   Photo,
   Section,
-  TBC,
   Todo,
 } from "@/components/site/report";
 import { EngagementTable } from "@/components/site/Engagement";
@@ -222,7 +221,6 @@ function AchievementsPage() {
           rows={[
             ["Island Rollers Legacy (B2B)", "Labuan", "50 stands", rm(b2bSalesTotal)],
             ["Course expo (consumer products)", "Expo booth", "124 pieces", rm(expoSalesTotal)],
-            ["Other B2B clients", "—", "—", <TBC key="t" />],
           ]}
           foot={["Total confirmed so far", "", "", rm(b2bSalesTotal + expoSalesTotal)]}
         />
