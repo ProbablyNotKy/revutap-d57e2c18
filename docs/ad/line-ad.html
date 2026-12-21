@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#F6EBD9;}
+  svg{display:block}
+  .t{font-family:"Inter Display","Inter",sans-serif;fill:#1B2A6B}
+</style></head>
+<body>
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F5B800" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#F5B800" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="star" viewBox="-12 -12 24 24">
+      <path d="M0,-10 L2.9,-3.6 9.5,-3.1 4.5,1.3 6,8 0,4.4 -6,8 -4.5,1.3 -9.5,-3.1 -2.9,-3.6Z"/>
+    </symbol>
+  </defs>
+  <rect width="1280" height="720" fill="#F6EBD9"/>
+  <!-- faint paper grid of flowing guide lines -->
+  <g id="flows" fill="none" stroke="#1B2A6B" stroke-opacity=".10" stroke-width="1.2"></g>
+  <circle id="glowc" cx="600" cy="360" r="260" fill="url(#glow)" opacity="0"/>
+
+  <g id="scene" fill="none" stroke="#1B2A6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- lead line that flows in and becomes the stand base -->
+    <path id="lead" pathLength="1" d="M-40,600 C120,520 220,690 360,600 S420,540 410,545"/>
+    <!-- stand -->
+    <path id="base" pathLength="1" d="M410,545 L790,545 L740,510 L460,510 Z"/>
+    <path id="panel" pathLength="1" d="M496,510 L496,182 Q496,162 516,162 L684,162 Q704,162 704,182 L704,510"/>
+    <path id="panelIn" pathLength="1" stroke-width="1.5" stroke-opacity=".5" d="M512,500 L512,190 Q512,178 524,178 L676,178 Q688,178 688,190 L688,500"/>
+    <!-- NFC mark -->
+    <g id="nfc" stroke="#1B2A6B">
+      <path class="arc" pathLength="1" d="M588,300 Q600,318 588,336"/>
+      <path class="arc" pathLength="1" d="M602,288 Q622,318 602,348"/>
+      <path class="arc" pathLength="1" d="M616,276 Q644,318 616,360"/>
+    </g>
+    <!-- QR -->
+    <g id="qr" stroke-width="2">
+      <rect class="q" pathLength="1" x="570" y="410" width="60" height="60" rx="4"/>
+      <rect class="q" pathLength="1" x="578" y="418" width="14" height="14"/>
+      <rect class="q" pathLength="1" x="608" y="418" width="14" height="14"/>
+      <rect class="q" pathLength="1" x="578" y="448" width="14" height="14"/>
+      <path class="q" pathLength="1" d="M606,450 L622,450 M606,460 L614,460 M618,458 L622,462"/>
+    </g>
+    <!-- stars on the stand -->
+    <g id="standStars" fill="#F5B800" stroke="none"></g>
+  </g>
+
+  <!-- ripples -->
+  <g id="ripples" fill="none" stroke="#F5B800" stroke-width="2.5"></g>
+
+  <!-- phone -->
+  <g id="phone" fill="none" stroke="#1B2A6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path id="phoneBody" pathLength="1" fill="#F6EBD9" d="M-70,-140 Q-70,-160 -50,-160 L50,-160 Q70,-160 70,-140 L70,140 Q70,160 50,160 L-50,160 Q-70,160 -70,140 Z"/>
+    <path id="phoneNotch" pathLength="1" stroke-width="2" d="M-18,-146 L18,-146"/>
+    <g id="phoneStars" fill="#F5B800" stroke="#F5B800" stroke-width="1"></g>
+    <path id="phoneLine1" pathLength="1" stroke-width="2" stroke-opacity=".5" d="M-40,40 L40,40"/>
+    <path id="phoneLine2" pathLength="1" stroke-width="2" stroke-opacity=".5" d="M-40,56 L20,56"/>
+    <g id="phoneBtn"><rect x="-40" y="84" width="80" height="26" rx="13" fill="#1B2A6B" stroke="none"/>
+      <text x="0" y="101" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#F6EBD9" stroke="none" letter-spacing="1">POST</text></g>
+  </g>
+
+  <!-- copy -->
+  <text id="cap" class="t" x="640" y="640" text-anchor="middle" font-size="30" font-weight="300" letter-spacing="6"></text>
+  <g id="end" opacity="0">
+    <text class="t" x="640" y="318" text-anchor="middle" font-size="64" font-weight="300" letter-spacing="1">Five stars,</text>
+    <text class="t" x="640" y="394" text-anchor="middle" font-size="64" font-weight="600" fill="#1B2A6B">one tap <tspan fill="#C99400">away.</tspan></text>
+    <text class="t" x="640" y="470" text-anchor="middle" font-size="18" font-weight="500" letter-spacing="10">REVUTAP</text>
+  </g>
+  <g id="endStars" fill="#F5B800"></g>
+  <path id="endRule" pathLength="1" fill="none" stroke="#1B2A6B" stroke-width="1.5" d="M560,430 L720,430"/>
+</svg>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const draw=(el,p)=>{el.style.strokeDasharray="1 1";el.style.strokeDashoffset=String(1-p);};
+// flowing background lines
+const flows=$("flows");const flowEls=[];
+for(let i=0;i<9;i++){const p=document.createElementNS(NS,"path");p.setAttribute("pathLength","1");flows.appendChild(p);flowEls.push(p);}
+function flowPath(i,t){const y=80+i*70;const ph=t*0.6+i*0.7;let d=`M-20,${y}`;for(let x=0;x<=1300;x+=65){d+=` L${x},${(y+Math.sin(x/170+ph)*18+Math.sin(x/61+ph*1.7)*4).toFixed(1)}`;}return d;}
+function mkStars(g,n,cx,cy,gap,size){g.innerHTML="";const out=[];for(let i=0;i<n;i++){const u=document.createElementNS(NS,"use");u.setAttribute("href","#star");u.setAttribute("width",size);u.setAttribute("height",size);u.dataset.x=cx+(i-(n-1)/2)*gap-size/2;u.dataset.y=cy-size/2;g.appendChild(u);out.push(u);}return out;}
+const pStars=mkStars($("phoneStars"),5,0,-40,26,22);
+const sStars=mkStars($("standStars"),5,600,128,30,22);
+const eStars=mkStars($("endStars"),5,640,220,46,34);
+function place(u,s,o,dy=0){const x=+u.dataset.x,y=+u.dataset.y+dy;const w=+u.getAttribute("width");u.setAttribute("transform",`translate(${x+w/2},${y+w/2}) scale(${s}) translate(${-x-w/2},${-y-w/2})`);u.setAttribute("x",x);u.setAttribute("y",y);u.style.opacity=o;}
+function caption(t){const c=$("cap");let txt="",o=0;
+  const caps=[[2.0,4.2,"YOUR COUNTER."],[5.0,7.4,"ONE TAP."],[7.6,9.4,"FIVE STARS."]];
+  for(const [a,b,s] of caps){if(t>=a&&t<b){txt=s;o=Math.min(seg(t,a,a+.5),1-seg(t,b-.5,b));}}
+  c.textContent=txt;c.style.opacity=o;c.setAttribute("letter-spacing",(6+ (1-o)*6).toFixed(1));}
+window.render=function(t){
+  flowEls.forEach((p,i)=>{p.setAttribute("d",flowPath(i,t));draw(p,eio(seg(t,0.1+i*0.08,1.6+i*0.08)));});
+  // scene in
+  draw($("lead"),eio(seg(t,0.2,1.6)));
+  draw($("base"),eio(seg(t,1.3,2.3)));
+  draw($("panel"),eio(seg(t,1.8,3.0)));
+  draw($("panelIn"),eio(seg(t,2.6,3.4)));
+  [...document.querySelectorAll("#nfc .arc")].forEach((a,i)=>draw(a,eo(seg(t,3.0+i*0.15,3.5+i*0.15))));
+  [...document.querySelectorAll("#qr .q")].forEach((a,i)=>draw(a,eo(seg(t,3.3+i*0.08,3.9+i*0.08))));
+  // phone enters 4.0 -> 5.0, taps 5.0
+  const pin=eio(seg(t,3.9,5.0));
+  const tap=seg(t,5.0,5.25), rel=seg(t,5.25,5.6);
+  const nudge=Math.sin(Math.PI*clamp(tap+rel*0))*0;
+  let px=1450-(1450-770)*pin, py=330+ (1-pin)*40, rot=-8-14*pin;
+  const press=(t<5.25?eo(tap):1-eo(rel))*18; px-=press;
+  $("phone").setAttribute("transform",`translate(${px},${py}) rotate(${rot})`);
+  draw($("phoneBody"),eio(seg(t,3.9,4.7)));$("phoneBody").style.fillOpacity=seg(t,4.4,4.8);draw($("phoneNotch"),eo(seg(t,4.5,4.8)));
+  draw($("phoneLine1"),eo(seg(t,6.6,7.0)));draw($("phoneLine2"),eo(seg(t,6.7,7.1)));
+  $("phoneBtn").style.opacity=seg(t,7.0,7.4);
+  // ripples from contact point
+  const rg=$("ripples");rg.innerHTML="";
+  for(let k=0;k<3;k++){const p=seg(t,5.1+k*0.22,6.4+k*0.22);if(p>0&&p<1){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",610);c.setAttribute("cy",318);c.setAttribute("r",(10+eo(p)*150).toFixed(1));c.style.opacity=(1-p)*0.9;rg.appendChild(c);}}
+  $("glowc").style.opacity=seg(t,5.1,5.6)*(1-seg(t,9.2,10));
+  pStars.forEach((u,i)=>{const p=seg(t,5.6+i*0.16,6.0+i*0.16);place(u,back(p),p>0?1:0);});
+  sStars.forEach((u,i)=>{const p=seg(t,7.6+i*0.12,8.2+i*0.12);place(u,back(p),p>0?1:0,(1-eo(p))*60);});
+  // outro: scene drifts & fades, tagline rises
+  const out=eio(seg(t,9.2,10.2));
+  $("scene").setAttribute("transform",`translate(0,${-out*30})`);
+  $("scene").style.opacity=1-out;$("phone").style.opacity=1-out;
+  caption(t);
+  const e=eo(seg(t,10.0,11.0));
+  $("end").style.opacity=e;$("end").setAttribute("transform",`translate(0,${(1-e)*24})`);
+  eStars.forEach((u,i)=>{const p=seg(t,10.4+i*0.12,10.9+i*0.12);place(u,back(p),p>0?1:0);});
+  draw($("endRule"),eio(seg(t,11.0,11.8)));
+  $("endRule").style.opacity=t>11?1:0;
+  // final fade (loop-friendly)
+  document.getElementById("s").style.opacity=1-seg(t,13.4,14);
+};
+render(0);
+</script>
+</body></html>

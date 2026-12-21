@@ -1,4 +1,5 @@
 import { Campaigns } from "@/components/site/Campaigns";
+import { LineAd } from "@/components/site/LineAd";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
 import { postsOfType } from "@/content/instagram";
 import { createFileRoute } from "@tanstack/react-router";
@@ -160,6 +161,8 @@ function MarketingPage() {
           </div>
         </div>
       </Section>
+
+      <LineAd />
 
       <Section title="Teaser, soft-sell and hard-sell content" muted>
         <Campaigns />
