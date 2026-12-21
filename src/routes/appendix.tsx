@@ -1,9 +1,10 @@
+import { Campaigns } from "@/components/site/Campaigns";
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 import { ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
 
 export const Route = createFileRoute("/appendix")({
-  head: () => ({ meta: [{ title: "Appendix — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Appendix — RevuTAP" }] }),
   component: AppendixPage,
 });
 
@@ -47,8 +48,7 @@ function AppendixPage() {
         </ul>
         <div className="mt-6">
           <Todo>
-            Link each document to its PDF. The PDFs are ready, but they show a personal phone
-            number, so decide whether to publish them or a redacted copy.
+            Add redacted PDFs with personal contact details removed.
           </Todo>
         </div>
       </Section>
@@ -62,23 +62,7 @@ function AppendixPage() {
       </Section>
 
       <Section title="Social media postings">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <ImageSlot label="Teaser posts" aspect="aspect-square" />
-          <Photo
-            src="/photos/meet-revutap-poster.jpg"
-            alt="Meet RevuTap poster"
-            caption="Soft-sell: Meet RevuTap!"
-            aspect="aspect-square"
-            fit="contain"
-          />
-          <Photo
-            src="/photos/expo-price-list.jpg"
-            alt="Expo price list poster"
-            caption="Hard-sell: expo price list (ornaments later reduced to RM3/RM4)"
-            aspect="aspect-square"
-            fit="contain"
-          />
-        </div>
+        <Campaigns />
       </Section>
 
       <Section title="Customer and local business feedback" muted>
@@ -90,6 +74,29 @@ function AppendixPage() {
       </Section>
 
       <Section title="Photo gallery">
+        <div className="mb-6 flex flex-wrap gap-5 font-semibold text-primary underline">
+          <a
+            href="https://www.instagram.com/official.revutap/p/DhN79JQSMMW/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Customer appreciation ↗
+          </a>
+          <a
+            href="https://www.instagram.com/official.revutap/p/DhN7ysDksS1/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Booth visitors ↗
+          </a>
+          <a
+            href="https://www.instagram.com/official.revutap/p/DhN7fCTkhhe/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Merchandise purchases ↗
+          </a>
+        </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Photo
             src="/photos/expo-stock-stickers.jpg"
@@ -107,7 +114,7 @@ function AppendixPage() {
             caption="Expo stock: squishies"
           />
           {[4, 5, 6].map((n) => (
-            <ImageSlot key={n} label={`Photo ${n}: booth, team, events`} />
+            <ImageSlot key={n} label={`Photo ${n}: booth, deliveries, installs or team`} />
           ))}
         </div>
       </Section>

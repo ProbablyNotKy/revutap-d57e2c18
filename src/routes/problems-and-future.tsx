@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, Rocket } from "lucide-react";
 import { Card, PageHero, Section, Todo } from "@/components/site/report";
 
 export const Route = createFileRoute("/problems-and-future")({
-  head: () => ({ meta: [{ title: "Problems, Solutions & Future — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Problems, Solutions & Future — RevuTAP" }] }),
   component: ProblemsPage,
 });
 
@@ -51,7 +51,7 @@ const future = [
   },
   {
     title: "Do better: collect proof",
-    text: "Record each client's Google review count before and after installing RevuTap, to show results in numbers.",
+    text: "Record each client's Google review count before and after installing RevuTAP, to show results in numbers.",
   },
   {
     title: "Do better: target more walk-in sales",
@@ -59,7 +59,7 @@ const future = [
   },
   {
     title: "Future: more industries",
-    text: "Package RevuTap for clinics, salons, car rentals and tour operators across Sabah.",
+    text: "Package RevuTAP for clinics, salons, car rentals and tour operators across Sabah.",
   },
   {
     title: "Future: more products",

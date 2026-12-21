@@ -1,10 +1,11 @@
+import { Campaigns } from "@/components/site/Campaigns";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
+import { Card, PageHero, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/marketing")({
-  head: () => ({ meta: [{ title: "Marketing — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Marketing — RevuTAP" }] }),
   component: MarketingPage,
 });
 
@@ -29,27 +30,6 @@ const salesSteps = [
   },
 ];
 
-const contentTypes = [
-  {
-    title: "Teaser",
-    image: null,
-    text: "Before launch: mystery posts and 'coming soon' videos to build curiosity about tap-to-review.",
-  },
-  {
-    title: "Soft-sell",
-    image: {
-      src: "/photos/meet-revutap-poster.jpg",
-      alt: "Meet RevuTap poster explaining the NFC review stand",
-    },
-    text: "Educational posts that explain the idea, like our 'Meet RevuTap!' poster: what the stand does and why Google reviews matter.",
-  },
-  {
-    title: "Hard-sell",
-    image: { src: "/photos/expo-price-list.jpg", alt: "RevuTap expo price list poster" },
-    text: "Direct offers with prices and a call to action, like our expo price list poster for Booth D20 L on 8 Dec 2026.",
-  },
-];
-
 const linkTitle = "flex items-center gap-2 hover:text-primary";
 
 function MarketingPage() {
@@ -57,8 +37,8 @@ function MarketingPage() {
     <>
       <PageHero
         eyebrow="Marketing"
-        title="How we promoted RevuTap"
-        intro="RevuTap sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
+        title="How we promoted RevuTAP"
+        intro="RevuTAP sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
       />
 
       <Section title="Digital channels">
@@ -70,7 +50,7 @@ function MarketingPage() {
               </a>
             }
           >
-            Product photos, client installs and how-to posts at @official.revutap.
+            Product packages, review tips and booth photos at @official.revutap.
           </Card>
           <Card
             title={
@@ -79,7 +59,7 @@ function MarketingPage() {
               </a>
             }
           >
-            Short videos of the one-tap demo at @off.revutap.
+            Product introductions and event videos at @off.revutap.
           </Card>
           <Card
             title={
@@ -121,7 +101,7 @@ function MarketingPage() {
               </span>
             }
           >
-            The stand itself works as a poster: every client's counter shows the RevuTap look to
+            The stand itself works as a poster: every client's counter shows the RevuTAP look to
             their customers.
           </Card>
           <Card
@@ -150,34 +130,39 @@ function MarketingPage() {
       </Section>
 
       <Section title="Teaser, soft-sell and hard-sell content" muted>
-        <div className="grid gap-6 md:grid-cols-3">
-          {contentTypes.map((c) => (
-            <div key={c.title}>
-              {c.image ? (
-                <Photo src={c.image.src} alt={c.image.alt} aspect="aspect-[4/5]" fit="contain" />
-              ) : (
-                <ImageSlot label={`${c.title} post`} aspect="aspect-[4/5]" />
-              )}
-              <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
-              <p className="mt-1 text-muted-foreground">{c.text}</p>
-            </div>
-          ))}
-        </div>
+        <Campaigns />
         <div className="mt-6">
-          <Todo>
-            A teaser post or video (screenshot or link), and the WhatsApp message used for outreach.
-          </Todo>
+          <Todo>Add a redacted WhatsApp outreach example.</Todo>
         </div>
       </Section>
-
-      <Section title="Stalls, events and visits">
-        <Todo>
-          Photos and a short write-up of any booth, expo day, pitching event or business visit.
-        </Todo>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Event photo 1" />
-          <ImageSlot label="Event photo 2" />
-          <ImageSlot label="Event photo 3" />
+      <Section
+        title="Karnival Keusahawanan APK"
+        intro="8 December 2026 · Booth D20 L · Foyer PPIB, UMS"
+      >
+        <p className="max-w-3xl leading-relaxed">
+          We promoted our NFC stand to business owners and offered small items for students and
+          visitors. Our Instagram caption advertised stickers at RM1 each, car ornaments at RM5 and
+          squishies at RM10. The printed price list showed RM6 for ornaments. When the ornaments
+          arrived smaller than expected, we lowered the price to RM3 for mini ornaments and RM4 for
+          standard ones. We sold stickers in bundles of three for RM1 and squishies at RM8 or RM10,
+          depending on the type.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-6 font-semibold text-primary underline">
+          <a
+            href="https://www.instagram.com/official.revutap/p/DgooaS0PapS/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Booth announcement ↗
+          </a>
+          <a
+            href="https://www.instagram.com/official.revutap/p/DgopO0Jv60E/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Instagram prices ↗
+          </a>
+          <a href="/achievements#expo">Actual sales and profit →</a>
         </div>
       </Section>
     </>

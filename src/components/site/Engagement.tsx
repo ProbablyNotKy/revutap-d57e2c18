@@ -9,9 +9,8 @@ const pct = (n: number | null) => (n == null ? "—" : `${n.toFixed(2)}%`);
 export function EngagementTable() {
   const rates = platforms.map(platformRate);
   const known = rates.filter((r): r is number => r != null);
-  const average: number | null = known.length
-    ? known.reduce((a, b) => a + b, 0) / known.length
-    : null;
+  const average: number | null =
+    known.length === platforms.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-border bg-card">
@@ -73,7 +72,7 @@ function NumberField({
   onChange: (v: string) => void;
 }) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
+    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
       {label}
       <input
         type="number"
@@ -81,7 +80,7 @@ function NumberField({
         inputMode="numeric"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-xl border border-input bg-background px-3 py-2 text-base focus:border-primary focus:outline-none"
+        className="w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-base focus:border-primary focus:outline-none"
       />
     </label>
   );
@@ -89,10 +88,14 @@ function NumberField({
 
 /** Interactive version of the course formula, for the presentation. */
 export function EngagementCalculator() {
-  const [engagement, setEngagement] = useState("500");
-  const [followers, setFollowers] = useState("200");
-  const [posts, setPosts] = useState("10");
-  const rate = engagementRate(Number(engagement) || 0, Number(followers) || 0, Number(posts) || 0);
+  const [engagement, setEngagement] = useState("");
+  const [followers, setFollowers] = useState("");
+  const [posts, setPosts] = useState("");
+  const rate = [engagement, followers, posts].some(
+    (v) => v === "" || Number(v) < 0 || !Number.isSafeInteger(Number(v)),
+  )
+    ? null
+    : engagementRate(Number(engagement) || 0, Number(followers) || 0, Number(posts) || 0);
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6">
@@ -103,7 +106,7 @@ export function EngagementCalculator() {
         <NumberField label="No. of posts" value={posts} onChange={setPosts} />
       </div>
       <p className="mt-5 text-muted-foreground">
-        {engagement || 0} ÷ {followers || 0} ÷ {posts || 0} × 100 ={" "}
+        {engagement || "—"} ÷ {followers || "—"} ÷ {posts || "—"} × 100 ={" "}
         <span className="text-2xl font-extrabold text-primary">{pct(rate)}</span>
       </p>
     </div>

@@ -46,7 +46,7 @@ export function SiteHeader() {
             height={40}
             className="h-10 w-10"
           />
-          RevuTap
+          RevuTAP
         </Link>
         <div className="hidden items-center gap-1 xl:flex">
           {navItems.map((item) => (
@@ -106,12 +106,12 @@ export function SiteFooter() {
               height={48}
               className="h-12 w-12"
             />
-            RevuTap
+            RevuTAP
           </span>
           <p className="mt-1 text-sm text-muted-foreground">
-            Five stars, one tap away. Kota Kinabalu, Sabah.
+            Tap. Review. Share. · UMS Kota Kinabalu, Sabah.
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">© 2026 RevuTap. All rights reserved.</p>
+          <p className="mt-1 text-sm text-muted-foreground">© 2026 RevuTAP. All rights reserved.</p>
         </div>
         <a
           href={`mailto:${EMAIL}`}
@@ -124,7 +124,7 @@ export function SiteFooter() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="RevuTap on Instagram"
+            aria-label="RevuTAP on Instagram"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:border-primary hover:text-primary"
           >
             <Instagram className="h-4 w-4" />
@@ -133,7 +133,7 @@ export function SiteFooter() {
             href={TIKTOK_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="RevuTap on TikTok"
+            aria-label="RevuTAP on TikTok"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:border-primary hover:text-primary"
           >
             <TikTokIcon className="h-4 w-4" />

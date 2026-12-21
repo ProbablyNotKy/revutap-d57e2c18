@@ -1,3 +1,13 @@
+import { BreakEven, FinancialCharts, ExpoChart } from "@/components/site/Results";
+import {
+  totalSales,
+  costOfSales,
+  grossProfit,
+  totalExpenses,
+  netProfit,
+  closingCash,
+  receipts,
+} from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
@@ -19,17 +29,10 @@ import {
   unitCosts,
 } from "@/content/costing";
 
-const totalSales = irlRevenue + expoSalesTotal; // 2,249.00
-const costOfSales = irlCost + expoCostTotal; // 553.19
-const grossProfit = totalSales - costOfSales; // 1,695.81
-const otherExpenses = MARKETING_COST + SOFTWARE_COST; // 0.00, both free
-const netProfit = grossProfit - otherExpenses; // 1,695.81
-const totalExpenses = costOfSales + otherExpenses; // 553.19
-const closingCash = startupCapital + totalSales - totalExpenses; // 2,015.81
 const pct = (n: number) => `${n.toFixed(1)}%`;
 
 export const Route = createFileRoute("/financial")({
-  head: () => ({ meta: [{ title: "Financial — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Financial — RevuTAP" }] }),
   component: FinancialPage,
 });
 
@@ -39,14 +42,14 @@ function FinancialPage() {
       <PageHero
         eyebrow="Financial"
         title="Financial report"
-        intro="Capital, costs, pricing, sales and the financial statements for the RevuTap project."
+        intro="Capital, costs, pricing, sales and the financial statements for the RevuTAP project."
       />
-      <div className="mx-auto max-w-6xl px-6 pt-10">
-        <Todo>
-          Fixed costs for the break-even point (marked "RM —"). Stand costs, sales and expo figures
-          are filled in and calculate automatically.
-        </Todo>
-      </div>
+      <Section
+        title="Sales, expenses and profit"
+        intro="Based on the Island Rollers Legacy order and our December carnival. Fixed costs for the break-even calculation still need confirmation."
+      >
+        <FinancialCharts />
+      </Section>
 
       <Section title="Start-up capital">
         <DataTable
@@ -98,10 +101,7 @@ function FinancialPage() {
             Selling price RM40.00 − cost per stand {rm(costPerStand)} = {rm(contributionPerStand)}{" "}
             towards fixed costs from every stand sold.
           </p>
-          <p className="mt-2">
-            Fixed costs (demo stands, marketing, etc.): RM — · Break-even: RM — ÷{" "}
-            {rm(contributionPerStand)} = — stands
-          </p>
+          <BreakEven />
         </Card>
         <div className="mt-6">
           <Todo>
@@ -111,13 +111,11 @@ function FinancialPage() {
         </div>
       </Section>
 
-      <Section title="Sales" muted>
+      <Section title="Sales receipts" muted>
         <DataTable
           head={["Date", "Client", "Description", "Amount"]}
           rows={[
-            ["24/11/2026", "Island Rollers Legacy", "50% deposit, 50 stands", "RM1,000.00"],
-            ["12/12/2026", "Island Rollers Legacy", "Balance on delivery", "RM1,000.00"],
-            ["Expo", "Expo customers", "Stickers, ornaments and squishies", rm(expoSalesTotal)],
+            ...receipts.map((r) => [r.date, r.client, r.detail, rm(r.amount)]),
             ["—", "—", "Other sales", <TBC key="a" />],
           ]}
           foot={["", "", "Total sales so far", rm(totalSales)]}
@@ -126,10 +124,13 @@ function FinancialPage() {
 
       <Section
         title="Expo sales and costs"
-        intro="For the course expo we sold separate consumer products, because RevuTap's stands are a B2B product. Costs are everything bought for the expo, including stock left over."
+        intro="At Booth D20 L on 8 December 2026, we sold separate consumer products, because RevuTAP's stands are a B2B product. Costs are everything bought for the expo, including stock left over."
       >
         <ExpoSummary />
-        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+        <div className="mt-6">
+          <ExpoChart />
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div>
             <h3 className="mb-3 text-lg font-bold">Sales</h3>
             <ExpoSalesTable />
@@ -182,16 +183,15 @@ function FinancialPage() {
             </p>
           </Card>
         </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Income statement" />
-          <ImageSlot label="Cash flow statement" />
-          <ImageSlot label="Balance sheet" />
-        </div>
       </Section>
 
       <Section title="Transaction record">
         <p className="text-muted-foreground">
-          Full documents for each transaction are on the Appendix page.
+          See the{" "}
+          <Link className="text-primary underline" to="/appendix">
+            document register
+          </Link>
+          . Redacted PDFs are pending.
         </p>
         <div className="mt-6">
           <DataTable

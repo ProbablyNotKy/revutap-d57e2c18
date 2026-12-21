@@ -15,7 +15,7 @@ export function PageHero({
     <section className="bg-muted">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
+        <h1 className="mt-3 break-words text-3xl sm:text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
         {intro && (
           <div className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             {intro}
@@ -117,7 +117,7 @@ export function DataTable({
   foot?: ReactNode[];
 }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+    <div className="min-w-0 max-w-full overflow-x-auto rounded-2xl border border-border bg-card">
       <table className="w-full min-w-[480px] text-left text-sm">
         <thead className="bg-accent text-accent-foreground">
           <tr>

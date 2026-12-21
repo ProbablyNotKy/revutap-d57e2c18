@@ -41,7 +41,7 @@ This repository is the team's **report website**. It started as a one-page sales
   - 24/11/2026 invoice RT-INV-2026-001, 50% deposit RM1,000, payment advice IRL-PA-2026-041, receipt RT-OR-2026-001
   - 10/12/2026 delivery
   - 12/12/2026 balance RM1,000, payment advice IRL-PA-2026-047, receipt RT-OR-2026-002
-- Course expo: stands are B2B, so the team sold separate consumer products at the expo. Sales RM249.00 (stickers 27 bundles/81 pcs at RM1, mini ornaments 14 at RM3, standard ornaments 17 at RM4, normal squishies 4 at RM8, special squishies 8 at RM10). Costs RM123.48 (stickers 292 pcs RM18.33, ornaments 53 pcs RM47.34, squishies 15 pcs RM55.31, packaging RM2.50). Profit RM125.52. Expo held 8 Dec 2026 at Booth D20 L, Foyer PPIB, UMS. Data lives in `src/content/expo.ts`. Photos of stock and posters are in `public/photos/`; photos of the booth on the day are still to add. The price list poster shows ornaments at RM6. The ornaments were smaller than expected, so on the day the team cut the price to RM3 (mini) and RM4 (standard). The poster was kept as it is, and the price cut is told as a problem-solving story on the Achievements and Problems & Future pages.
+- Course expo: stands are B2B, so the team sold separate consumer products at the expo. Sales RM249.00 (stickers 27 bundles/81 pcs at RM1, mini ornaments 14 at RM3, standard ornaments 17 at RM4, normal squishies 4 at RM8, special squishies 8 at RM10). Costs RM123.48 (stickers 292 pcs RM18.33, ornaments 53 pcs RM47.34, squishies 15 pcs RM55.31, packaging RM2.50). Profit RM125.52. Karnival Keusahawanan APK held 8 Dec 2026 at Booth D20 L, Foyer PPIB, UMS. Data lives in `src/content/expo.ts`. Photos of stock and posters are in `public/photos/`; photos of the booth on the day are still to add. The Instagram caption advertised ornaments at RM5. The price list poster shows ornaments at RM6. The ornaments were smaller than expected, so on the day the team cut the price to RM3 (mini) and RM4 (standard). The poster was kept as it is, and the price cut is told as a problem-solving story on the Achievements and Problems & Future pages.
 - Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Marketing cost RM0 (free: calls and personal connections). Software and website RM0 (free, built in-house). No delivery cost is shown (owner's decision). Net profit so far RM1,695.81. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
@@ -90,13 +90,13 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 ## Open to-dos
 
-1. Team (owned by another teammate): the team has 8 members, so add members 6 to 8, plus real names, student IDs, roles and photos, in `src/content/team.ts`.
+1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
-3. Social numbers for Instagram and TikTok in `src/content/social.ts`, plus insight screenshots.
-4. Financial figures still missing: fixed costs (for the break-even point). Everything else on the Financial page is filled in.
+3. Confirm Instagram post count, total interactions on both platforms and insight screenshots. Public follower counts and TikTok post count added.
+4. Financial figures still missing: fixed costs (for the break-even point). Sales and financial charts use recorded receipts and costs. The break-even calculator accepts a temporary value.
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback results and client testimonials; before and after Google review counts for at least one client.
-7. Real teaser, soft-sell and hard-sell posts; event or booth photos.
+7. Campaign and booth posts linked. Add booth photos and a redacted WhatsApp outreach example.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
 10. Check the drafted vision, mission, objectives, BMC and problems list against what the team actually submitted.
