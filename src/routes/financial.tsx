@@ -7,6 +7,7 @@ import {
   netProfit,
   closingCash,
   receipts,
+  breakEvenStands,
 } from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
@@ -27,6 +28,10 @@ import {
   irlRevenue,
   SELLING_PRICE,
   unitCosts,
+  fixedCostItems,
+  demoStandsCost,
+  TEST_PRINTS_COST,
+  fixedCosts,
 } from "@/content/costing";
 
 const pct = (n: number) => `${n.toFixed(1)}%`;
@@ -46,7 +51,7 @@ function FinancialPage() {
       />
       <Section
         title="Sales, expenses and profit"
-        intro="Based on the Island Rollers Legacy order and our December carnival. Fixed costs for the break-even calculation still need confirmation."
+        intro="Based on the Island Rollers Legacy order, our December expo, and our fixed costs."
       >
         <FinancialCharts />
       </Section>
@@ -101,14 +106,21 @@ function FinancialPage() {
             Selling price RM40.00 − cost per stand {rm(costPerStand)} = {rm(contributionPerStand)}{" "}
             towards fixed costs from every stand sold.
           </p>
+          <div className="mt-5">
+            <DataTable
+              head={["Fixed cost", "Amount"]}
+              rows={fixedCostItems.map((f) => [f.item, rm(f.amount)])}
+              foot={["Total fixed costs", rm(fixedCosts)]}
+            />
+          </div>
+          <p className="mt-5 text-foreground">
+            Break-even = {rm(fixedCosts)} ÷ {rm(contributionPerStand)} ={" "}
+            {(fixedCosts / contributionPerStand).toFixed(2)}, rounded up to{" "}
+            <strong className="text-primary">{breakEvenStands} stands</strong>. Selling just 2
+            stands covers our fixed costs; the 50-stand order covered them many times over.
+          </p>
           <BreakEven />
         </Card>
-        <div className="mt-6">
-          <Todo>
-            Fixed costs (anything not tied to a single stand, e.g. demo stands, marketing, printing
-            tests). The break-even number of stands follows from it.
-          </Todo>
-        </div>
       </Section>
 
       <Section title="Sales receipts" muted>
@@ -152,6 +164,8 @@ function FinancialPage() {
               rm(irlCost),
             ],
             ["Expo", "Expo stock and packaging", rm(expoCostTotal)],
+            ["Nov 2026", "Fixed: 5 demo stands for pitches and the expo", rm(demoStandsCost)],
+            ["Nov 2026", "Fixed: test prints of the insert design", rm(TEST_PRINTS_COST)],
             ["—", "Marketing: FREE (phone calls and personal connections)", rm(MARKETING_COST)],
             ["—", "Software and website: FREE (built in-house by the team)", rm(SOFTWARE_COST)],
           ]}
@@ -164,8 +178,9 @@ function FinancialPage() {
           <Card title="Income statement">
             <p>
               Sales: {rm(totalSales)} · Cost of sales: {rm(costOfSales)} · Gross profit:{" "}
-              {rm(grossProfit)} · Marketing and software: {rm(MARKETING_COST + SOFTWARE_COST)}{" "}
-              (free) · <strong className="text-foreground">Net profit: {rm(netProfit)}</strong>
+              {rm(grossProfit)} · Fixed costs (demo stands, test prints): {rm(fixedCosts)} ·
+              Marketing and software: {rm(MARKETING_COST + SOFTWARE_COST)} (free) ·{" "}
+              <strong className="text-foreground">Net profit: {rm(netProfit)}</strong>
             </p>
           </Card>
           <Card title="Cash flow statement">
