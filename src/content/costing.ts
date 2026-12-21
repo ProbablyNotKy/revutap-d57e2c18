@@ -38,3 +38,8 @@ export const MARKETING_COST = 0;
 
 /** Software and website: free, built in-house by the team. */
 export const SOFTWARE_COST = 0;
+
+/** Start-up capital: 8 members contributed RM40 each. */
+export const MEMBERS = 8;
+export const CONTRIBUTION_PER_MEMBER = 40;
+export const startupCapital = MEMBERS * CONTRIBUTION_PER_MEMBER; // 320.00

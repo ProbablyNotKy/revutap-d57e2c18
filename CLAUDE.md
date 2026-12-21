@@ -46,7 +46,8 @@ This repository is the team's **report website**. It started as a one-page sales
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
-- Founder: Khairul Iznill bin Rusli. Other members' names are not in the repo yet.
+- Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks.
+- Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM2,015.81; balance sheet: cash RM2,015.81 = capital RM320 + retained profit RM1,695.81, no liabilities.
 
 ## Tech stack
 
@@ -89,10 +90,10 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 ## Open to-dos
 
-1. Team: real names, student IDs, roles and photos for members 2 to 5 in `src/content/team.ts`. Confirm the team size (5 assumed).
+1. Team (owned by another teammate): the team has 8 members, so add members 6 to 8, plus real names, student IDs, roles and photos, in `src/content/team.ts`.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
 3. Social numbers for Instagram and TikTok in `src/content/social.ts`, plus insight screenshots.
-4. Financial figures still missing: start-up capital, fixed costs (for break-even), opening/closing cash, balance sheet. Stand costs, sales and expo figures are done.
+4. Financial figures still missing: fixed costs (for the break-even point). Everything else on the Financial page is filled in.
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback results and client testimonials; before and after Google review counts for at least one client.
 7. Real teaser, soft-sell and hard-sell posts; event or booth photos.

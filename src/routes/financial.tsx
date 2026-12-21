@@ -6,7 +6,10 @@ import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Ex
 import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
 import {
   contributionPerStand,
+  CONTRIBUTION_PER_MEMBER,
   costPerStand,
+  MEMBERS,
+  startupCapital,
   MARKETING_COST,
   SOFTWARE_COST,
   irlCost,
@@ -22,6 +25,7 @@ const grossProfit = totalSales - costOfSales; // 1,695.81
 const otherExpenses = MARKETING_COST + SOFTWARE_COST; // 0.00, both free
 const netProfit = grossProfit - otherExpenses; // 1,695.81
 const totalExpenses = costOfSales + otherExpenses; // 553.19
+const closingCash = startupCapital + totalSales - totalExpenses; // 2,015.81
 const pct = (n: number) => `${n.toFixed(1)}%`;
 
 export const Route = createFileRoute("/financial")({
@@ -39,8 +43,8 @@ function FinancialPage() {
       />
       <div className="mx-auto max-w-6xl px-6 pt-10">
         <Todo>
-          Every amount still marked "RM —" (start-up capital, fixed costs, opening cash). Stand
-          costs, sales and expo figures are filled in and calculate automatically.
+          Fixed costs for the break-even point (marked "RM —"). Stand costs, sales and expo figures
+          are filled in and calculate automatically.
         </Todo>
       </div>
 
@@ -48,10 +52,13 @@ function FinancialPage() {
         <DataTable
           head={["Source", "Amount"]}
           rows={[
-            ["Member contributions", <TBC key="a" />],
-            ["Other (grant, loan, sponsor)", <TBC key="b" />],
+            [
+              `Member contributions (${MEMBERS} members × ${rm(CONTRIBUTION_PER_MEMBER)})`,
+              rm(startupCapital),
+            ],
+            ["Grants, loans or sponsors", rm(0)],
           ]}
-          foot={["Total capital", <TBC key="c" />]}
+          foot={["Total capital", rm(startupCapital)]}
         />
       </Section>
 
@@ -162,12 +169,17 @@ function FinancialPage() {
           </Card>
           <Card title="Cash flow statement">
             <p>
-              Opening cash: RM — · Cash in: {rm(totalSales)} · Cash out: {rm(totalExpenses)} · Net
-              cash flow: {rm(totalSales - totalExpenses)} · Closing cash: RM —
+              Opening cash (capital): {rm(startupCapital)} · Cash in from sales: {rm(totalSales)} ·
+              Cash out: {rm(totalExpenses)} · Net cash flow: {rm(totalSales - totalExpenses)} ·{" "}
+              <strong className="text-foreground">Closing cash: {rm(closingCash)}</strong>
             </p>
           </Card>
           <Card title="Balance sheet">
-            <p>Assets: RM — · Liabilities: RM — · Owners' equity: RM —</p>
+            <p>
+              Assets (cash): {rm(closingCash)} · Liabilities: {rm(0)} · Owners' equity: capital{" "}
+              {rm(startupCapital)} + retained profit {rm(netProfit)} ={" "}
+              <strong className="text-foreground">{rm(startupCapital + netProfit)}</strong>
+            </p>
           </Card>
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
