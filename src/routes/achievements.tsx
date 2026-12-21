@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram } from "lucide-react";
+import { Eye, Flag, Target } from "lucide-react";
 import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
-import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
+import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({ meta: [{ title: "Achievements — RevuTap" }] }),
@@ -24,7 +24,45 @@ function AchievementsPage() {
         intro="Our results against the objectives we set, our sales, our social media reach and what customers said."
       />
 
-      <Section title="Highlights">
+      <Section title="Vision, goals and objectives">
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Eye className="h-5 w-5 text-primary" /> Vision
+              </span>
+            }
+          >
+            To be the go-to review tool for small businesses across Sabah.
+          </Card>
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Target className="h-5 w-5 text-primary" /> Goal
+              </span>
+            }
+          >
+            To help local businesses earn more Google reviews by making it effortless for happy
+            customers to leave one.
+          </Card>
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Flag className="h-5 w-5 text-primary" /> Objectives
+              </span>
+            }
+          >
+            <ul className="list-disc space-y-2 pl-5">
+              <li>Sales: sell NFC review stands to local businesses.</li>
+              <li>Social media: build engagement on Instagram and TikTok.</li>
+              <li>Customer feedback: get positive feedback from clients.</li>
+              <li>Learning: run a full quotation-to-receipt sales cycle.</li>
+            </ul>
+          </Card>
+        </div>
+      </Section>
+
+      <Section title="Highlights" muted>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-border bg-card p-6">
@@ -38,7 +76,7 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Objectives vs results" muted>
+      <Section title="Objectives vs results">
         <DataTable
           head={["Objective", "Result", "Achieved?"]}
           rows={[
@@ -68,7 +106,7 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Sales">
+      <Section title="Sales" muted>
         <DataTable
           head={["Client", "Location", "Stands", "Amount"]}
           rows={[
@@ -83,46 +121,35 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Social media engagement" muted>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card
-            title={
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary"
-              >
-                <Instagram className="h-5 w-5 text-primary" /> @official.revutap
-              </a>
-            }
-          >
-            <p>Followers: — · Views: — · Engagement rate: —</p>
-            <div className="mt-4">
-              <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
-            </div>
-          </Card>
-          <Card
-            title={
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary"
-              >
-                <TikTokIcon className="h-5 w-5 text-primary" /> @off.revutap
-              </a>
-            }
-          >
-            <p>Followers: — · Views: — · Engagement rate: —</p>
-            <div className="mt-4">
-              <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
-            </div>
-          </Card>
+      <Section
+        title="Social media engagement"
+        intro={
+          <>
+            Course formula:{" "}
+            <strong className="text-foreground">
+              engagement rate = total engagement ÷ total followers ÷ no. of posts × 100
+            </strong>
+            . Total engagement is likes + comments + shares + saves across all posts.
+          </>
+        }
+      >
+        <EngagementTable />
+        <div className="mt-6">
+          <Todo>
+            Followers, number of posts and total engagement for each platform, in
+            src/content/social.ts. The rates and average calculate automatically.
+          </Todo>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
+          <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
+        </div>
+        <div className="mt-8">
+          <EngagementCalculator />
         </div>
       </Section>
 
-      <Section title="Customer feedback">
+      <Section title="Customer feedback" muted>
         <Todo>
           Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
           quotes from business owners.

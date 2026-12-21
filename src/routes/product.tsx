@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { Card, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
 import { EMAIL } from "@/components/site/SiteLayout";
+import { BusinessModelCanvas } from "@/components/site/Bmc";
+import { DataTable } from "@/components/site/report";
 
 export const Route = createFileRoute("/product")({
   head: () => ({ meta: [{ title: "Product — RevuTap" }] }),
@@ -111,6 +113,28 @@ function ProductPage() {
         </div>
       </Section>
 
+      <Section
+        title="What makes RevuTap unique"
+        intro="Other ways to ask for reviews exist, but none are as quick for the customer or as complete for the owner."
+      >
+        <DataTable
+          head={["", "Asking verbally", "Printed QR poster", "Generic NFC tag online", "RevuTap"]}
+          rows={[
+            [
+              "Opens the review form directly",
+              "No",
+              "Often only the Maps page",
+              "Owner must program it",
+              "Yes, pre-programmed",
+            ],
+            ["Works with tap and scan", "—", "Scan only", "Tap only", "Tap and QR scan"],
+            ["Custom branding for the shop", "—", "DIY", "No", "Yes, designed for each client"],
+            ["Setup and local support", "—", "—", "No", "Done for you, in Sabah"],
+            ["Price", "Free", "Low", "Low, but no setup", "From RM40, one-off"],
+          ]}
+        />
+      </Section>
+
       <Section title="How it works" muted>
         <div className="grid gap-8 md:grid-cols-3">
           {steps.map((s, i) => (
@@ -170,6 +194,17 @@ function ProductPage() {
         </div>
         <div className="mt-6">
           <Todo>Video or demo clip of a customer tapping the stand (a TikTok link works).</Todo>
+        </div>
+      </Section>
+      <Section
+        title="Business Model Canvas"
+        intro="How RevuTap creates, delivers and captures value, in nine blocks."
+      >
+        <BusinessModelCanvas />
+        <div className="mt-6">
+          <Todo>
+            Check this canvas against the BMC your team submitted and update any block that differs.
+          </Todo>
         </div>
       </Section>
     </>

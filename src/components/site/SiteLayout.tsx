@@ -8,13 +8,12 @@ export const EMAIL = "revutapkk@gmail.com";
 
 export const navItems = [
   { to: "/", label: "Home" },
+  { to: "/team", label: "Team" },
   { to: "/product", label: "Product" },
-  { to: "/achievements", label: "Achievements" },
   { to: "/marketing", label: "Marketing" },
+  { to: "/achievements", label: "Achievements" },
   { to: "/financial", label: "Financial" },
-  { to: "/bmc", label: "BMC" },
-  { to: "/individual-assignments", label: "Individual" },
-  { to: "/reflection", label: "Reflection" },
+  { to: "/problems-and-future", label: "Problems & Future" },
   { to: "/appendix", label: "Appendix" },
 ] as const;
 
@@ -49,7 +48,7 @@ export function SiteHeader() {
               to={item.to}
               className={navLinkClass}
               activeProps={{ className: navActiveClass }}
-              activeOptions={{ exact: true }}
+              activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
             </Link>
@@ -74,7 +73,7 @@ export function SiteHeader() {
                 to={item.to}
                 className={navLinkClass}
                 activeProps={{ className: navActiveClass }}
-                activeOptions={{ exact: true }}
+                activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

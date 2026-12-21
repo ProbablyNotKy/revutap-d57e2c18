@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
+import { team } from "@/content/team";
 
 export const Route = createFileRoute("/financial")({
   head: () => ({ meta: [{ title: "Financial — RevuTap" }] }),
@@ -127,6 +129,26 @@ function FinancialPage() {
               ["12/12/2026", "Balance receipt", "RT-OR-2026-002"],
             ]}
           />
+        </div>
+      </Section>
+      <Section
+        title="eUsahawan portal"
+        muted
+        intro="Screenshots of each member's eUsahawan portal records."
+      >
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {team.map((m) => (
+            <div key={m.slug}>
+              <ImageSlot label={`eUsahawan screenshot: ${m.name}`} aspect="aspect-video" />
+              <Link
+                to="/team/$slug"
+                params={{ slug: m.slug }}
+                className="mt-2 inline-block text-sm font-semibold text-primary"
+              >
+                {m.name}
+              </Link>
+            </div>
+          ))}
         </div>
       </Section>
     </>

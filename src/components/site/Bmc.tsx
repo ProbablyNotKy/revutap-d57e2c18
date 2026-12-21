@@ -1,11 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
-
-export const Route = createFileRoute("/bmc")({
-  head: () => ({ meta: [{ title: "Business Model Canvas — RevuTap" }] }),
-  component: BmcPage,
-});
-
+// Business Model Canvas, shown on the Product page.
 type Block = { title: string; items: string[]; area: string };
 
 // Grid areas follow the standard canvas layout on large screens.
@@ -94,61 +87,19 @@ const blocks: Block[] = [
   },
 ];
 
-function BmcPage() {
+export function BusinessModelCanvas() {
   return (
-    <>
-      <PageHero
-        eyebrow="BMC"
-        title="Business Model Canvas"
-        intro="How RevuTap creates, delivers and captures value, in nine blocks."
-      />
-
-      <Section title="Our canvas">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto]">
-          {blocks.map((b) => (
-            <div key={b.title} className={`rounded-2xl border border-border bg-card p-5 ${b.area}`}>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-primary">{b.title}</h3>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
-                {b.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto]">
+      {blocks.map((b) => (
+        <div key={b.title} className={`rounded-2xl border border-border bg-card p-5 ${b.area}`}>
+          <h3 className="text-sm font-bold uppercase tracking-wide text-primary">{b.title}</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+            {b.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
         </div>
-        <div className="mt-6">
-          <Todo>
-            Check this canvas against the BMC your team submitted and update any block that differs.
-          </Todo>
-        </div>
-      </Section>
-
-      <Section title="Business pitching" muted>
-        <div className="grid gap-6 md:grid-cols-2">
-          <div>
-            <h3 className="text-lg font-bold">Before the pitch</h3>
-            <p className="mt-2 text-muted-foreground">Our first pitch deck and BMC report.</p>
-            <div className="mt-4">
-              <ImageSlot label="Pre-pitch slides (embed or screenshot)" aspect="aspect-video" />
-            </div>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold">After the pitch</h3>
-            <p className="mt-2 text-muted-foreground">
-              Our final presentation after feedback from the panel.
-            </p>
-            <div className="mt-4">
-              <ImageSlot label="Final presentation (embed or screenshot)" aspect="aspect-video" />
-            </div>
-          </div>
-        </div>
-        <div className="mt-6">
-          <Todo>
-            Links to both pitch decks (Canva or Google Slides), who presented, and what changed
-            after feedback.
-          </Todo>
-        </div>
-      </Section>
-    </>
+      ))}
+    </div>
   );
 }

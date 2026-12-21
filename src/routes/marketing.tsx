@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MessageCircle, Handshake } from "lucide-react";
+import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
 import { Card, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
@@ -11,14 +11,17 @@ export const Route = createFileRoute("/marketing")({
 const salesSteps = [
   {
     title: "Prospect",
-    text: "Build a list of local businesses near UMS and around Kota Kinabalu, with their Google rating and review count.",
+    text: "List local businesses near UMS and around Kota Kinabalu, with their location and priority.",
   },
-  { title: "Reach out", text: "Send a short WhatsApp message or walk in with a demo stand." },
-  { title: "Demo", text: "Let the owner tap the stand and see their own review page open." },
+  {
+    title: "Reach out",
+    text: "Send a short WhatsApp message in English or Bahasa Melayu, or walk in with a demo stand.",
+  },
+  { title: "Demo", text: "Let the owner tap the stand and watch their own review page open." },
   { title: "Quotation", text: "Send a formal quotation with a 30-day validity." },
   {
     title: "Purchase order and deposit",
-    text: "Client confirms with a PO and pays a 50% deposit.",
+    text: "The client confirms with a PO and pays a 50% deposit.",
   },
   {
     title: "Deliver and collect",
@@ -26,25 +29,37 @@ const salesSteps = [
   },
 ];
 
+const contentTypes = [
+  {
+    title: "Teaser",
+    text: "Before launch: mystery posts and 'coming soon' videos to build curiosity about tap-to-review.",
+  },
+  {
+    title: "Soft-sell",
+    text: "Educational posts: why Google reviews matter, how NFC works, and tips for small businesses.",
+  },
+  {
+    title: "Hard-sell",
+    text: "Direct offers: package prices, order-now calls to action, and client delivery posts.",
+  },
+];
+
+const linkTitle = "flex items-center gap-2 hover:text-primary";
+
 function MarketingPage() {
   return (
     <>
       <PageHero
         eyebrow="Marketing"
-        title="How we reached customers"
-        intro="RevuTap sells to businesses, not consumers, so our marketing mixes social media for awareness with direct, personal B2B sales."
+        title="How we promoted RevuTap"
+        intro="RevuTap sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals."
       />
 
-      <Section title="Marketing channels">
+      <Section title="Digital channels">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <Card
             title={
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary"
-              >
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={linkTitle}>
                 <Instagram className="h-5 w-5 text-primary" /> Instagram
               </a>
             }
@@ -53,12 +68,7 @@ function MarketingPage() {
           </Card>
           <Card
             title={
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary"
-              >
+              <a href={TIKTOK_URL} target="_blank" rel="noreferrer" className={linkTitle}>
                 <TikTokIcon className="h-5 w-5 text-primary" /> TikTok
               </a>
             }
@@ -72,21 +82,56 @@ function MarketingPage() {
               </span>
             }
           >
-            Direct outreach to business owners, the main way Malaysian SMEs prefer to be contacted.
+            Direct B2B outreach and follow-ups, the way most Malaysian SME owners prefer to be
+            contacted.
           </Card>
           <Card
             title={
               <span className="flex items-center gap-2">
-                <Handshake className="h-5 w-5 text-primary" /> Face to face
+                <Globe className="h-5 w-5 text-primary" /> Website
               </span>
             }
           >
-            Walk-in visits to cafes and shops with a demo stand.
+            This site, with our product, pricing and contact email in one place.
           </Card>
         </div>
       </Section>
 
-      <Section title="Our B2B sales process" muted>
+      <Section title="Traditional channels" muted>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Handshake className="h-5 w-5 text-primary" /> Walk-in demos
+              </span>
+            }
+          >
+            Visiting cafes and shops with a demo stand so owners could try it themselves.
+          </Card>
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Printer className="h-5 w-5 text-primary" /> Printed materials
+              </span>
+            }
+          >
+            The stand itself works as a poster: every client's counter shows the RevuTap look to
+            their customers.
+          </Card>
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <Store className="h-5 w-5 text-primary" /> Referrals
+              </span>
+            }
+          >
+            Family and campus networks introduced us to business owners, including our first bulk
+            client.
+          </Card>
+        </div>
+      </Section>
+
+      <Section title="Our B2B sales process">
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {salesSteps.map((s, i) => (
             <li key={s.title} className="rounded-2xl border border-border bg-card p-6">
@@ -98,21 +143,27 @@ function MarketingPage() {
         </ol>
       </Section>
 
-      <Section title="Content and promotions">
-        <Todo>
-          Your best Instagram posts and TikTok videos (screenshots or links), any promo or discount
-          you ran, and the WhatsApp message you used for outreach.
-        </Todo>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Instagram post" aspect="aspect-[4/5]" />
-          <ImageSlot label="TikTok video" aspect="aspect-[4/5]" />
-          <ImageSlot label="Promo poster" aspect="aspect-[4/5]" />
+      <Section title="Teaser, soft-sell and hard-sell content" muted>
+        <div className="grid gap-6 md:grid-cols-3">
+          {contentTypes.map((c) => (
+            <div key={c.title}>
+              <ImageSlot label={`${c.title} post`} aspect="aspect-[4/5]" />
+              <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
+              <p className="mt-1 text-muted-foreground">{c.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6">
+          <Todo>
+            One real post or video for each type (screenshot or link), and the WhatsApp message used
+            for outreach.
+          </Todo>
         </div>
       </Section>
 
-      <Section title="Hard-sell activities" muted>
+      <Section title="Stalls, events and visits">
         <Todo>
-          Photos and a short write-up of any booth, expo day, pitching event or business visits.
+          Photos and a short write-up of any booth, expo day, pitching event or business visit.
         </Todo>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           <ImageSlot label="Event photo 1" />

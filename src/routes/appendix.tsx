@@ -53,11 +53,27 @@ function AppendixPage() {
         </div>
       </Section>
 
-      <Section title="Instagram posts and TikTok videos" muted>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
-            <ImageSlot key={n} label={`Post ${n}`} aspect="aspect-square" />
-          ))}
+      <Section title="Social media platforms and insights" muted>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ImageSlot label="Instagram profile and insights" />
+          <ImageSlot label="TikTok profile and analytics" />
+          <ImageSlot label="WhatsApp outreach and group chats" />
+        </div>
+      </Section>
+
+      <Section title="Social media postings">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ImageSlot label="Teaser posts" aspect="aspect-square" />
+          <ImageSlot label="Soft-sell posts" aspect="aspect-square" />
+          <ImageSlot label="Hard-sell posts" aspect="aspect-square" />
+        </div>
+      </Section>
+
+      <Section title="Customer and local business feedback" muted>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ImageSlot label="Feedback form results" />
+          <ImageSlot label="Client testimonial (Island Rollers Legacy)" />
+          <ImageSlot label="Feedback from other local businesses" />
         </div>
       </Section>
 

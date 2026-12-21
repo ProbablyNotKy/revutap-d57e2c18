@@ -12,12 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as AppendixRouteImport } from './routes/appendix'
-import { Route as BmcRouteImport } from './routes/bmc'
 import { Route as FinancialRouteImport } from './routes/financial'
-import { Route as IndividualAssignmentsRouteImport } from './routes/individual-assignments'
 import { Route as MarketingRouteImport } from './routes/marketing'
+import { Route as ProblemsAndFutureRouteImport } from './routes/problems-and-future'
 import { Route as ProductRouteImport } from './routes/product'
-import { Route as ReflectionRouteImport } from './routes/reflection'
+import { Route as TeamIndexRouteImport } from './routes/team/index'
+import { Route as TeamSlugRouteImport } from './routes/team/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,19 +34,9 @@ const AppendixRoute = AppendixRouteImport.update({
   path: '/appendix',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BmcRoute = BmcRouteImport.update({
-  id: '/bmc',
-  path: '/bmc',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FinancialRoute = FinancialRouteImport.update({
   id: '/financial',
   path: '/financial',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndividualAssignmentsRoute = IndividualAssignmentsRouteImport.update({
-  id: '/individual-assignments',
-  path: '/individual-assignments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketingRoute = MarketingRouteImport.update({
@@ -54,14 +44,24 @@ const MarketingRoute = MarketingRouteImport.update({
   path: '/marketing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProblemsAndFutureRoute = ProblemsAndFutureRouteImport.update({
+  id: '/problems-and-future',
+  path: '/problems-and-future',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductRoute = ProductRouteImport.update({
   id: '/product',
   path: '/product',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReflectionRoute = ReflectionRouteImport.update({
-  id: '/reflection',
-  path: '/reflection',
+const TeamIndexRoute = TeamIndexRouteImport.update({
+  id: '/team/',
+  path: '/team/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamSlugRoute = TeamSlugRouteImport.update({
+  id: '/team/$slug',
+  path: '/team/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -69,35 +69,35 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
   '/appendix': typeof AppendixRoute
-  '/bmc': typeof BmcRoute
   '/financial': typeof FinancialRoute
-  '/individual-assignments': typeof IndividualAssignmentsRoute
   '/marketing': typeof MarketingRoute
+  '/problems-and-future': typeof ProblemsAndFutureRoute
   '/product': typeof ProductRoute
-  '/reflection': typeof ReflectionRoute
+  '/team/$slug': typeof TeamSlugRoute
+  '/team/': typeof TeamIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
   '/appendix': typeof AppendixRoute
-  '/bmc': typeof BmcRoute
   '/financial': typeof FinancialRoute
-  '/individual-assignments': typeof IndividualAssignmentsRoute
   '/marketing': typeof MarketingRoute
+  '/problems-and-future': typeof ProblemsAndFutureRoute
   '/product': typeof ProductRoute
-  '/reflection': typeof ReflectionRoute
+  '/team/$slug': typeof TeamSlugRoute
+  '/team': typeof TeamIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
   '/appendix': typeof AppendixRoute
-  '/bmc': typeof BmcRoute
   '/financial': typeof FinancialRoute
-  '/individual-assignments': typeof IndividualAssignmentsRoute
   '/marketing': typeof MarketingRoute
+  '/problems-and-future': typeof ProblemsAndFutureRoute
   '/product': typeof ProductRoute
-  '/reflection': typeof ReflectionRoute
+  '/team/$slug': typeof TeamSlugRoute
+  '/team/': typeof TeamIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,46 +105,46 @@ export interface FileRouteTypes {
     | '/'
     | '/achievements'
     | '/appendix'
-    | '/bmc'
     | '/financial'
-    | '/individual-assignments'
     | '/marketing'
+    | '/problems-and-future'
     | '/product'
-    | '/reflection'
+    | '/team/$slug'
+    | '/team/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/achievements'
     | '/appendix'
-    | '/bmc'
     | '/financial'
-    | '/individual-assignments'
     | '/marketing'
+    | '/problems-and-future'
     | '/product'
-    | '/reflection'
+    | '/team/$slug'
+    | '/team'
   id:
     | '__root__'
     | '/'
     | '/achievements'
     | '/appendix'
-    | '/bmc'
     | '/financial'
-    | '/individual-assignments'
     | '/marketing'
+    | '/problems-and-future'
     | '/product'
-    | '/reflection'
+    | '/team/$slug'
+    | '/team/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AchievementsRoute: typeof AchievementsRoute
   AppendixRoute: typeof AppendixRoute
-  BmcRoute: typeof BmcRoute
   FinancialRoute: typeof FinancialRoute
-  IndividualAssignmentsRoute: typeof IndividualAssignmentsRoute
   MarketingRoute: typeof MarketingRoute
+  ProblemsAndFutureRoute: typeof ProblemsAndFutureRoute
   ProductRoute: typeof ProductRoute
-  ReflectionRoute: typeof ReflectionRoute
+  TeamSlugRoute: typeof TeamSlugRoute
+  TeamIndexRoute: typeof TeamIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,25 +170,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppendixRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bmc': {
-      id: '/bmc'
-      path: '/bmc'
-      fullPath: '/bmc'
-      preLoaderRoute: typeof BmcRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/financial': {
       id: '/financial'
       path: '/financial'
       fullPath: '/financial'
       preLoaderRoute: typeof FinancialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/individual-assignments': {
-      id: '/individual-assignments'
-      path: '/individual-assignments'
-      fullPath: '/individual-assignments'
-      preLoaderRoute: typeof IndividualAssignmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketing': {
@@ -198,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/problems-and-future': {
+      id: '/problems-and-future'
+      path: '/problems-and-future'
+      fullPath: '/problems-and-future'
+      preLoaderRoute: typeof ProblemsAndFutureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product': {
       id: '/product'
       path: '/product'
@@ -205,11 +198,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reflection': {
-      id: '/reflection'
-      path: '/reflection'
-      fullPath: '/reflection'
-      preLoaderRoute: typeof ReflectionRouteImport
+    '/team/': {
+      id: '/team/'
+      path: '/team'
+      fullPath: '/team/'
+      preLoaderRoute: typeof TeamIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/$slug': {
+      id: '/team/$slug'
+      path: '/team/$slug'
+      fullPath: '/team/$slug'
+      preLoaderRoute: typeof TeamSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -219,12 +219,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AchievementsRoute: AchievementsRoute,
   AppendixRoute: AppendixRoute,
-  BmcRoute: BmcRoute,
   FinancialRoute: FinancialRoute,
-  IndividualAssignmentsRoute: IndividualAssignmentsRoute,
   MarketingRoute: MarketingRoute,
+  ProblemsAndFutureRoute: ProblemsAndFutureRoute,
   ProductRoute: ProductRoute,
-  ReflectionRoute: ReflectionRoute,
+  TeamSlugRoute: TeamSlugRoute,
+  TeamIndexRoute: TeamIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

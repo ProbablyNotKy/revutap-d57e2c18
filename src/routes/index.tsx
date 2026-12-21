@@ -2,9 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Star,
-  Target,
-  Eye,
-  Flag,
   AlertCircle,
   Lightbulb,
   Coffee,
@@ -49,15 +46,6 @@ const industries = [
   { icon: Car, label: "Car rentals" },
   { icon: Palmtree, label: "Tourism operators" },
 ];
-
-const objectives = [
-  "Sell RevuTap NFC review stands to local SMEs in Sabah.",
-  "Help each client collect more Google reviews with less effort from their customers.",
-  "Build an online presence on Instagram and TikTok to support B2B sales.",
-  "Practise the full sales cycle: prospecting, quotation, purchase order, invoice, delivery and receipt.",
-];
-
-const teamSlots = Array.from({ length: 6 }, (_, i) => i + 1);
 
 function Index() {
   return (
@@ -141,63 +129,33 @@ function Index() {
         </div>
       </Section>
 
-      <Section title="Vision, mission and objectives">
+      <Section
+        title="Our business practicum"
+        intro="What kind of business we ran, in which industry, and what we sold."
+      >
         <div className="grid gap-6 md:grid-cols-3">
-          <Card
-            title={
-              <span className="flex items-center gap-2">
-                <Eye className="h-5 w-5 text-primary" /> Vision
-              </span>
-            }
-          >
-            To be the go-to review tool for small businesses across Sabah.
+          <Card title="Type of practicum">
+            A real student-run company. We sold a physical product to local businesses (B2B), with
+            quotations, invoices and receipts for every order.
           </Card>
-          <Card
-            title={
-              <span className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-primary" /> Mission
-              </span>
-            }
-          >
-            To help local businesses earn more Google reviews by making it effortless for happy
-            customers to leave one.
+          <Card title="Industry">
+            Retail technology and digital marketing services for small businesses: tools that help
+            SMEs win customers online.
           </Card>
-          <Card
-            title={
-              <span className="flex items-center gap-2">
-                <Flag className="h-5 w-5 text-primary" /> Objectives
-              </span>
-            }
-          >
-            <ul className="list-disc space-y-2 pl-5">
-              {objectives.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
+          <Card title="Product and service">
+            Custom NFC and QR review stands, plus setup: we find each client's Google Place ID and
+            program the stand with their direct review link.
           </Card>
-        </div>
-        <div className="mt-6">
-          <Todo>
-            Check the vision, mission and objectives above with the team. They are drafts and can be
-            reworded.
-          </Todo>
         </div>
       </Section>
 
-      <Section title="Meet the team" muted>
-        <Todo>
-          For each member: photo, full name, student ID, role (for example CEO, Finance, Marketing,
-          Operations) and a one-line bio. Add or remove cards to match the team size.
-        </Todo>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {teamSlots.map((n) => (
-            <div key={n} className="rounded-2xl border border-border bg-card p-5">
-              <ImageSlot label={`Member ${n} photo`} aspect="aspect-square" />
-              <p className="mt-4 font-bold">Member {n} name</p>
-              <p className="text-sm text-primary">Role</p>
-              <p className="mt-1 text-sm text-muted-foreground">Student ID · short bio</p>
-            </div>
-          ))}
+      <Section title="Our presentation video" muted>
+        <ImageSlot label="YouTube video of our group presentation" aspect="aspect-video" />
+        <div className="mt-6">
+          <Todo>
+            Upload the group presentation video to YouTube and share the link, so it can be embedded
+            here.
+          </Todo>
         </div>
       </Section>
 

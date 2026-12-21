@@ -16,17 +16,25 @@ describe("App routing", () => {
   });
 
   it.each([
+    "/team/",
     "/product",
-    "/achievements",
     "/marketing",
+    "/achievements",
     "/financial",
-    "/bmc",
-    "/individual-assignments",
-    "/reflection",
+    "/problems-and-future",
     "/appendix",
   ])("matches a page for %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+  });
+
+  it("matches a portfolio page for every team member", async () => {
+    const { team } = await import("@/content/team");
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    for (const m of team) {
+      expect(router.matchRoutes(`/team/${m.slug}`).at(-1)?.routeId).toBe("/team/$slug");
+    }
   });
 });
