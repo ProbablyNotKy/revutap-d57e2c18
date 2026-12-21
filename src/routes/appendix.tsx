@@ -95,6 +95,12 @@ function AppendixPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ImageSlot label="Instagram profile and insights" />
           <ImageSlot label="TikTok profile and analytics" />
+          <Photo
+            src="/photos/whatsapp-outreach.jpg"
+            alt="WhatsApp chat pitching RevuTAP to a business contact, with the contact's name hidden"
+            caption="WhatsApp outreach: pitching to a business contact, sharing our website and setting up a video call. Contact details hidden."
+            fit="contain"
+          />
         </div>
       </Section>
 

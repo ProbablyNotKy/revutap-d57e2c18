@@ -96,7 +96,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even is shown as a fixed result (the interactive calculator was removed at the owner's request).
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
-7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. WhatsApp outreach is described in text on Marketing (the owner chose not to show a chat screenshot).
+7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. A WhatsApp outreach screenshot (contact name blurred, no date shown) is on Marketing and Appendix.
 8. Presentation video: the owner removed the home page slot (the cinematic teaser plays at the top of the home page instead).
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
 10. Check the drafted vision, mission, objectives and problems list against what the team actually submitted. (BMC updated from the submitted canvas.)
