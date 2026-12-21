@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
-import { ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+import { ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
 
 export const Route = createFileRoute("/appendix")({
   head: () => ({ meta: [{ title: "Appendix — RevuTap" }] }),
@@ -64,8 +64,20 @@ function AppendixPage() {
       <Section title="Social media postings">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ImageSlot label="Teaser posts" aspect="aspect-square" />
-          <ImageSlot label="Soft-sell posts" aspect="aspect-square" />
-          <ImageSlot label="Hard-sell posts" aspect="aspect-square" />
+          <Photo
+            src="/photos/meet-revutap-poster.jpg"
+            alt="Meet RevuTap poster"
+            caption="Soft-sell: Meet RevuTap!"
+            aspect="aspect-square"
+            fit="contain"
+          />
+          <Photo
+            src="/photos/expo-price-list.jpg"
+            alt="Expo price list poster"
+            caption="Hard-sell: expo price list"
+            aspect="aspect-square"
+            fit="contain"
+          />
         </div>
       </Section>
 
@@ -79,8 +91,23 @@ function AppendixPage() {
 
       <Section title="Photo gallery">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <ImageSlot key={n} label={`Photo ${n}: deliveries, installs, team, events`} />
+          <Photo
+            src="/photos/expo-stock-stickers.jpg"
+            alt="Stickers prepared for the expo"
+            caption="Expo stock: stickers"
+          />
+          <Photo
+            src="/photos/expo-stock-ornaments.jpg"
+            alt="Ornaments prepared for the expo"
+            caption="Expo stock: ornaments"
+          />
+          <Photo
+            src="/photos/expo-stock-squishies.jpg"
+            alt="Squishies prepared for the expo"
+            caption="Expo stock: squishies"
+          />
+          {[4, 5, 6].map((n) => (
+            <ImageSlot key={n} label={`Photo ${n}: booth, team, events`} />
           ))}
         </div>
       </Section>

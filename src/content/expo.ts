@@ -3,6 +3,12 @@
  * RevuTap's NFC stands are B2B, so for the student expo the team sold
  * separate consumer products instead.
  */
+export const expoEvent = {
+  date: "8 December 2026",
+  booth: "Booth D20 L",
+  venue: "Foyer PPIB, Universiti Malaysia Sabah (UMS)",
+};
+
 export const expoSales = [
   { product: "Stickers", quantity: "27 bundles (81 pieces)", unitPrice: 1, total: 27 },
   { product: "Mini ornaments", quantity: "14 pieces", unitPrice: 3, total: 42 },

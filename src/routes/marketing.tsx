@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/marketing")({
@@ -32,15 +32,21 @@ const salesSteps = [
 const contentTypes = [
   {
     title: "Teaser",
+    image: null,
     text: "Before launch: mystery posts and 'coming soon' videos to build curiosity about tap-to-review.",
   },
   {
     title: "Soft-sell",
-    text: "Educational posts: why Google reviews matter, how NFC works, and tips for small businesses.",
+    image: {
+      src: "/photos/meet-revutap-poster.jpg",
+      alt: "Meet RevuTap poster explaining the NFC review stand",
+    },
+    text: "Educational posts that explain the idea, like our 'Meet RevuTap!' poster: what the stand does and why Google reviews matter.",
   },
   {
     title: "Hard-sell",
-    text: "Direct offers: package prices, order-now calls to action, and client delivery posts.",
+    image: { src: "/photos/expo-price-list.jpg", alt: "RevuTap expo price list poster" },
+    text: "Direct offers with prices and a call to action, like our expo price list poster for Booth D20 L on 8 Dec 2026.",
   },
 ];
 
@@ -147,7 +153,11 @@ function MarketingPage() {
         <div className="grid gap-6 md:grid-cols-3">
           {contentTypes.map((c) => (
             <div key={c.title}>
-              <ImageSlot label={`${c.title} post`} aspect="aspect-[4/5]" />
+              {c.image ? (
+                <Photo src={c.image.src} alt={c.image.alt} aspect="aspect-[4/5]" fit="contain" />
+              ) : (
+                <ImageSlot label={`${c.title} post`} aspect="aspect-[4/5]" />
+              )}
               <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
               <p className="mt-1 text-muted-foreground">{c.text}</p>
             </div>
@@ -155,8 +165,7 @@ function MarketingPage() {
         </div>
         <div className="mt-6">
           <Todo>
-            One real post or video for each type (screenshot or link), and the WhatsApp message used
-            for outreach.
+            A teaser post or video (screenshot or link), and the WhatsApp message used for outreach.
           </Todo>
         </div>
       </Section>

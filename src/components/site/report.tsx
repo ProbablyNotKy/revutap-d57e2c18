@@ -159,3 +159,37 @@ export function DataTable({
 export const TBC = () => (
   <span className="rounded bg-star/15 px-1.5 py-0.5 font-semibold text-foreground">RM —</span>
 );
+
+/** A real photo or poster. Click opens the full-size image in a new tab. */
+export function Photo({
+  src,
+  alt,
+  caption,
+  aspect = "aspect-[4/3]",
+  fit = "cover",
+}: {
+  src: string;
+  alt: string;
+  caption?: ReactNode;
+  aspect?: string;
+  fit?: "cover" | "contain";
+}) {
+  return (
+    <figure>
+      <a
+        href={src}
+        target="_blank"
+        rel="noreferrer"
+        className={`group block ${aspect} w-full overflow-hidden rounded-2xl border border-border bg-muted`}
+      >
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${fit === "cover" ? "object-cover" : "object-contain"}`}
+        />
+      </a>
+      {caption && <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>}
+    </figure>
+  );
+}

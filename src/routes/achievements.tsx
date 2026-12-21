@@ -1,9 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Eye, Flag, Target } from "lucide-react";
-import { Card, DataTable, ImageSlot, PageHero, Section, TBC, Todo } from "@/components/site/report";
+import { CalendarDays, Eye, Flag, MapPin, Target } from "lucide-react";
+import {
+  Card,
+  DataTable,
+  ImageSlot,
+  PageHero,
+  Photo,
+  Section,
+  TBC,
+  Todo,
+} from "@/components/site/report";
 import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
-import { b2bSalesTotal, expoSalesTotal, rm } from "@/content/expo";
+import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({ meta: [{ title: "Achievements — RevuTap" }] }),
@@ -118,19 +127,53 @@ function AchievementsPage() {
         title="Expo experience"
         intro="RevuTap's NFC stands are sold to businesses, not to the students and visitors at the course expo. So for the expo we sold separate, low-cost consumer products: stickers, ornaments and squishies. It let us practise direct selling, pricing and handling cash face to face."
       >
-        <ExpoSummary />
-        <div className="mt-8">
-          <ExpoSalesTable />
+        <div className="mb-8 flex flex-wrap gap-3 text-sm font-medium">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2">
+            <CalendarDays className="h-4 w-4 text-primary" /> {expoEvent.date}
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2">
+            <MapPin className="h-4 w-4 text-primary" /> {expoEvent.booth}
+          </span>
+          <span className="rounded-full border border-border bg-card px-4 py-2">
+            {expoEvent.venue}
+          </span>
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Expo booth photo" />
-          <ImageSlot label="Products on display" />
-          <ImageSlot label="Team serving customers" />
+        <ExpoSummary />
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+          <ExpoSalesTable />
+          <Photo
+            src="/photos/expo-price-list.jpg"
+            alt="RevuTap expo price list poster: stickers, ornaments and squishies"
+            caption="Our expo price list poster (hard-sell)."
+            aspect="aspect-[1/1.414]"
+            fit="contain"
+          />
+        </div>
+        <h3 className="mt-10 text-lg font-bold">Our expo stock</h3>
+        <div className="mt-4 grid gap-6 md:grid-cols-3">
+          <Photo
+            src="/photos/expo-stock-stickers.jpg"
+            alt="Packs of stickers prepared for the expo"
+            caption="Stickers, sold at RM1 each."
+            aspect="aspect-[3/4]"
+          />
+          <Photo
+            src="/photos/expo-stock-ornaments.jpg"
+            alt="Mini and standard ornaments packed for the expo"
+            caption="Mini and standard ornaments."
+            aspect="aspect-[3/4]"
+          />
+          <Photo
+            src="/photos/expo-stock-squishies.jpg"
+            alt="Box of squishies prepared for the expo"
+            caption="Normal and special squishies."
+            aspect="aspect-[3/4]"
+          />
         </div>
         <div className="mt-6">
           <Todo>
-            Expo name, date and venue, booth photos, and what we learned (best seller, what
-            customers asked, what we'd change).
+            Photos of the booth on the day, and what we learned (best seller, what customers asked,
+            what we'd change).
           </Todo>
         </div>
       </Section>
