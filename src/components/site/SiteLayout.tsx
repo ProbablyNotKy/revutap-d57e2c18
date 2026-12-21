@@ -37,7 +37,7 @@ const navActiveOverlayClass = "bg-white/15 text-white";
 function useOverlayHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Pages that open with a full-screen dark hero.
-  const isHome = ["/", "/product", "/achievements", "/financial", "/team"].includes(pathname);
+  const isHome = ["/", "/product", "/marketing", "/achievements", "/financial", "/team"].includes(pathname);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!isHome) return;
