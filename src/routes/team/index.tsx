@@ -4,7 +4,7 @@ import { Card, DataTable, ImageSlot, PageHero, Section, Todo } from "@/component
 import { team } from "@/content/team";
 
 export const Route = createFileRoute("/team/")({
-  head: () => ({ meta: [{ title: "Our Team — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Our Team — RevuTAP" }] }),
   component: TeamPage,
 });
 
@@ -20,6 +20,7 @@ const milestones = [
   },
   { date: "10 Nov 2026", item: "Purchase order IRL-PO-2026-018 received" },
   { date: "24 Nov 2026", item: "Invoice issued and 50% deposit (RM1,000) received" },
+  { date: "08 Dec 2026", item: "Karnival Keusahawanan APK at Foyer PPIB, UMS · Booth D20 L" },
   { date: "10 Dec 2026", item: "50 programmed stands delivered" },
   { date: "12 Dec 2026", item: "Balance (RM1,000) received, order closed" },
   { date: "Dec 2026", item: "e-Portfolio website and final presentation prepared" },
@@ -30,33 +31,41 @@ function TeamPage() {
     <>
       <PageHero
         eyebrow="Our Team"
-        title="Who is in RevuTap"
-        intro="Five students, each owning one part of the business. Click a member to see their individual e-portfolio."
+        title="Who is in RevuTAP"
+        intro="Eight students from APK Section 13 at Universiti Malaysia Sabah. Select a member to view their draft portfolio."
       />
 
       <Section title="Company structure">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a
+          className="mb-5 inline-block font-semibold text-primary underline"
+          href="https://www.tiktok.com/@off.revutap/photo/7709448415783963905"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Meet the team on TikTok ↗
+        </a>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m) => (
             <Link
               key={m.slug}
               to="/team/$slug"
               params={{ slug: m.slug }}
-              className="group rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-elegant"
+              className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-elegant"
             >
               {m.photo ? (
                 <img
                   src={m.photo}
                   alt={m.name}
-                  className="aspect-square w-full rounded-2xl object-cover"
+                  className="aspect-[3/4] w-full rounded-2xl object-cover"
                 />
               ) : (
                 <ImageSlot label={`${m.name} photo`} aspect="aspect-square" />
               )}
-              <p className="mt-4 font-bold">{m.name}</p>
+              <p className="mt-4 text-balance font-bold">{m.name}</p>
               <p className="text-sm text-primary">{m.role}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{m.summary}</p>
+              <p className="mt-2 grow text-sm leading-relaxed text-muted-foreground">{m.summary}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                View portfolio{" "}
+                {m.draft ? "View draft portfolio" : "View portfolio"}{" "}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
@@ -64,7 +73,8 @@ function TeamPage() {
         </div>
         <div className="mt-6">
           <Todo>
-            Real names, student IDs and photos for members 2 to 5, in src/content/team.ts.
+            Each member still needs to review their draft and add examples of their work and an
+            eUsahawan screenshot.
           </Todo>
         </div>
       </Section>
@@ -72,11 +82,19 @@ function TeamPage() {
       <Section
         title="Management of group tasks"
         muted
-        intro="Each member owned one area, with the founder coordinating. We split work by strength and checked progress every week."
+        intro="These draft tasks show how we split the work. Each member will check their own list."
       >
         <DataTable
           head={["Area", "Owner", "Key tasks"]}
-          rows={team.map((m) => [m.role, m.name, m.responsibilities.slice(0, 2).join("; ")])}
+          rows={team.map((m) => [
+            m.role,
+            m.name,
+            <ul className="list-disc space-y-1 pl-4">
+              {m.responsibilities.map((task) => (
+                <li key={task}>{task}</li>
+              ))}
+            </ul>,
+          ])}
         />
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <Card

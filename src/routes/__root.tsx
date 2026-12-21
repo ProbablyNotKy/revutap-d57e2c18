@@ -79,12 +79,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RevuTap — Business Report" },
+      { title: "RevuTAP — Business Report" },
       {
         name: "description",
         content: "Custom NFC stands that collect 5-star Google Reviews with one tap.",
       },
-      { property: "og:title", content: "RevuTap — Business Report" },
+      { property: "og:title", content: "RevuTAP — Business Report" },
       {
         property: "og:description",
         content: "Custom NFC stands that collect 5-star Google Reviews with one tap.",

@@ -1,10 +1,3 @@
-/**
- * Team members and their individual e-portfolios.
- *
- * DRAFT: names other than the founder are placeholders, and each portfolio is a
- * draft written from the project's real work. Every member should check and
- * correct their own entry before submission.
- */
 export type Member = {
   slug: string;
   name: string;
@@ -17,171 +10,298 @@ export type Member = {
   contributions: { title: string; detail: string }[];
   skills: string[];
   reflection: string;
+  evidence: string[];
   draft: boolean;
 };
 
+// Public names and roles from the RevuTAP team introduction.
+function portfolio(
+  slug: string,
+  name: string,
+  studentId: string,
+  role: string,
+  summary: string,
+  responsibilities: string[],
+  work: Pick<Member, "contributions" | "skills" | "reflection" | "evidence">,
+): Member {
+  return {
+    slug,
+    name,
+    role,
+    studentId,
+    photo: "/team/" + slug + ".jpg",
+    draft: true,
+    summary,
+    responsibilities,
+    ...work,
+  };
+}
+
+// Draft summaries and tasks need individual confirmation.
 export const team: Member[] = [
-  {
-    slug: "khairul-iznill",
-    name: "Khairul Iznill bin Rusli",
-    studentId: "",
-    role: "Founder & CEO · Sales Lead",
-    photo: "",
-    summary:
-      "Started RevuTap, set the direction for the team and handled B2B sales from first contact to final payment.",
-    responsibilities: [
-      "Lead weekly team meetings and assign tasks",
-      "Pitch RevuTap to business owners and close deals",
-      "Prepare quotations and follow up on purchase orders and payments",
-      "Program and test the NFC tags before delivery",
+  portfolio(
+    "ky",
+    "Khairul Iznill bin Rusli",
+    "BI25110392",
+    "Manager",
+    "Kept the team on track from the first pitch to the delivery of our stands.",
+    [
+      "Lead weekly meetings and assign tasks",
+      "Review quotations and agree on delivery dates with clients",
     ],
-    contributions: [
-      {
-        title: "Closed our first B2B order",
-        detail:
-          "Secured 50 stands (RM2,000) from Island Rollers Legacy in Labuan, from quotation RT-Q-2026-001 on 4 Nov to the final balance on 12 Dec 2026.",
-      },
-      {
-        title: "Built the sales paperwork",
-        detail:
-          "Set up our quotation, invoice and receipt templates and numbering (RT-Q, RT-INV, RT-OR), with a 50% deposit and balance on delivery.",
-      },
-      {
-        title: "NFC programming workflow",
-        detail:
-          "Wrote each client's direct Google review link onto NTAG215 tags with the NFC Tools app, then tested every stand before delivery.",
-      },
+    {
+      contributions: [
+        {
+          title: "Planning the week",
+          detail:
+            "I led our weekly meetings and split the work between sales, finance, marketing and operations.",
+        },
+        {
+          title: "Checking the quotation",
+          detail:
+            "I went through the quotation for Island Rollers Legacy and checked the price and payment terms for the 50 stands.",
+        },
+        {
+          title: "Keeping delivery on track",
+          detail:
+            "I checked in with operations about the stands and with finance about the deposit and final payment.",
+        },
+      ],
+      skills: ["Team leadership", "Work planning", "Client communication"],
+      reflection:
+        "The carnival and the stand delivery were only two days apart. That taught me to ask what each person needed from the rest of us. Next time, I’d work backwards from delivery day and leave more time for testing.",
+      evidence: ["Weekly meeting notes", "Redacted order timeline"],
+    },
+  ),
+  portfolio(
+    "ivan",
+    "Ivan Garcia Geofarry",
+    "BI25110379",
+    "Assistant Manager",
+    "Worked with KY to plan the week and made sure everyone knew what to bring to the booth.",
+    [
+      "Follow up on tasks after each meeting",
+      "Coordinate booth shifts and prepare the setup checklist",
     ],
-    skills: ["B2B selling", "Negotiation", "Leadership", "NFC setup"],
-    reflection:
-      "Selling to a business is very different from selling to a friend. Owners want proof, clear paperwork and a fair price. Preparing a proper quotation and invoice made us look professional and helped close the deal.",
-    draft: true,
-  },
-  {
-    slug: "member-2",
-    name: "Member 2 name",
-    studentId: "",
-    role: "Finance Manager",
-    photo: "",
-    summary:
-      "Kept the money side of RevuTap in order, from capital and costing to the final statements.",
-    responsibilities: [
-      "Record every sale and expense",
-      "Issue invoices and official receipts",
-      "Prepare the income statement, cash flow, balance sheet and break-even analysis",
-      "Update the team's records on the eUsahawan portal",
+    {
+      contributions: [
+        {
+          title: "Following up after meetings",
+          detail:
+            "I went through the week’s tasks with KY and followed up with members who needed help finishing their part.",
+        },
+        {
+          title: "Getting Booth D20 L ready",
+          detail:
+            "I put together a list of what we needed at Foyer PPIB, from the display stand to the price signs and stock.",
+        },
+        {
+          title: "Covering the booth",
+          detail:
+            "I helped arrange shifts so everyone knew when to take over and who to look for at the booth.",
+        },
+      ],
+      skills: ["Scheduling", "Team coordination", "Event preparation"],
+      reflection:
+        "A checklist is only useful if someone knows they’re responsible for each item. For the next carnival, I’d put a name beside every item and check the list with the team the night before.",
+      evidence: ["Weekly task list", "Booth checklist or shift schedule"],
+    },
+  ),
+  portfolio(
+    "abbygail",
+    "Abbygail Madelyne Gary",
+    "BI25110268",
+    "Finance Manager",
+    "Kept track of the money we put in, what we spent and what we earned from stand orders and booth sales.",
+    ["Record sales and expenses", "Prepare invoices, receipts and financial statements"],
+    {
+      contributions: [
+        {
+          title: "Recording our capital",
+          detail:
+            "I recorded each member’s RM40 contribution and checked that our opening balance came to RM320.",
+        },
+        {
+          title: "Tracking the stand order",
+          detail:
+            "I prepared the invoice and matched the two RM1,000 payments from Island Rollers Legacy with their receipts.",
+        },
+        {
+          title: "Working out booth profit",
+          detail:
+            "I compared our RM249 in sales with the RM123.48 we spent on stock and packaging. That left us with RM125.52.",
+        },
+      ],
+      skills: ["Bookkeeping", "Invoicing", "Costing"],
+      reflection:
+        "The sticker sales showed me why units matter. We sold 81 stickers in 27 bundles, so I had to use the bundle count when checking the money collected. I’d put the selling unit beside each price from the start.",
+      evidence: ["Redacted invoice or receipt", "Booth sales and cost sheet"],
+    },
+  ),
+  portfolio(
+    "francesca",
+    "Francesca Inessa Fredereek",
+    "BI25110277",
+    "Marketing Manager",
+    "Planned our Instagram and TikTok posts, from the first teaser to the booth announcement.",
+    [
+      "Plan and publish posts on Instagram and TikTok",
+      "Track followers and engagement on both accounts",
     ],
-    contributions: [
-      {
-        title: "Costing and pricing",
-        detail:
-          "Worked out the cost of each stand (acrylic, NFC tag, printing) and checked that RM40 per stand covers costs with a healthy margin.",
-      },
-      {
-        title: "Receipts and payment tracking",
-        detail:
-          "Matched the Island Rollers deposit (24 Nov) and balance (12 Dec) payments against invoice RT-INV-2026-001 and issued receipts RT-OR-2026-001 and 002.",
-      },
-      {
-        title: "Financial statements",
-        detail:
-          "Compiled the transaction record into the income statement, cash flow statement and balance sheet for this report.",
-      },
+    {
+      contributions: [
+        {
+          title: "Planning our posts",
+          detail:
+            "I planned a mix of teasers, posts about Google reviews and offers for business owners on Instagram and TikTok.",
+        },
+        {
+          title: "Explaining the packages",
+          detail:
+            "I put the Starter Pack and Enterprise Package side by side so businesses could compare the prices and see what came with each one.",
+        },
+        {
+          title: "Reviewing the numbers",
+          detail:
+            "I compared views across our TikTok posts and recorded the follower counts for both accounts.",
+        },
+      ],
+      skills: ["Content planning", "Copywriting", "Social media reporting"],
+      reflection:
+        "Our teaser had 2,157 views, the most of the TikTok posts we checked. I still wanted to know how many people went on to ask about a stand. Next time, I’d keep a weekly record of enquiries alongside views.",
+      evidence: ["Campaign calendar or package post", "Instagram Insights or TikTok Analytics"],
+    },
+  ),
+  portfolio(
+    "irsyad",
+    "Muhd Irsyad Hamdi",
+    "BI25110209",
+    "Assistant Marketing Manager",
+    "Helped turn the one-tap review idea into short videos and put together posts for the carnival.",
+    ["Film and edit short product videos", "Prepare booth posters and write captions"],
+    {
+      contributions: [
+        {
+          title: "Filming the stand",
+          detail:
+            "I framed the phone and the stand together so viewers could see where to tap and what opened on the screen.",
+        },
+        {
+          title: "Editing the teaser",
+          detail:
+            "I cut the opening around an unexpected moment and kept the product reveal short enough for a quick scroll.",
+        },
+        {
+          title: "Helping visitors find us",
+          detail:
+            "I worked on the carnival poster and caption, including the date, Foyer PPIB and our booth number, D20 L.",
+        },
+      ],
+      skills: ["Video editing", "Product filming", "Poster design"],
+      reflection:
+        "I found it easier to explain NFC by showing the tap first. If I filmed the demo again, I’d hold the shot on the review form a little longer so people watching without sound could follow along.",
+      evidence: ["Product video or editing timeline", "Carnival poster or caption"],
+    },
+  ),
+  portfolio(
+    "joy",
+    "Joyneer Wilson",
+    "BI25110044",
+    "Sales & Customer Relations Manager",
+    "Showed business owners how the stand works and followed up with them about their orders.",
+    ["Introduce RevuTAP to local businesses", "Answer questions and confirm order details"],
+    {
+      contributions: [
+        {
+          title: "Finding local businesses",
+          detail:
+            "I helped shortlist cafés around UMS where customers could easily use a stand at the counter.",
+        },
+        {
+          title: "Showing how to leave a review",
+          detail:
+            "I showed business owners how to tap the stand and how to scan the QR code if their phone couldn’t read the NFC tag.",
+        },
+        {
+          title: "Following up on orders",
+          detail:
+            "I checked the business name, quantity and preferred design with the client before passing the details to operations.",
+        },
+      ],
+      skills: ["Sales demonstrations", "Customer service", "Order coordination"],
+      reflection:
+        "The easiest way for me to explain the stand was to ask where customers usually paid. That gave us a place to picture it in the shop. Next time, I’d let the owner try it on their own phone earlier in the conversation.",
+      evidence: ["Redacted prospect list", "Product demonstration or redacted order notes"],
+    },
+  ),
+  portfolio(
+    "hassel",
+    "Hassel Lim",
+    "BI25110343",
+    "Operations Manager",
+    "Got each stand ready for delivery, from fitting the printed insert to testing the review link.",
+    [
+      "Fit the inserts and programme the NFC tags",
+      "Test each stand and check the order before delivery",
     ],
-    skills: ["Bookkeeping", "Spreadsheets", "Financial statements"],
-    reflection:
-      "Recording transactions on the same day saved a lot of trouble at the end. I learned that profit and cash are not the same thing, because a deposit arrives long before the balance.",
-    draft: true,
-  },
-  {
-    slug: "member-3",
-    name: "Member 3 name",
-    studentId: "",
-    role: "Marketing Manager",
-    photo: "",
-    summary:
-      "Ran RevuTap's Instagram and TikTok and planned our soft-sell, hard-sell and teaser content.",
-    responsibilities: [
-      "Plan and post content on Instagram (@official.revutap) and TikTok (@off.revutap)",
-      "Track followers and engagement for each platform",
-      "Write captions and short video scripts",
+    {
+      contributions: [
+        {
+          title: "Assembling the stands",
+          detail:
+            "I fitted the printed A5 inserts into the acrylic holders and checked that the QR codes were easy to see.",
+        },
+        {
+          title: "Programming the tags",
+          detail:
+            "I used NFC Tools to write the client’s direct Google review link to each NTAG215 tag.",
+        },
+        {
+          title: "Checking the delivery",
+          detail:
+            "I tested the tap on each stand and checked the count against the order for 50 stands before delivery.",
+        },
+      ],
+      skills: ["NFC programming", "Product assembly", "Quality control"],
+      reflection:
+        "A phone can read a tag even when the link leads to the wrong place. I learned to check the business name on the review form every time. For another bulk order, I’d keep the tested stands on a separate table.",
+      evidence: ["Stand assembly photo", "NFC test or delivery checklist"],
+    },
+  ),
+  portfolio(
+    "alza",
+    "Alza Zul bin Aliksius",
+    "BI25110436",
+    "Assistant Operations Manager",
+    "Prepared the QR codes for the stands and kept track of the items we took to the carnival.",
+    [
+      "Create and test each client’s review QR code",
+      "Count booth stock before and after the carnival",
     ],
-    contributions: [
-      {
-        title: "Launched our social media",
-        detail:
-          "Set up both accounts and posted teasers before launch, then demo videos showing one tap opening a Google review page.",
-      },
-      {
-        title: "Engagement tracking",
-        detail:
-          "Collected insights from each platform and calculated our engagement rate with the course formula.",
-      },
-    ],
-    skills: ["Content creation", "Video editing", "Social media analytics"],
-    reflection:
-      "Short demo videos worked better than static posts, because people need to see the tap to understand the product. Posting consistently mattered more than posting perfectly.",
-    draft: true,
-  },
-  {
-    slug: "member-4",
-    name: "Member 4 name",
-    studentId: "",
-    role: "Design & Production",
-    photo: "",
-    summary:
-      "Designed the stand inserts and the RevuTap brand look, and prepared stands for production.",
-    responsibilities: [
-      "Design the A5 stand inserts in black and white versions",
-      "Create the review QR codes as a backup to NFC",
-      "Prepare print-ready files and check stand quality",
-    ],
-    contributions: [
-      {
-        title: "Stand insert design",
-        detail:
-          "Designed A5 inserts with the 'Five stars, one tap away' tagline in navy and gold, in a black and a white version to suit different shops.",
-      },
-      {
-        title: "Print files",
-        detail:
-          "Prepared A5 and 2-up A4 print layouts so inserts could be printed cheaply at a local shop.",
-      },
-    ],
-    skills: ["Graphic design", "Canva", "Print production"],
-    reflection:
-      "Designing for a real counter is different from designing for a screen. The insert had to be readable from a distance and match many kinds of shops.",
-    draft: true,
-  },
-  {
-    slug: "member-5",
-    name: "Member 5 name",
-    studentId: "",
-    role: "Operations & Market Research",
-    photo: "",
-    summary: "Found and qualified prospects, and kept orders and deliveries on schedule.",
-    responsibilities: [
-      "Research and list potential customers",
-      "Look up each client's Google Place ID for their review link",
-      "Coordinate stock, packing and delivery",
-    ],
-    contributions: [
-      {
-        title: "Prospect list",
-        detail:
-          "Built a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher and Telipok) with locations and priority for walk-in visits.",
-      },
-      {
-        title: "Delivery",
-        detail:
-          "Coordinated packing and delivery of the 50-stand Island Rollers order on 10 Dec 2026.",
-      },
-    ],
-    skills: ["Market research", "Planning", "Logistics"],
-    reflection:
-      "Not every lead is a good lead. Checking which cafes were still open and which already had many reviews saved us wasted visits.",
-    draft: true,
-  },
+    {
+      contributions: [
+        {
+          title: "Preparing the QR codes",
+          detail:
+            "I used the client’s Google Place ID to build the review link and turned it into a QR code for the insert.",
+        },
+        {
+          title: "Testing the printed inserts",
+          detail:
+            "I scanned the code through the acrylic and checked that it opened the same review form as the NFC tag.",
+        },
+        {
+          title: "Counting booth stock",
+          detail:
+            "I counted the stickers, ornaments and squishies before and after the carnival and helped compare the figures with the sales record.",
+        },
+      ],
+      skills: ["QR code setup", "Product testing", "Stock control"],
+      reflection:
+        "Counting stickers took more care than I expected because we bought them by the piece and sold them in bundles of three. Next time, I’d record both pieces and bundles on the stock sheet so the closing count is easier to check.",
+      evidence: ["Printed QR code test", "Opening and closing stock sheet"],
+    },
+  ),
 ];
 
 export const getMember = (slug: string) => team.find((m) => m.slug === slug);

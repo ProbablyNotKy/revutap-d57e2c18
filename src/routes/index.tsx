@@ -17,13 +17,13 @@ import { navItems } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "RevuTap — Business Report" },
+      { title: "RevuTAP — Business Report" },
       {
         name: "description",
         content:
-          "RevuTap business report: custom NFC stands that send customers straight to a Google Review page. A student venture from Kota Kinabalu, Sabah.",
+          "RevuTAP business report: custom NFC stands that send customers straight to a Google Review page. A student venture from Kota Kinabalu, Sabah.",
       },
-      { property: "og:title", content: "RevuTap — Five stars, one tap away" },
+      { property: "og:title", content: "RevuTAP — Five stars, one tap away" },
       {
         property: "og:description",
         content:
@@ -53,17 +53,17 @@ function Index() {
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-24">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-accent-foreground">
-            <Star className="h-3.5 w-3.5 fill-star text-star" /> Entrepreneurship project report
+            <Star className="h-3.5 w-3.5 fill-star text-star" /> APK Section 13 · Entrepreneurship
             2026
           </span>
           <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
-            Five stars,{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">one tap away.</span>
+            Five Stars,{" "}
+            <span className="bg-gradient-primary bg-clip-text text-transparent">One Tap Away!</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            RevuTap is a student venture from Kota Kinabalu, Sabah. We make custom NFC stands that
-            send customers straight to a business's Google review page with one tap, with no app
-            needed. This site is our project report.
+            We’re eight students from Universiti Malaysia Sabah in Kota Kinabalu. We make custom NFC
+            stands that send customers straight to a business's Google review page with one tap,
+            with no app needed. This site is our project report.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link to="/achievements" className={btnPrimary}>
@@ -78,7 +78,7 @@ function Index() {
           <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-primary opacity-15 blur-3xl" />
           <img
             src={hero}
-            alt="Smartphone tapping a RevuTap acrylic NFC stand on a cafe counter"
+            alt="Smartphone tapping a RevuTAP acrylic NFC stand on a cafe counter"
             width={1200}
             height={1200}
             className="w-full rounded-3xl object-cover shadow-elegant"
@@ -94,9 +94,9 @@ function Index() {
       </section>
 
       <Section
-        title="About RevuTap"
+        title="About RevuTAP"
         muted
-        intro="Most happy customers never leave a review because finding the business on Google Maps takes too many steps. RevuTap removes those steps."
+        intro="Most happy customers never leave a review because finding the business on Google Maps takes too many steps. RevuTAP removes those steps."
       >
         <div className="grid gap-6 md:grid-cols-2">
           <Card

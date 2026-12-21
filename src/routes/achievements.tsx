@@ -1,3 +1,5 @@
+import { SalesCharts } from "@/components/site/Results";
+import { followerTotal } from "@/content/social";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Eye, Flag, MapPin, Target } from "lucide-react";
 import {
@@ -12,12 +14,10 @@ import {
 } from "@/components/site/report";
 import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
-import { InstagramPostGrid } from "@/components/site/InstagramPosts";
-import { postsOfType } from "@/content/instagram";
 import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/achievements")({
-  head: () => ({ meta: [{ title: "Achievements — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Achievements — RevuTAP" }] }),
   component: AchievementsPage,
 });
 
@@ -25,7 +25,7 @@ const stats = [
   { value: "50", label: "Stands sold to our first B2B client" },
   { value: "RM2,000", label: "Revenue from the first order" },
   { value: rm(expoSalesTotal), label: "Sales at the course expo (profit RM125.52)" },
-  { value: "—", label: "Instagram + TikTok followers" },
+  { value: String(followerTotal), label: "Instagram + TikTok followers" },
 ];
 
 function AchievementsPage() {
@@ -84,9 +84,6 @@ function AchievementsPage() {
             </div>
           ))}
         </div>
-        <div className="mt-6">
-          <Todo>Fill in the totals marked "—" once all sales and follower counts are in.</Todo>
-        </div>
       </Section>
 
       <Section title="Objectives vs results">
@@ -95,7 +92,7 @@ function AchievementsPage() {
           rows={[
             [
               "Sell NFC review stands to local SMEs",
-              "50 stands to Island Rollers Legacy (Labuan), plus other sales",
+              "50 stands to Island Rollers Legacy (Labuan)",
               "Yes",
             ],
             [
@@ -119,15 +116,15 @@ function AchievementsPage() {
         <div className="mt-6">
           <Todo>
             Before and after Google review counts for at least one client. This is the strongest
-            proof RevuTap works.
+            proof RevuTAP works.
           </Todo>
         </div>
       </Section>
 
       <Section
         id="expo"
-        title="Expo experience"
-        intro="RevuTap's NFC stands are sold to businesses, not to the students and visitors at the course expo. So for the expo we sold separate, low-cost consumer products: stickers, ornaments and squishies. It let us practise direct selling, pricing and handling cash face to face."
+        title="Karnival Keusahawanan APK"
+        intro="RevuTAP's NFC stands are sold to businesses, not to the students and visitors at the course expo. So for the expo we sold separate, low-cost consumer products: stickers, ornaments and squishies. It let us practise direct selling, pricing and handling cash face to face."
       >
         <div className="mb-8 flex flex-wrap gap-3 text-sm font-medium">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2">
@@ -145,7 +142,7 @@ function AchievementsPage() {
           <ExpoSalesTable />
           <Photo
             src="/photos/expo-price-list.jpg"
-            alt="RevuTap expo price list poster: stickers, ornaments and squishies"
+            alt="RevuTAP expo price list poster: stickers, ornaments and squishies"
             caption="Our expo price list poster (hard-sell). It shows ornaments at RM6, but they turned out smaller than expected, so we sold them at RM3 (mini) and RM4 (standard) on the day."
             aspect="aspect-[1/1.414]"
             fit="contain"
@@ -156,7 +153,7 @@ function AchievementsPage() {
           <Photo
             src="/photos/expo-stock-stickers.jpg"
             alt="Packs of stickers prepared for the expo"
-            caption="Stickers, sold at RM1 each."
+            caption="Stickers, sold in bundles of three for RM1."
             aspect="aspect-[3/4]"
           />
           <Photo
@@ -180,20 +177,17 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Sales" muted>
+      <Section id="sales" title="Sales" muted>
         <DataTable
           head={["Customer", "Location", "Quantity", "Amount"]}
           rows={[
-            ["Island Rollers Legacy (B2B)", "Labuan", "50 stands", "RM2,000.00"],
+            ["Island Rollers Legacy (B2B)", "Labuan", "50 stands", rm(b2bSalesTotal)],
             ["Course expo (consumer products)", "Expo booth", "124 pieces", rm(expoSalesTotal)],
             ["Other B2B clients", "—", "—", <TBC key="t" />],
           ]}
           foot={["Total confirmed so far", "", "", rm(b2bSalesTotal + expoSalesTotal)]}
         />
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Chart: sales by month" />
-          <ImageSlot label="Chart: sales by client or package" />
-        </div>
+        <SalesCharts />
       </Section>
 
       <Section
@@ -209,11 +203,23 @@ function AchievementsPage() {
         }
       >
         <EngagementTable />
+        <p className="mt-5 leading-relaxed">
+          In our December 2026 public snapshot, Instagram showed at least 12 posts. TikTok showed
+          238 profile likes and 7,373 views across 11 posts. Our{" "}
+          <a
+            className="font-semibold text-primary underline"
+            href="https://www.tiktok.com/@off.revutap/video/7715443521959873844"
+            target="_blank"
+            rel="noreferrer"
+          >
+            teaser
+          </a>{" "}
+          led with 2,157 views. Followers are summed across accounts and may overlap.
+        </p>
         <div className="mt-6">
           <Todo>
-            Instagram followers (198) and posts (12) are in. Still needed: Instagram total
-            engagement from Insights (likes, comments, shares and saves), and all TikTok figures, in
-            src/content/social.ts. The rates and average calculate automatically.
+            Confirm the Instagram post count and both platforms’ total interactions from Insights
+            and Analytics before calculating rates.
           </Todo>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -226,19 +232,13 @@ function AchievementsPage() {
       </Section>
 
       <Section title="Customer feedback" muted>
-        <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
-          Customers who bought from our expo booth on 8 December 2026 were happy to pose with their
-          goodies, and we thanked them publicly on Instagram.
-        </p>
-        <InstagramPostGrid posts={postsOfType("Customer feedback")} />
-        <div className="mt-8">
-          <Todo>
-            Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
-            quotes from business owners.
-          </Todo>
-        </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Feedback form results" />
+        <Todo>
+          Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
+          quotes from business owners.
+        </Todo>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <ImageSlot label="Feedback result 1" />
+          <ImageSlot label="Feedback result 2" />
           <ImageSlot label="Client testimonial" />
         </div>
       </Section>

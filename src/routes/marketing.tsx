@@ -1,12 +1,11 @@
+import { Campaigns } from "@/components/site/Campaigns";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, ImageSlot, PageHero, Photo, Section, Todo } from "@/components/site/report";
+import { Card, PageHero, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
-import { InstagramPostGrid } from "@/components/site/InstagramPosts";
-import { postsOfType } from "@/content/instagram";
 
 export const Route = createFileRoute("/marketing")({
-  head: () => ({ meta: [{ title: "Marketing — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Marketing — RevuTAP" }] }),
   component: MarketingPage,
 });
 
@@ -31,30 +30,6 @@ const salesSteps = [
   },
 ];
 
-const contentTypes = [
-  {
-    title: "Teaser",
-    image: {
-      src: "/photos/instagram/reel-coming-to-you.jpg",
-      alt: "Cover of the 'RevuTap is coming to you!' reel",
-    },
-    text: "Short reels that build curiosity before the expo, like 'RevuTap is coming to you!' (3 Dec 2026) and 'It started with an unexpected moment…' (5 Dec 2026).",
-  },
-  {
-    title: "Soft-sell",
-    image: {
-      src: "/photos/meet-revutap-poster.jpg",
-      alt: "Meet RevuTap poster explaining the NFC review stand",
-    },
-    text: "Educational posts that explain the idea, like our 'Meet RevuTap!' poster: what the stand does and why Google reviews matter.",
-  },
-  {
-    title: "Hard-sell",
-    image: { src: "/photos/expo-price-list.jpg", alt: "RevuTap expo price list poster" },
-    text: "Direct offers with prices and a call to action, like our expo price list poster for Booth D20 L on 8 Dec 2026.",
-  },
-];
-
 const linkTitle = "flex items-center gap-2 hover:text-primary";
 
 function MarketingPage() {
@@ -62,8 +37,8 @@ function MarketingPage() {
     <>
       <PageHero
         eyebrow="Marketing"
-        title="How we promoted RevuTap"
-        intro="RevuTap sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
+        title="How we promoted RevuTAP"
+        intro="RevuTAP sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
       />
 
       <Section title="Digital channels">
@@ -75,7 +50,7 @@ function MarketingPage() {
               </a>
             }
           >
-            Product photos, client installs and how-to posts at @official.revutap.
+            Product packages, review tips and booth photos at @official.revutap.
           </Card>
           <Card
             title={
@@ -84,7 +59,7 @@ function MarketingPage() {
               </a>
             }
           >
-            Short videos of the one-tap demo at @off.revutap.
+            Product introductions and event videos at @off.revutap.
           </Card>
           <Card
             title={
@@ -126,7 +101,7 @@ function MarketingPage() {
               </span>
             }
           >
-            The stand itself works as a poster: every client's counter shows the RevuTap look to
+            The stand itself works as a poster: every client's counter shows the RevuTAP look to
             their customers.
           </Card>
           <Card
@@ -155,63 +130,39 @@ function MarketingPage() {
       </Section>
 
       <Section title="Teaser, soft-sell and hard-sell content" muted>
-        <div className="grid gap-6 md:grid-cols-3">
-          {contentTypes.map((c) => (
-            <div key={c.title}>
-              {c.image ? (
-                <Photo src={c.image.src} alt={c.image.alt} aspect="aspect-[4/5]" fit="contain" />
-              ) : (
-                <ImageSlot label={`${c.title} post`} aspect="aspect-[4/5]" />
-              )}
-              <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
-              <p className="mt-1 text-muted-foreground">{c.text}</p>
-            </div>
-          ))}
-        </div>
+        <Campaigns />
         <div className="mt-6">
-          <Todo>The WhatsApp message used for outreach (screenshot or text).</Todo>
+          <Todo>Add a redacted WhatsApp outreach example.</Todo>
         </div>
       </Section>
-
       <Section
-        title="Our Instagram posts"
-        intro="The posts we published on @official.revutap, grouped by type. Likes and comments are the public counts on 21 Dec 2026. Click a post to open it on Instagram."
+        title="Karnival Keusahawanan APK"
+        intro="8 December 2026 · Booth D20 L · Foyer PPIB, UMS"
       >
-        {(["Teaser", "Soft-sell", "Hard-sell"] as const).map((t) => (
-          <div key={t} className="mt-8 first:mt-0">
-            <h3 className="mb-4 text-xl font-bold">{t}</h3>
-            <InstagramPostGrid posts={postsOfType(t)} />
-          </div>
-        ))}
-      </Section>
-
-      <Section title="Stalls, events and visits" muted>
-        <p className="max-w-3xl leading-relaxed text-muted-foreground">
-          On 8 December 2026 we ran Booth D20 L at the Karnival Keusahawanan APK, Foyer PPIB, UMS.
-          We promoted it on Instagram beforehand with teaser reels, a site map and a price list, and
-          afterwards thanked our customers in a series of posts.
+        <p className="max-w-3xl leading-relaxed">
+          We promoted our NFC stand to business owners and offered small items for students and
+          visitors. Our Instagram caption advertised stickers at RM1 each, car ornaments at RM5 and
+          squishies at RM10. The printed price list showed RM6 for ornaments. When the ornaments
+          arrived smaller than expected, we lowered the price to RM3 for mini ornaments and RM4 for
+          standard ones. We sold stickers in bundles of three for RM1 and squishies at RM8 or RM10,
+          depending on the type.
         </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <Photo
-            src="/photos/instagram/thanks-dr-thara.jpg"
-            alt="Dr Thara with RevuTap team members at the booth"
-            caption="Dr Thara buying goodies at our booth"
-          />
-          <Photo
-            src="/photos/instagram/thanks-booth-support.jpg"
-            alt="Two customers at the RevuTap booth"
-            caption="Customers at Booth D20 L"
-            fit="contain"
-          />
-          <Photo
-            src="/photos/instagram/thanks-goodies.jpg"
-            alt="A customer holding goodies bought at the RevuTap booth"
-            caption="A happy customer with her goodies"
-            fit="contain"
-          />
-        </div>
-        <div className="mt-6">
-          <Todo>Photos and a short write-up of any pitching event or business visit.</Todo>
+        <div className="mt-5 flex flex-wrap gap-6 font-semibold text-primary underline">
+          <a
+            href="https://www.instagram.com/official.revutap/p/DgooaS0PapS/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Booth announcement ↗
+          </a>
+          <a
+            href="https://www.instagram.com/official.revutap/p/DgopO0Jv60E/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Instagram prices ↗
+          </a>
+          <a href="/achievements#expo">Actual sales and profit →</a>
         </div>
       </Section>
     </>

@@ -18,7 +18,7 @@ import { BusinessModelCanvas } from "@/components/site/Bmc";
 import { DataTable } from "@/components/site/report";
 
 export const Route = createFileRoute("/product")({
-  head: () => ({ meta: [{ title: "Product — RevuTap" }] }),
+  head: () => ({ meta: [{ title: "Product — RevuTAP" }] }),
   component: ProductPage,
 });
 
@@ -26,7 +26,7 @@ const steps = [
   {
     icon: Store,
     title: "Spot the Stand",
-    text: "The custom RevuTap display sits at the checkout counter or on dining tables.",
+    text: "The custom RevuTAP display sits at the checkout counter or on dining tables.",
   },
   {
     icon: Smartphone,
@@ -87,7 +87,7 @@ function ProductPage() {
     <>
       <PageHero
         eyebrow="Product"
-        title="The RevuTap NFC review stand"
+        title="The RevuTAP NFC review stand"
         intro="A custom acrylic stand that turns a happy customer into a Google review in a few seconds."
       />
 
@@ -114,11 +114,11 @@ function ProductPage() {
       </Section>
 
       <Section
-        title="What makes RevuTap unique"
+        title="What makes RevuTAP unique"
         intro="Other ways to ask for reviews exist, but none are as quick for the customer or as complete for the owner."
       >
         <DataTable
-          head={["", "Asking verbally", "Printed QR poster", "Generic NFC tag online", "RevuTap"]}
+          head={["", "Asking verbally", "Printed QR poster", "Generic NFC tag online", "RevuTAP"]}
           rows={[
             [
               "Opens the review form directly",
@@ -152,7 +152,7 @@ function ProductPage() {
         </div>
       </Section>
 
-      <Section title="Why local businesses choose RevuTap">
+      <Section title="Why local businesses choose RevuTAP">
         <div className="grid gap-10 md:grid-cols-3">
           {benefits.map((b) => (
             <div key={b.title} className="text-center">
@@ -193,12 +193,20 @@ function ProductPage() {
           />
         </div>
         <div className="mt-6">
+          <a
+            className="mb-4 inline-block font-semibold text-primary underline"
+            href="https://www.instagram.com/official.revutap/p/DgZD47JTC06/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View the original package announcement ↗
+          </a>
           <Todo>Video or demo clip of a customer tapping the stand (a TikTok link works).</Todo>
         </div>
       </Section>
       <Section
         title="Business Model Canvas"
-        intro="How RevuTap creates, delivers and captures value, in nine blocks."
+        intro="How RevuTAP creates, delivers and captures value, in nine blocks."
       >
         <BusinessModelCanvas />
         <div className="mt-6">

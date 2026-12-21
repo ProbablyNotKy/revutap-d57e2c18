@@ -30,7 +30,7 @@ export const expoCostTotal =
 export const expoProfit = Math.round((expoSalesTotal - expoCostTotal) * 100) / 100; // 125.52
 
 /** B2B stand sales confirmed so far (Island Rollers Legacy). */
-export const b2bSalesTotal = 2000;
+export { irlRevenue as b2bSalesTotal } from "./costing";
 
 export const rm = (n: number) =>
   `RM${n.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

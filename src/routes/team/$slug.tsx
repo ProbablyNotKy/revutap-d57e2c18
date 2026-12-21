@@ -10,7 +10,7 @@ export const Route = createFileRoute("/team/$slug")({
     return member;
   },
   head: ({ loaderData }) => ({
-    meta: [{ title: `${loaderData?.name ?? "Portfolio"} — RevuTap e-Portfolio` }],
+    meta: [{ title: `${loaderData?.name ?? "Portfolio"} — RevuTAP e-Portfolio` }],
   }),
   component: PortfolioPage,
 });
@@ -28,7 +28,7 @@ function PortfolioPage() {
             <img
               src={m.photo}
               alt={m.name}
-              className="aspect-square w-full rounded-3xl object-cover"
+              className="aspect-[3/4] w-full rounded-3xl object-cover"
             />
           ) : (
             <ImageSlot label="Photo" aspect="aspect-square" />
@@ -43,7 +43,9 @@ function PortfolioPage() {
             <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-primary">
               Individual e-Portfolio
             </p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">{m.name}</h1>
+            <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
+              {m.name}
+            </h1>
             <p className="mt-2 text-lg font-semibold">{m.role}</p>
             <p className="text-sm text-muted-foreground">Student ID: {m.studentId || "—"}</p>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{m.summary}</p>
@@ -54,17 +56,15 @@ function PortfolioPage() {
       {m.draft && (
         <div className="mx-auto max-w-6xl px-6 pt-10">
           <Todo>
-            This portfolio is a draft.{" "}
-            {m.name.startsWith("Member")
-              ? "Add your name, student ID and photo, then check"
-              : "Check"}{" "}
-            every point below and change anything that is not accurate.
+            This portfolio is a draft. The tasks and reflection are based on the role and still need{" "}
+            {m.name}’s review.
           </Todo>
         </div>
       )}
 
       <Section title="Responsibilities">
         <ul className="grid gap-3 md:grid-cols-2">
+          {!m.responsibilities.length && <Todo>Responsibilities to confirm.</Todo>}
           {m.responsibilities.map((r) => (
             <li
               key={r}
@@ -78,6 +78,9 @@ function PortfolioPage() {
 
       <Section title="What I did" muted>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {!m.contributions.length && (
+            <Todo>Add personal contributions and supporting evidence.</Todo>
+          )}
           {m.contributions.map((c) => (
             <Card key={c.title} title={c.title}>
               {c.detail}
@@ -85,8 +88,9 @@ function PortfolioPage() {
           ))}
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Evidence: photo or screenshot of my work" />
-          <ImageSlot label="Evidence: photo or screenshot of my work" />
+          {m.evidence.map((label) => (
+            <ImageSlot key={label} label={label} />
+          ))}
         </div>
       </Section>
 
@@ -96,6 +100,7 @@ function PortfolioPage() {
 
       <Section title="Skills gained" muted>
         <div className="flex flex-wrap gap-3">
+          {!m.skills.length && <Todo>Add skills developed during the project.</Todo>}
           {m.skills.map((s) => (
             <span
               key={s}
@@ -109,7 +114,7 @@ function PortfolioPage() {
 
       <Section title="My reflection">
         <blockquote className="border-l-4 border-primary pl-5 text-lg leading-relaxed text-muted-foreground">
-          {m.reflection}
+          {m.reflection || "Personal reflection pending."}
         </blockquote>
         <div className="mt-10">
           <Link
