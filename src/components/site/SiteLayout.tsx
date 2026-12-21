@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
 import { Instagram, Mail, Menu, X } from "lucide-react";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/official.revutap/";
@@ -29,14 +29,48 @@ const navLinkClass =
   "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary";
 const navActiveClass = "bg-accent text-primary";
 
+const navLinkOverlayClass =
+  "rounded-full px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:text-white";
+const navActiveOverlayClass = "bg-white/15 text-white";
+
+/** On the home page the header floats over the teaser video until the visitor scrolls past it. */
+function useOverlayHeader() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
+  return isHome && !scrolled;
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const overlay = useOverlayHeader() && !open;
+  const linkClass = overlay ? navLinkOverlayClass : navLinkClass;
+  const activeClass = overlay ? navActiveOverlayClass : navActiveClass;
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        overlay
+          ? "border-transparent bg-gradient-to-b from-black/60 to-transparent"
+          : "border-border/60 bg-background/85 backdrop-blur-md"
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-primary"
+          className={`flex items-center gap-2.5 text-2xl font-extrabold tracking-tight transition-colors duration-500 ${
+            overlay ? "text-white" : "text-primary"
+          }`}
           onClick={() => setOpen(false)}
         >
           <img
@@ -53,8 +87,8 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className={navLinkClass}
-              activeProps={{ className: navActiveClass }}
+              className={linkClass}
+              activeProps={{ className: activeClass }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
@@ -63,7 +97,9 @@ export function SiteHeader() {
         </div>
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border xl:hidden"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors xl:hidden ${
+            overlay ? "border-white/30 text-white" : "border-border"
+          }`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}

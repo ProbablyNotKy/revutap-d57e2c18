@@ -59,7 +59,7 @@ This repository is the team's **report website**. It started as a one-page sales
 
 | Route | File | Covers |
 | --- | --- | --- |
-| `/` | `src/routes/index.tsx` | Practicum, industry, product overview, problem and solution, presentation video slot |
+| `/` | `src/routes/index.tsx` | Cinematic teaser video, practicum, industry, product overview, problem and solution |
 | `/team` | `src/routes/team/index.tsx` | Who is in the company, management of group tasks, timeline |
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
 | `/product` | `src/routes/product.tsx` | Product, uniqueness comparison, how it works, pricing, Business Model Canvas |
@@ -97,7 +97,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
 7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.
-8. Presentation video on YouTube, embedded on the home page.
+8. Presentation video: the owner removed the home page slot (the cinematic teaser plays at the top of the home page instead).
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
 10. Check the drafted vision, mission, objectives and problems list against what the team actually submitted. (BMC updated from the submitted canvas.)
 

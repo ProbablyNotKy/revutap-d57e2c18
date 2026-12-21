@@ -12,7 +12,7 @@ import {
   Link2,
   Layers,
 } from "lucide-react";
-import { Card, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, ImageSlot, PageHero, Section } from "@/components/site/report";
 import { EMAIL } from "@/components/site/SiteLayout";
 import { BusinessModelCanvas } from "@/components/site/Bmc";
 import { DataTable } from "@/components/site/report";
@@ -201,7 +201,6 @@ function ProductPage() {
           >
             View the original package announcement ↗
           </a>
-          <Todo>Video or demo clip of a customer tapping the stand (a TikTok link works).</Todo>
         </div>
       </Section>
       <Section

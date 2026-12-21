@@ -11,7 +11,7 @@ import {
   Palmtree,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
-import { Card, ImageSlot, Section, Todo } from "@/components/site/report";
+import { Card, Section } from "@/components/site/report";
 import { navItems } from "@/components/site/SiteLayout";
 import { TeaserHero } from "@/components/site/TeaserHero";
 
@@ -61,10 +61,10 @@ function Index() {
             <Star className="h-3.5 w-3.5 fill-star text-star" /> APK Section 13 · Entrepreneurship
             2026
           </span>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
-            Five Stars,{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">One Tap Away!</span>
-          </h1>
+          <h2 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
+            Tap. Review.{" "}
+            <span className="bg-gradient-primary bg-clip-text text-transparent">Share.</span>
+          </h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
             We’re eight students from Universiti Malaysia Sabah in Kota Kinabalu. We make custom NFC
             stands that send customers straight to a business's Google review page with one tap,
@@ -158,16 +158,6 @@ function Index() {
             Custom NFC and QR review stands, plus setup: we find each client's Google Place ID and
             program the stand with their direct review link.
           </Card>
-        </div>
-      </Section>
-
-      <Section title="Our presentation video" muted>
-        <ImageSlot label="YouTube video of our group presentation" aspect="aspect-video" />
-        <div className="mt-6">
-          <Todo>
-            Upload the group presentation video to YouTube and share the link, so it can be embedded
-            here.
-          </Todo>
         </div>
       </Section>
 
