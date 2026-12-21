@@ -43,3 +43,24 @@ export const SOFTWARE_COST = 0;
 export const MEMBERS = 8;
 export const CONTRIBUTION_PER_MEMBER = 40;
 export const startupCapital = MEMBERS * CONTRIBUTION_PER_MEMBER; // 320.00
+
+/**
+ * Fixed costs (not tied to a single customer stand). Planning figures agreed
+ * by the owner for the report: 5 demo stands for walk-in pitches and expo
+ * display, plus test prints of the insert design.
+ */
+export const DEMO_STANDS = 5;
+export const DEMO_STAND_UNIT_COST = 8.59;
+export const demoStandsCost = DEMO_STANDS * DEMO_STAND_UNIT_COST; // 42.95
+export const TEST_PRINTS_COST = 10;
+export const fixedCostItems = [
+  {
+    item: `Demo stands (${DEMO_STANDS} × RM8.59) for pitches and the expo`,
+    amount: demoStandsCost,
+  },
+  { item: "Test prints of the insert design", amount: TEST_PRINTS_COST },
+  { item: "Marketing: FREE (phone calls and personal connections)", amount: MARKETING_COST },
+  { item: "Software and website: FREE (built in-house)", amount: SOFTWARE_COST },
+];
+export const fixedCosts =
+  Math.round(fixedCostItems.reduce((sum, f) => sum + f.amount, 0) * 100) / 100; // 52.95

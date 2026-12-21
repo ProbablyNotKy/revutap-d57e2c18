@@ -1,20 +1,16 @@
-import {
-  irlRevenue,
-  irlCost,
-  MARKETING_COST,
-  SOFTWARE_COST,
-  startupCapital,
-  contributionPerStand,
-} from "./costing";
+import { irlRevenue, irlCost, startupCapital, contributionPerStand, fixedCosts } from "./costing";
 import { expoSalesTotal, expoCostTotal } from "./expo";
 
 export const totalSales = irlRevenue + expoSalesTotal; // 2,249.00
 export const costOfSales = irlCost + expoCostTotal; // 553.19
 export const grossProfit = totalSales - costOfSales; // 1,695.81
-export const otherExpenses = MARKETING_COST + SOFTWARE_COST; // 0.00, both free
-export const netProfit = grossProfit - otherExpenses; // 1,695.81
-export const totalExpenses = costOfSales + otherExpenses; // 553.19
-export const closingCash = startupCapital + totalSales - totalExpenses; // 2,015.81
+// Fixed costs: demo stands RM42.95 + test prints RM10.00; marketing and software are free.
+export const otherExpenses = fixedCosts; // 52.95
+export const netProfit = grossProfit - otherExpenses; // 1,642.86
+export const totalExpenses = costOfSales + otherExpenses; // 606.14
+export const closingCash = startupCapital + totalSales - totalExpenses; // 1,962.86
+/** Stands needed to cover fixed costs: 52.95 / 31.41, rounded up = 2. */
+export const breakEvenStands = Math.ceil(fixedCosts / contributionPerStand);
 
 const deposit = irlRevenue / 2;
 export const receipts = [

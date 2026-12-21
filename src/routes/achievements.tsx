@@ -12,11 +12,34 @@ import {
   TBC,
   Todo,
 } from "@/components/site/report";
-import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
+import { EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
-import { postsOfType } from "@/content/instagram";
+import { boothCustomerPhotos, postsOfType } from "@/content/instagram";
 import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
+
+const expoLessons = [
+  {
+    title: "Best seller by revenue: special squishies",
+    text: "Only 8 sold, but at RM10 each they brought in RM80, the most of any product. Customers were happy to pay more for something that felt special.",
+  },
+  {
+    title: "Best seller by volume: stickers",
+    text: "81 stickers sold in 27 bundles of three for RM1. A cheap, easy buy that got people to stop at the booth.",
+  },
+  {
+    title: "Price to what the customer sees",
+    text: "The ornaments were smaller than we expected, so we cut the price from RM6 to RM3 (mini) and RM4 (standard). We then sold 31 ornaments for RM110.",
+  },
+  {
+    title: "Buy less, test demand first",
+    text: "We bought 292 stickers and sold 81. Next time we would buy a small first batch, watch what sells, and restock only the winners.",
+  },
+  {
+    title: "Small items open the conversation",
+    text: "Cheap impulse items drew students and visitors to the booth, which gave us the chance to explain RevuTAP and show the NFC stand.",
+  },
+];
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({ meta: [{ title: "Achievements — RevuTAP" }] }),
@@ -115,12 +138,6 @@ function AchievementsPage() {
             ],
           ]}
         />
-        <div className="mt-6">
-          <Todo>
-            Before and after Google review counts for at least one client. This is the strongest
-            proof RevuTAP works.
-          </Todo>
-        </div>
       </Section>
 
       <Section
@@ -171,11 +188,36 @@ function AchievementsPage() {
             aspect="aspect-[3/4]"
           />
         </div>
-        <div className="mt-6">
-          <Todo>
-            Photos of the booth on the day, and what we learned (best seller, what customers asked,
-            what we'd change).
-          </Todo>
+        <h3 className="mt-10 text-lg font-bold">Our customers at the booth</h3>
+        <p className="mt-2 max-w-3xl text-muted-foreground">
+          Some of the customers who visited our booth on the day, from our Instagram thank-you
+          posts. Click a photo to open the post.
+        </p>
+        <div className="mt-4 grid grid-cols-3 gap-3 md:grid-cols-5 lg:grid-cols-7">
+          {boothCustomerPhotos.map((p, i) => (
+            <a
+              key={p.src}
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group block aspect-[3/4] overflow-hidden rounded-xl border border-border bg-muted"
+            >
+              <img
+                src={p.src}
+                alt={`Customer ${i + 1} at the RevuTAP booth holding what they bought`}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </a>
+          ))}
+        </div>
+        <h3 className="mt-10 text-lg font-bold">What we learned on the day</h3>
+        <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {expoLessons.map((l) => (
+            <Card key={l.title} title={l.title}>
+              {l.text}
+            </Card>
+          ))}
         </div>
       </Section>
 
@@ -229,9 +271,6 @@ function AchievementsPage() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
           <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
-        </div>
-        <div className="mt-8">
-          <EngagementCalculator />
         </div>
       </Section>
 

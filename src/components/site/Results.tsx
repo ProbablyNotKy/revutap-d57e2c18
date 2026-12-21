@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { rm, expoSalesTotal, expoSales, expoCostTotal } from "@/content/expo";
-import { irlRevenue, irlCost, startupCapital } from "@/content/costing";
+import { irlRevenue, irlCost, startupCapital, fixedCosts } from "@/content/costing";
 import {
   totalSales,
   totalExpenses,
@@ -104,8 +104,9 @@ export function FinancialCharts() {
           rows={[
             ["Stand production", irlCost],
             ["Expo stock and packaging", expoCostTotal],
+            ["Fixed costs (demo stands, test prints)", fixedCosts],
           ]}
-          note="The expo cost includes all stock purchased, including unsold items."
+          note="The expo cost includes all stock purchased, including unsold items. Marketing and software cost nothing."
         />
         <Bars
           title="Cash balance"
@@ -137,7 +138,7 @@ export function ExpoChart() {
   );
 }
 export function BreakEven() {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(fixedCosts.toFixed(2));
   const result = breakEvenUnits(value);
   return (
     <div className="mt-5 border-t border-border pt-5">
@@ -147,7 +148,7 @@ export function BreakEven() {
           className="mt-2 block w-full max-w-xs rounded-xl border border-input bg-background px-3 py-2 text-base"
           type="text"
           inputMode="decimal"
-          placeholder="Awaiting confirmation"
+          placeholder="e.g. 52.95"
           value={value}
           onChange={(e) => setValue(e.target.value)}
         />
@@ -160,8 +161,8 @@ export function BreakEven() {
           : "Break-even at " + result + (result === 1 ? " stand" : " stands")}
       </p>
       <p className="mt-2 text-sm text-muted-foreground">
-        Try a figure without changing the report. We use the full cost per stand and round up to
-        whole stands.
+        Our fixed costs are {rm(fixedCosts)}. Change the figure to see how the break-even point
+        moves. We use the full cost per stand and round up to whole stands.
       </p>
     </div>
   );

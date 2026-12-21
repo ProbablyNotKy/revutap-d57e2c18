@@ -42,12 +42,12 @@ This repository is the team's **report website**. It started as a one-page sales
   - 10/12/2026 delivery
   - 12/12/2026 balance RM1,000, payment advice IRL-PA-2026-047, receipt RT-OR-2026-002
 - Course expo: stands are B2B, so the team sold separate consumer products at the expo. Sales RM249.00 (stickers 27 bundles/81 pcs at RM1, mini ornaments 14 at RM3, standard ornaments 17 at RM4, normal squishies 4 at RM8, special squishies 8 at RM10). Costs RM123.48 (stickers 292 pcs RM18.33, ornaments 53 pcs RM47.34, squishies 15 pcs RM55.31, packaging RM2.50). Profit RM125.52. Karnival Keusahawanan APK held 8 Dec 2026 at Booth D20 L, Foyer PPIB, UMS. Data lives in `src/content/expo.ts`. Photos of stock and posters are in `public/photos/`; photos of the booth on the day are still to add. The Instagram caption advertised ornaments at RM5. The price list poster shows ornaments at RM6. The ornaments were smaller than expected, so on the day the team cut the price to RM3 (mini) and RM4 (standard). The poster was kept as it is, and the price cut is told as a problem-solving story on the Achievements and Problems & Future pages.
-- Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Marketing cost RM0 (free: calls and personal connections). Software and website RM0 (free, built in-house). No delivery cost is shown (owner's decision). Net profit so far RM1,695.81. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
+- Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Marketing cost RM0 (free: calls and personal connections). Software and website RM0 (free, built in-house). No delivery cost is shown (owner's decision). Fixed costs RM52.95 (5 demo stands x RM8.59 = RM42.95, test prints RM10.00; planning figures the owner asked for), so break-even is 2 stands (52.95 / 31.41 = 1.69). Total expenses RM606.14, net profit RM1,642.86. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
 - Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks.
-- Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM2,015.81; balance sheet: cash RM2,015.81 = capital RM320 + retained profit RM1,695.81, no liabilities.
+- Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM1,962.86; balance sheet: cash RM1,962.86 = capital RM320 + retained profit RM1,642.86, no liabilities. Totals are calculated in `src/content/results.ts`.
 
 ## Tech stack
 
@@ -64,7 +64,7 @@ This repository is the team's **report website**. It started as a one-page sales
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
 | `/product` | `src/routes/product.tsx` | Product, uniqueness comparison, how it works, pricing, Business Model Canvas |
 | `/marketing` | `src/routes/marketing.tsx` | Digital and traditional channels, B2B sales process, teaser, soft-sell and hard-sell content, events |
-| `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table and calculator, customer feedback |
+| `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table, customer feedback |
 | `/financial` | `src/routes/financial.tsx` | Capital, costing, break-even, sales, expenses, statements, transaction record, eUsahawan screenshots |
 | `/problems-and-future` | `src/routes/problems-and-future.tsx` | Section 2: problems, solutions, what to do better, future plans |
 | `/appendix` | `src/routes/appendix.tsx` | Transaction documents, social screenshots and insights, postings, feedback, gallery |
@@ -72,7 +72,7 @@ This repository is the team's **report website**. It started as a one-page sales
 Shared pieces:
 - `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links.
 - `src/components/site/report.tsx`: `PageHero`, `Section`, `Card`, `DataTable`, and the placeholder components below.
-- `src/components/site/Engagement.tsx`: engagement table and live calculator.
+- `src/components/site/Engagement.tsx`: engagement table (the live calculator was removed from Achievements at the owner's request).
 - `src/components/site/Bmc.tsx`: Business Model Canvas.
 - `src/content/team.ts`: members and portfolio text. `src/content/social.ts`: followers, posts and total engagement per platform (rates are calculated automatically).
 
@@ -93,9 +93,9 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`.
 3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
-4. Financial figures still missing: fixed costs (for the break-even point). Sales and financial charts use recorded receipts and costs. The break-even calculator accepts a temporary value.
+4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even calculator starts at RM52.95 and can be changed for demos.
 5. eUsahawan portal screenshot for every member.
-6. Customer feedback form results and client testimonials; before and after Google review counts for at least one client. The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
+6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.
 7. Campaign and booth posts linked. Instagram posts (images, captions, likes) are in `src/content/instagram.ts` and `public/photos/instagram/`; the pricing poster's phone number is blurred. Still to add: a redacted WhatsApp outreach example.
 8. Presentation video on YouTube, embedded on the home page.
 9. Appendix PDFs (quotation, PO, invoice, receipts) are not linked yet. The originals contain a personal phone number, so only publish redacted copies.
