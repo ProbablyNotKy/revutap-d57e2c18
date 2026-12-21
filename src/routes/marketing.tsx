@@ -1,7 +1,9 @@
 import { Campaigns } from "@/components/site/Campaigns";
+import { InstagramPostGrid } from "@/components/site/InstagramPosts";
+import { postsOfType } from "@/content/instagram";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, PageHero, Photo, Section, Todo } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/marketing")({
@@ -135,6 +137,19 @@ function MarketingPage() {
           <Todo>Add a redacted WhatsApp outreach example.</Todo>
         </div>
       </Section>
+
+      <Section
+        title="Our Instagram posts"
+        intro="The posts we published on @official.revutap, grouped by type. Likes and comments are the public counts on 21 Dec 2026. Click a post to open it on Instagram."
+      >
+        {(["Teaser", "Soft-sell", "Hard-sell"] as const).map((t) => (
+          <div key={t} className="mt-8 first:mt-0">
+            <h3 className="mb-4 text-xl font-bold">{t}</h3>
+            <InstagramPostGrid posts={postsOfType(t)} />
+          </div>
+        ))}
+      </Section>
+
       <Section
         title="Karnival Keusahawanan APK"
         intro="8 December 2026 · Booth D20 L · Foyer PPIB, UMS"
@@ -163,6 +178,26 @@ function MarketingPage() {
             Instagram prices ↗
           </a>
           <a href="/achievements#expo">Actual sales and profit →</a>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <Photo
+            src="/photos/instagram/thanks-dr-thara.jpg"
+            alt="Dr Thara with RevuTAP team members at the booth"
+            caption="Dr Thara buying goodies at our booth"
+            fit="contain"
+          />
+          <Photo
+            src="/photos/instagram/thanks-booth-support.jpg"
+            alt="Two customers at the RevuTAP booth"
+            caption="Customers at Booth D20 L"
+            fit="contain"
+          />
+          <Photo
+            src="/photos/instagram/thanks-goodies.jpg"
+            alt="A customer holding goodies bought at the RevuTAP booth"
+            caption="A happy customer with her goodies"
+            fit="contain"
+          />
         </div>
       </Section>
     </>

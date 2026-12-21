@@ -14,6 +14,8 @@ import {
 } from "@/components/site/report";
 import { EngagementCalculator, EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
+import { InstagramPostGrid } from "@/components/site/InstagramPosts";
+import { postsOfType } from "@/content/instagram";
 import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
 
 export const Route = createFileRoute("/achievements")({
@@ -204,8 +206,9 @@ function AchievementsPage() {
       >
         <EngagementTable />
         <p className="mt-5 leading-relaxed">
-          In our December 2026 public snapshot, Instagram showed at least 12 posts. TikTok showed
-          238 profile likes and 7,373 views across 11 posts. Our{" "}
+          In our 21 December 2026 public snapshot, Instagram showed 198 followers and 12 posts, with
+          48 public likes on the 10 posts whose likes are visible. TikTok showed 238 profile likes
+          and 7,373 views across 11 posts. Our{" "}
           <a
             className="font-semibold text-primary underline"
             href="https://www.tiktok.com/@off.revutap/video/7715443521959873844"
@@ -218,8 +221,9 @@ function AchievementsPage() {
         </p>
         <div className="mt-6">
           <Todo>
-            Confirm the Instagram post count and both platforms’ total interactions from Insights
-            and Analytics before calculating rates.
+            Add both platforms’ total interactions (likes, comments, shares and saves) from Insights
+            and Analytics before calculating rates. Likes on the two 15 Nov Instagram posts are
+            hidden publicly.
           </Todo>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -232,13 +236,19 @@ function AchievementsPage() {
       </Section>
 
       <Section title="Customer feedback" muted>
-        <Todo>
-          Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
-          quotes from business owners.
-        </Todo>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Feedback result 1" />
-          <ImageSlot label="Feedback result 2" />
+        <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
+          Customers who bought from our expo booth on 8 December 2026 were happy to pose with their
+          goodies, and we thanked them publicly on Instagram.
+        </p>
+        <InstagramPostGrid posts={postsOfType("Customer feedback")} />
+        <div className="mt-8">
+          <Todo>
+            Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
+            quotes from business owners.
+          </Todo>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <ImageSlot label="Feedback form results" />
           <ImageSlot label="Client testimonial" />
         </div>
       </Section>

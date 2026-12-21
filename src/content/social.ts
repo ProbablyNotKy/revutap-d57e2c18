@@ -20,7 +20,8 @@ export const platforms: Platform[] = [
     handle: "@official.revutap",
     url: "https://www.instagram.com/official.revutap/",
     followers: 198,
-    posts: null,
+    // 12 posts on the public profile on 21 Dec 2026 (see src/content/instagram.ts).
+    posts: 12,
     totalEngagement: null,
   },
   {
