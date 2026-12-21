@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as AppendixRouteImport } from './routes/appendix'
+import { Route as BmcRouteImport } from './routes/bmc'
+import { Route as FinancialRouteImport } from './routes/financial'
+import { Route as IndividualAssignmentsRouteImport } from './routes/individual-assignments'
+import { Route as MarketingRouteImport } from './routes/marketing'
+import { Route as ProductRouteImport } from './routes/product'
+import { Route as ReflectionRouteImport } from './routes/reflection'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppendixRoute = AppendixRouteImport.update({
+  id: '/appendix',
+  path: '/appendix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BmcRoute = BmcRouteImport.update({
+  id: '/bmc',
+  path: '/bmc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancialRoute = FinancialRouteImport.update({
+  id: '/financial',
+  path: '/financial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndividualAssignmentsRoute = IndividualAssignmentsRouteImport.update({
+  id: '/individual-assignments',
+  path: '/individual-assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingRoute = MarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductRoute = ProductRouteImport.update({
+  id: '/product',
+  path: '/product',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReflectionRoute = ReflectionRouteImport.update({
+  id: '/reflection',
+  path: '/reflection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/appendix': typeof AppendixRoute
+  '/bmc': typeof BmcRoute
+  '/financial': typeof FinancialRoute
+  '/individual-assignments': typeof IndividualAssignmentsRoute
+  '/marketing': typeof MarketingRoute
+  '/product': typeof ProductRoute
+  '/reflection': typeof ReflectionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/appendix': typeof AppendixRoute
+  '/bmc': typeof BmcRoute
+  '/financial': typeof FinancialRoute
+  '/individual-assignments': typeof IndividualAssignmentsRoute
+  '/marketing': typeof MarketingRoute
+  '/product': typeof ProductRoute
+  '/reflection': typeof ReflectionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/appendix': typeof AppendixRoute
+  '/bmc': typeof BmcRoute
+  '/financial': typeof FinancialRoute
+  '/individual-assignments': typeof IndividualAssignmentsRoute
+  '/marketing': typeof MarketingRoute
+  '/product': typeof ProductRoute
+  '/reflection': typeof ReflectionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/appendix'
+    | '/bmc'
+    | '/financial'
+    | '/individual-assignments'
+    | '/marketing'
+    | '/product'
+    | '/reflection'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/achievements'
+    | '/appendix'
+    | '/bmc'
+    | '/financial'
+    | '/individual-assignments'
+    | '/marketing'
+    | '/product'
+    | '/reflection'
+  id:
+    | '__root__'
+    | '/'
+    | '/achievements'
+    | '/appendix'
+    | '/bmc'
+    | '/financial'
+    | '/individual-assignments'
+    | '/marketing'
+    | '/product'
+    | '/reflection'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
+  AppendixRoute: typeof AppendixRoute
+  BmcRoute: typeof BmcRoute
+  FinancialRoute: typeof FinancialRoute
+  IndividualAssignmentsRoute: typeof IndividualAssignmentsRoute
+  MarketingRoute: typeof MarketingRoute
+  ProductRoute: typeof ProductRoute
+  ReflectionRoute: typeof ReflectionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appendix': {
+      id: '/appendix'
+      path: '/appendix'
+      fullPath: '/appendix'
+      preLoaderRoute: typeof AppendixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bmc': {
+      id: '/bmc'
+      path: '/bmc'
+      fullPath: '/bmc'
+      preLoaderRoute: typeof BmcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financial': {
+      id: '/financial'
+      path: '/financial'
+      fullPath: '/financial'
+      preLoaderRoute: typeof FinancialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/individual-assignments': {
+      id: '/individual-assignments'
+      path: '/individual-assignments'
+      fullPath: '/individual-assignments'
+      preLoaderRoute: typeof IndividualAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing': {
+      id: '/marketing'
+      path: '/marketing'
+      fullPath: '/marketing'
+      preLoaderRoute: typeof MarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product': {
+      id: '/product'
+      path: '/product'
+      fullPath: '/product'
+      preLoaderRoute: typeof ProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reflection': {
+      id: '/reflection'
+      path: '/reflection'
+      fullPath: '/reflection'
+      preLoaderRoute: typeof ReflectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
+  AppendixRoute: AppendixRoute,
+  BmcRoute: BmcRoute,
+  FinancialRoute: FinancialRoute,
+  IndividualAssignmentsRoute: IndividualAssignmentsRoute,
+  MarketingRoute: MarketingRoute,
+  ProductRoute: ProductRoute,
+  ReflectionRoute: ReflectionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

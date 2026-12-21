@@ -1,0 +1,140 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Instagram, Mail, Menu, X } from "lucide-react";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/official.revutap/";
+export const TIKTOK_URL = "https://www.tiktok.com/@off.revutap";
+export const EMAIL = "revutapkk@gmail.com";
+
+export const navItems = [
+  { to: "/", label: "Home" },
+  { to: "/product", label: "Product" },
+  { to: "/achievements", label: "Achievements" },
+  { to: "/marketing", label: "Marketing" },
+  { to: "/financial", label: "Financial" },
+  { to: "/bmc", label: "BMC" },
+  { to: "/individual-assignments", label: "Individual" },
+  { to: "/reflection", label: "Reflection" },
+  { to: "/appendix", label: "Appendix" },
+] as const;
+
+export function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.81-.06 5.69 5.69 0 0 0-5.69 5.69A5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48Z" />
+    </svg>
+  );
+}
+
+const navLinkClass =
+  "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary";
+const navActiveClass = "bg-accent text-primary";
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+        <Link
+          to="/"
+          className="text-2xl font-extrabold tracking-tight text-primary"
+          onClick={() => setOpen(false)}
+        >
+          RevuTap
+        </Link>
+        <div className="hidden items-center gap-1 xl:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={navLinkClass}
+              activeProps={{ className: navActiveClass }}
+              activeOptions={{ exact: true }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border xl:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+      {open && (
+        <div className="border-t border-border bg-background xl:hidden">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-6 py-4 sm:grid-cols-3">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={navLinkClass}
+                activeProps={{ className: navActiveClass }}
+                activeOptions={{ exact: true }}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer id="contact" className="border-t border-border py-12">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
+        <div className="text-center md:text-left">
+          <span className="text-xl font-extrabold text-primary">RevuTap</span>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Five stars, one tap away. Kota Kinabalu, Sabah.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">© 2026 RevuTap. All rights reserved.</p>
+        </div>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="inline-flex items-center gap-2 font-medium transition-colors hover:text-primary"
+        >
+          <Mail className="h-4 w-4" /> {EMAIL}
+        </a>
+        <div className="flex gap-3">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="RevuTap on Instagram"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:border-primary hover:text-primary"
+          >
+            <Instagram className="h-4 w-4" />
+          </a>
+          <a
+            href={TIKTOK_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="RevuTap on TikTok"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:border-primary hover:text-primary"
+          >
+            <TikTokIcon className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+      <SiteFooter />
+    </div>
+  );
+}

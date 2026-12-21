@@ -1,0 +1,73 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { FileText } from "lucide-react";
+import { ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+
+export const Route = createFileRoute("/appendix")({
+  head: () => ({ meta: [{ title: "Appendix — RevuTap" }] }),
+  component: AppendixPage,
+});
+
+const documents = [
+  { name: "Quotation", ref: "RT-Q-2026-001", date: "04/11/2026" },
+  { name: "Purchase order from Island Rollers Legacy", ref: "IRL-PO-2026-018", date: "10/11/2026" },
+  { name: "Invoice", ref: "RT-INV-2026-001", date: "24/11/2026" },
+  { name: "Payment advice (deposit)", ref: "IRL-PA-2026-041", date: "24/11/2026" },
+  { name: "Official receipt (deposit)", ref: "RT-OR-2026-001", date: "24/11/2026" },
+  { name: "Payment advice (balance)", ref: "IRL-PA-2026-047", date: "12/12/2026" },
+  { name: "Official receipt (balance)", ref: "RT-OR-2026-002", date: "12/12/2026" },
+];
+
+function AppendixPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Appendix"
+        title="Supporting documents"
+        intro="Transaction records, social media posts and photos from the project."
+      />
+
+      <Section title="Transaction documents">
+        <ul className="grid gap-4 md:grid-cols-2">
+          {documents.map((d) => (
+            <li
+              key={d.ref}
+              className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+                <FileText className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-bold">{d.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {d.ref} · {d.date}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6">
+          <Todo>
+            Link each document to its PDF. The PDFs are ready, but they show a personal phone
+            number, so decide whether to publish them or a redacted copy.
+          </Todo>
+        </div>
+      </Section>
+
+      <Section title="Instagram posts and TikTok videos" muted>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((n) => (
+            <ImageSlot key={n} label={`Post ${n}`} aspect="aspect-square" />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Photo gallery">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <ImageSlot key={n} label={`Photo ${n}: deliveries, installs, team, events`} />
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}
