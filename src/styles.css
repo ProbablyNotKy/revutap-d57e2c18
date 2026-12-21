@@ -164,3 +164,7 @@ html { scroll-behavior: smooth; }
   50% { height: 14px; }
 }
 .animate-eq { height: 3px; animation: eq 0.9s ease-in-out infinite; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}

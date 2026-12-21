@@ -11,7 +11,8 @@ import {
 } from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Card, DataTable, ImageSlot, PageHero, Section, Todo } from "@/components/site/report";
+import { Card, DataTable, ImageSlot, Section, Todo } from "@/components/site/report";
+import { DarkHero } from "@/components/site/DarkHero";
 import { team } from "@/content/team";
 import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
@@ -44,12 +45,34 @@ export const Route = createFileRoute("/financial")({
 function FinancialPage() {
   return (
     <>
-      <PageHero
+      <DarkHero
         eyebrow="Financial"
-        title="Financial report"
-        intro="Capital, costs, pricing, sales and the financial statements for the RevuTAP project."
+        title={
+          <>
+            Profitable from the{" "}
+            <span className="inline-block bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+              second stand.
+            </span>
+          </>
+        }
+        feature={{ value: netProfit, prefix: "RM", decimals: 2, label: "Net profit" }}
+        stats={[
+          { value: totalSales, prefix: "RM", decimals: 2, label: "Total sales" },
+          {
+            value: breakEvenStands,
+            suffix: " stands",
+            label: `To break even on ${rm(fixedCosts)} of fixed costs`,
+          },
+          {
+            value: startupCapital,
+            prefix: "RM",
+            label: `Start-up capital, ${MEMBERS} members × ${rm(CONTRIBUTION_PER_MEMBER)}`,
+          },
+          { value: closingCash, prefix: "RM", decimals: 2, label: "Closing cash" },
+        ]}
       />
       <Section
+        id="content"
         title="Sales, expenses and profit"
         intro="Based on the Island Rollers Legacy order, our December expo, and our fixed costs."
       >

@@ -1,64 +1,118 @@
 import { useState } from "react";
-import { Instagram } from "lucide-react";
-import { engagementRate, platformRate, platforms } from "@/content/social";
-import { TikTokIcon } from "@/components/site/SiteLayout";
+import { engagementRate, platforms, platformRate, rateLabel } from "@/content/social";
+import { Chart } from "./Insights";
 
-const fmt = (n: number | null) => (n == null ? "—" : n.toLocaleString("en-MY"));
-const pct = (n: number | null) => (n == null ? "—" : `${n.toFixed(2)}%`);
+const pct = (n: number | null) => (n === null ? "Pending" : n.toFixed(2) + "%");
 
 export function EngagementTable() {
-  const rates = platforms.map(platformRate);
-  const known = rates.filter((r): r is number => r != null);
-  const average: number | null =
-    known.length === platforms.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
-
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-      <table className="w-full min-w-[560px] text-left text-sm">
-        <thead className="bg-accent text-accent-foreground">
-          <tr>
-            {["Platform", "Total engagement", "Followers", "Posts", "Engagement rate"].map((h) => (
-              <th key={h} className="px-4 py-3 font-semibold">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {platforms.map((p, i) => (
-            <tr key={p.name} className="border-t border-border">
-              <td className="px-4 py-3">
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold hover:text-primary"
-                >
-                  {p.name === "Instagram" ? (
-                    <Instagram className="h-4 w-4" />
-                  ) : (
-                    <TikTokIcon className="h-4 w-4" />
-                  )}
-                  {p.handle}
-                </a>
-              </td>
-              <td className="px-4 py-3">{fmt(p.totalEngagement)}</td>
-              <td className="px-4 py-3">{fmt(p.followers)}</td>
-              <td className="px-4 py-3">{fmt(p.posts)}</td>
-              <td className="px-4 py-3 font-bold text-primary">{pct(rates[i] ?? null)}</td>
+    <>
+      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+        <table className="w-full text-left text-sm tabular-nums">
+          <caption className="sr-only">Cumulative public interactions on 22 December 2026</caption>
+          <thead className="bg-accent">
+            <tr>
+              {[
+                "Platform",
+                "Followers",
+                "Posts",
+                "Likes",
+                "Comments",
+                "Shares",
+                "Saves",
+                "Interactions",
+                "Rate per post",
+              ].map((h) => (
+                <th key={h} scope="col" className="whitespace-nowrap px-4 py-3">
+                  {h}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="border-t-2 border-border font-bold">
-            <td className="px-4 py-3" colSpan={4}>
-              Average engagement rate
-            </td>
-            <td className="px-4 py-3 text-primary">{pct(average)}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {platforms.map((p) => (
+              <tr key={p.name} className="border-t border-border">
+                <th scope="row" className="px-4 py-4">
+                  <a
+                    className="text-primary hover:underline"
+                    href={p.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {p.handle}
+                  </a>
+                </th>
+                {[
+                  p.followers,
+                  p.posts,
+                  (p.minimum ? "≥ " : "") + p.likes,
+                  p.comments,
+                  p.shares ?? "Hidden",
+                  p.saves ?? "Hidden",
+                  (p.minimum ? "≥ " : "") + p.totalEngagement,
+                  rateLabel(p),
+                ].map((value, i) => (
+                  <td
+                    className="whitespace-nowrap px-4 py-3 last:font-bold last:text-primary"
+                    key={i}
+                  >
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="my-6 grid gap-5 md:grid-cols-2">
+        <Chart
+          title="Average engagement per post"
+          rows={platforms.map((p) => [
+            p.name,
+            platformRate(p) ?? 0,
+            rateLabel(p),
+            p.minimum ? "bg-pink-600" : "bg-teal-600",
+          ])}
+          note="Instagram’s bar shows the minimum we could verify. Its actual rate may be higher."
+        />
+        <Chart
+          title="Public interactions"
+          rows={platforms.map((p) => [
+            p.name,
+            p.totalEngagement,
+            (p.minimum ? "≥ " : "") + p.totalEngagement,
+            p.minimum ? "bg-pink-600" : "bg-teal-600",
+          ])}
+          note="Hidden counts are excluded. Views and profile visits do not count as interactions."
+        />
+      </div>
+      <h3 className="mb-3 text-lg font-bold">How we calculated the rates</h3>
+      <div className="grid gap-5 md:grid-cols-2">
+        {platforms.map((p) => (
+          <div key={p.name} className="rounded-2xl border border-border bg-card p-5">
+            <h4 className="font-bold">
+              {p.name} · {p.minimum ? "Minimum verified" : "All public posts"}
+            </h4>
+            <p className="my-2 text-sm leading-relaxed">
+              {p.likes} likes + {p.comments} comments
+              {p.shares !== null && p.saves !== null && (
+                <>
+                  {" "}
+                  + {p.shares} shares + {p.saves} saves
+                </>
+              )}{" "}
+              = {p.minimum ? "at least " : ""}
+              {p.totalEngagement} interactions
+            </p>
+            <p className="tabular-nums">
+              {p.totalEngagement} ÷ {p.followers} ÷ {p.posts} × 100 ≈{" "}
+              <strong>{platformRate(p)?.toFixed(2)}%</strong>
+              {p.minimum ? " minimum" : ""}
+            </p>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 

@@ -1,9 +1,11 @@
 import { Campaigns } from "@/components/site/Campaigns";
-import { InstagramPostGrid } from "@/components/site/InstagramPosts";
+import { MarketingHero } from "@/components/site/MarketingHero";
+import { InstagramPostCard } from "@/components/site/InstagramPosts";
 import { postsOfType } from "@/content/instagram";
+import { expoProfit, expoSalesTotal, rm } from "@/content/expo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle, Handshake, Globe, Printer, Store } from "lucide-react";
-import { Card, PageHero, Photo, Section } from "@/components/site/report";
+import { Card, Photo, Section } from "@/components/site/report";
 import { INSTAGRAM_URL, TIKTOK_URL, TikTokIcon } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/marketing")({
@@ -37,14 +39,17 @@ const linkTitle = "flex items-center gap-2 hover:text-primary";
 function MarketingPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Marketing"
-        title="How we promoted RevuTAP"
-        intro="RevuTAP sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
-      />
+      <MarketingHero />
 
-      <Section title="Digital channels">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <Section
+        id="content"
+        title="Our channels"
+        intro="RevuTAP sells to businesses, so we combined digital channels for awareness with traditional, face-to-face selling to close deals. Our marketing cost was RM0: everything ran on free social media, phone calls and personal connections."
+      >
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+          Digital
+        </h3>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card
             title={
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={linkTitle}>
@@ -83,9 +88,9 @@ function MarketingPage() {
             This site, with our product, pricing and contact email in one place.
           </Card>
         </div>
-      </Section>
-
-      <Section title="Traditional channels" muted>
+        <h3 className="mb-4 mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+          Traditional
+        </h3>
         <div className="grid gap-6 md:grid-cols-3">
           <Card
             title={
@@ -119,7 +124,7 @@ function MarketingPage() {
         </div>
       </Section>
 
-      <Section title="Our B2B sales process">
+      <Section title="Our B2B sales process" muted>
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {salesSteps.map((s, i) => (
             <li key={s.title} className="rounded-2xl border border-border bg-card p-6">
@@ -129,16 +134,18 @@ function MarketingPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10">
-          <h3 className="text-lg font-bold">Outreach in practice</h3>
-          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
-            Two real WhatsApp pitches. In the first, we kept it casual and local, said who the
-            product is for (restaurants and shops), shared our website so they could see the stand,
-            and set up a video call to walk them through it. In the second, we pitched the idea of
-            UMS Beach Club collecting more reviews from UMS students, with free games as a possible
-            reward for reviews.
-          </p>
-          <div className="mt-6 grid items-start gap-6 md:grid-cols-5">
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-5">
+          <div className="lg:col-span-2">
+            <h3 className="text-xl font-bold">Outreach in practice</h3>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Two real WhatsApp pitches. In the first, we kept it casual and local, said who the
+              product is for (restaurants and shops), shared our website so they could see the
+              stand, and set up a video call to walk them through it. In the second, we pitched the
+              idea of UMS Beach Club collecting more reviews from UMS students, with free games as a
+              possible reward for reviews.
+            </p>
+          </div>
+          <div className="grid items-start gap-6 sm:grid-cols-5 lg:col-span-3">
             <div className="md:col-span-3">
               <Photo
                 src="/photos/whatsapp-outreach.jpg"
@@ -161,50 +168,105 @@ function MarketingPage() {
         </div>
       </Section>
 
-      <Section title="Teaser, soft-sell and hard-sell content" muted>
-        <Campaigns />
+      <Section
+        title="Teaser, soft-sell and hard-sell content"
+        intro="Our three TikTok campaigns, the two posters we used, and what the numbers told us."
+      >
+        <Campaigns posters={false} />
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-6 leading-relaxed sm:p-8">
+            <h3 className="text-xl font-bold">What drew attention</h3>
+            <p className="mt-3">
+              In our 21 December public snapshot, the TikTok teaser drew 2,157 views, compared with
+              442 for the package offer and 172 for the educational post. In the 28 days ending 20
+              December, the same teaser recorded 2,143 views. These counts overlap.
+            </p>
+            <p className="mt-3">
+              Reels accounted for 55.1% of Instagram views. Short videos are a good format to test
+              for product demos. We still need to track which posts lead to enquiries.
+            </p>
+            <a
+              className="mt-4 inline-block font-semibold text-primary underline"
+              href="/achievements#insights"
+            >
+              Compare the dashboard results →
+            </a>
+          </div>
+          <Campaigns cards={false} />
+        </div>
       </Section>
 
       <Section
+        muted
         title="Our Instagram posts"
         intro="The posts we published on @official.revutap, grouped by type. Likes and comments are the public counts on 21 Dec 2026. Click a post to open it on Instagram."
       >
-        {(["Teaser", "Soft-sell", "Hard-sell"] as const).map((t) => (
-          <div key={t} className="mt-8 first:mt-0">
-            <h3 className="mb-4 text-xl font-bold">{t}</h3>
-            <InstagramPostGrid posts={postsOfType(t)} />
-          </div>
-        ))}
+        <div className="grid gap-8 lg:grid-cols-3">
+          {(["Teaser", "Soft-sell", "Hard-sell"] as const).map((t) => (
+            <div key={t}>
+              <h3 className="mb-4 flex items-baseline justify-between text-xl font-bold">
+                {t}
+                <span className="text-sm font-medium text-muted-foreground">
+                  {postsOfType(t).length} posts
+                </span>
+              </h3>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+                {postsOfType(t).map((p) => (
+                  <InstagramPostCard key={p.id} post={p} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section
         title="Karnival Keusahawanan APK"
         intro="8 December 2026 · Booth D20 L · Foyer PPIB, UMS"
       >
-        <p className="max-w-3xl leading-relaxed">
-          We promoted our NFC stand to business owners and offered small items for students and
-          visitors. Our Instagram caption advertised stickers at RM1 each, car ornaments at RM5 and
-          squishies at RM10. The printed price list showed RM6 for ornaments. When the ornaments
-          arrived smaller than expected, we lowered the price to RM3 for mini ornaments and RM4 for
-          standard ones. We sold stickers in bundles of three for RM1 and squishies at RM8 or RM10,
-          depending on the type.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-6 font-semibold text-primary underline">
-          <a
-            href="https://www.instagram.com/official.revutap/p/DgooaS0PapS/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Booth announcement ↗
-          </a>
-          <a
-            href="https://www.instagram.com/official.revutap/p/DgopO0Jv60E/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram prices ↗
-          </a>
-          <a href="/achievements#expo">Actual sales and profit →</a>
+        <div className="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="leading-relaxed">
+              We promoted our NFC stand to business owners and offered small items for students and
+              visitors. Our Instagram caption advertised stickers at RM1 each, car ornaments at RM5
+              and squishies at RM10. The printed price list showed RM6 for ornaments. When the
+              ornaments arrived smaller than expected, we lowered the price to RM3 for mini
+              ornaments and RM4 for standard ones. We sold stickers in bundles of three for RM1 and
+              squishies at RM8 or RM10, depending on the type.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-6 font-semibold text-primary underline">
+              <a
+                href="https://www.instagram.com/official.revutap/p/DgooaS0PapS/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Booth announcement ↗
+              </a>
+              <a
+                href="https://www.instagram.com/official.revutap/p/DgopO0Jv60E/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram prices ↗
+              </a>
+              <a href="/achievements#expo">Actual sales and profit →</a>
+            </div>
+          </div>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            {[
+              ["Date", "8 Dec 2026"],
+              ["Booth", "D20 L, Foyer PPIB"],
+              ["Sales", rm(expoSalesTotal)],
+              ["Profit", rm(expoProfit)],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-card p-5">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  {k}
+                </dt>
+                <dd className="mt-1 text-xl font-bold">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <Photo

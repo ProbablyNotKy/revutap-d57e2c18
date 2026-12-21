@@ -1,3 +1,4 @@
+import { Evidence } from "@/components/site/Insights";
 import { Campaigns } from "@/components/site/Campaigns";
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
@@ -91,10 +92,9 @@ function AppendixPage() {
         </div>
       </Section>
 
-      <Section title="Social media platforms and insights" muted>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <ImageSlot label="Instagram profile and insights" />
-          <ImageSlot label="TikTok profile and analytics" />
+      <Evidence />
+      <Section title="WhatsApp outreach">
+        <div className="grid gap-6 sm:grid-cols-2">
           <Photo
             src="/photos/whatsapp-outreach.jpg"
             alt="WhatsApp chat pitching RevuTAP to a business contact, with the contact's name hidden"

@@ -46,7 +46,7 @@ This repository is the team's **report website**. It started as a one-page sales
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
 - Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
-- Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks.
+- Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks. Layout note (22 Dec 2026, at the owner's request): the Team page now opens with `TeamHero.tsx` (the member ring); the data still comes only from `src/content/team.ts`, so editing members there updates the ring and the grid together.
 - Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM1,962.86; balance sheet: cash RM1,962.86 = capital RM320 + retained profit RM1,642.86, no liabilities. Totals are calculated in `src/content/results.ts`.
 
 ## Tech stack
@@ -60,17 +60,17 @@ This repository is the team's **report website**. It started as a one-page sales
 | Route | File | Covers |
 | --- | --- | --- |
 | `/` | `src/routes/index.tsx` | Cinematic teaser video, practicum, industry, product overview, problem and solution |
-| `/team` | `src/routes/team/index.tsx` | Who is in the company, management of group tasks, timeline |
+| `/team` | `src/routes/team/index.tsx` | Dark full-screen opener with a revolving 3D ring of member cards (`TeamHero.tsx`; drag, swipe, arrows, tap the front card to open a portfolio), then the member grid slides up over it (`TeamSheet`). Who is in the company, management of group tasks, timeline |
 | `/team/<slug>` | `src/routes/team/$slug.tsx` | Individual e-portfolio for each member (data in `src/content/team.ts`) |
 | `/product` | `src/routes/product.tsx` | Dark full-screen hero with the interactive 3D stand (`ProductHero.tsx` + `Stand3D.tsx`, three.js, lazy-loaded), product, uniqueness comparison, how it works, pricing, Business Model Canvas |
-| `/marketing` | `src/routes/marketing.tsx` | Digital and traditional channels, B2B sales process, teaser, soft-sell and hard-sell content, events |
-| `/achievements` | `src/routes/achievements.tsx` | Vision, goals, objectives, sales, engagement rate table, customer feedback |
-| `/financial` | `src/routes/financial.tsx` | Capital, costing, break-even, sales, expenses, statements, transaction record, eUsahawan screenshots |
+| `/marketing` | `src/routes/marketing.tsx` | Dark full-screen opener that autoplays the line-art animated ad (`MarketingHero.tsx`, video in `public/video/revutap-line-ad.mp4`, source animation `docs/ad/line-ad.html`), digital and traditional channels, B2B sales process and WhatsApp outreach, teaser, soft-sell and hard-sell content, events |
+| `/achievements` | `src/routes/achievements.tsx` | Dark count-up hero (`DarkHero.tsx`), vision, goals, objectives, sales, engagement rate table, customer feedback |
+| `/financial` | `src/routes/financial.tsx` | Dark count-up hero (`DarkHero.tsx`, figures from `src/content/results.ts`), capital, costing, break-even, sales, expenses, statements, transaction record, eUsahawan screenshots |
 | `/problems-and-future` | `src/routes/problems-and-future.tsx` | Section 2: problems, solutions, what to do better, future plans |
 | `/appendix` | `src/routes/appendix.tsx` | Transaction documents, social screenshots and insights, postings, feedback, gallery |
 
 Shared pieces:
-- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links.
+- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links. The header turns transparent over the dark full-screen heroes on Home, Product, Marketing, Achievements and Financial (list in `useOverlayHeader`). On Team the hero is taller (sticky), so it marks its end with `data-dark-hero`.
 - `src/components/site/report.tsx`: `PageHero`, `Section`, `Card`, `DataTable`, and the placeholder components below.
 - `src/components/site/Engagement.tsx`: engagement table (the live calculator was removed from Achievements at the owner's request).
 - `src/components/site/Bmc.tsx`: Business Model Canvas.
@@ -92,7 +92,7 @@ To add an image: put the file in `public/` (e.g. `public/photos/booth-1.jpg`) an
 
 1. Team: all eight names, student IDs and photos added. Each member must confirm their draft tasks and reflection and add work evidence.
 2. Each member checks and edits their own portfolio, then sets `draft: false`. (The owner asked to hide the draft banner on the portfolio pages, so the `draft` flag in `src/content/team.ts` is now the only record of who has not checked their page yet.)
-3. Total interactions on both platforms (from Insights/Analytics) and insight screenshots. Public follower counts, TikTok post count and Instagram post count (12, on 21 Dec 2026) added. Likes on the two 15 Nov Instagram posts are hidden publicly.
+3. Public rates on 22 Dec 2026: Instagram ≥2.27% (54 visible interactions, 198 followers, 12 posts), TikTok 20.35% (356, 159, 11). Keep separate from dashboard screenshots ending 20 Dec. Instagram hidden likes, shares and saves still needed for an exact rate.
 4. Financial page: done. Fixed costs (RM52.95) and break-even (2 stands) added 21 Dec 2026; the break-even is shown as a fixed result (the interactive calculator was removed at the owner's request).
 5. eUsahawan portal screenshot for every member.
 6. Customer feedback form results and client testimonials (the owner removed the before-and-after Google review count placeholder). The three Instagram thank-you posts from the expo are already on Achievements and Appendix.

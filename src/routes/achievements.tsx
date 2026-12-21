@@ -1,21 +1,22 @@
+import { Insights } from "@/components/site/Insights";
 import { SalesCharts } from "@/components/site/Results";
+import { DarkHero } from "@/components/site/DarkHero";
+import { totalSales } from "@/content/results";
 import { followerTotal } from "@/content/social";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Eye, Flag, MapPin, Target } from "lucide-react";
-import {
-  Card,
-  DataTable,
-  ImageSlot,
-  PageHero,
-  Photo,
-  Section,
-  Todo,
-} from "@/components/site/report";
+import { Card, DataTable, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
 import { EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
 import { boothCustomerPhotos, postsOfType } from "@/content/instagram";
-import { b2bSalesTotal, expoEvent, expoSalesTotal, rm } from "@/content/expo";
+import { b2bSalesTotal, expoEvent, expoSales, expoSalesTotal, rm } from "@/content/expo";
+
+// 124 items: the piece counts in the expo sales table.
+const expoPieces = expoSales.reduce(
+  (n, s) => n + Number(/(\d+) pieces/.exec(s.quantity)?.[1] ?? 0),
+  0,
+);
 
 const expoLessons = [
   {
@@ -45,23 +46,29 @@ export const Route = createFileRoute("/achievements")({
   component: AchievementsPage,
 });
 
-const stats = [
-  { value: "50", label: "Stands sold to our first B2B client" },
-  { value: "RM2,000", label: "Revenue from the first order" },
-  { value: rm(expoSalesTotal), label: "Sales at the course expo (profit RM125.52)" },
-  { value: String(followerTotal), label: "Instagram + TikTok followers" },
-];
-
 function AchievementsPage() {
   return (
     <>
-      <PageHero
+      <DarkHero
         eyebrow="Achievements"
-        title="What we achieved"
-        intro="Our results against the objectives we set, our sales, our social media reach and what customers said."
+        title={
+          <>
+            Real customers.{" "}
+            <span className="inline-block bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+              Real sales.
+            </span>
+          </>
+        }
+        feature={{ value: totalSales, prefix: "RM", decimals: 2, label: "Total sales so far" }}
+        stats={[
+          { value: 50, label: "Stands sold to our first B2B client, Island Rollers Legacy" },
+          { value: expoSalesTotal, prefix: "RM", label: "Sold at the course expo in one day" },
+          { value: expoPieces, label: "Items sold to students and visitors at our booth" },
+          { value: followerTotal, label: "Instagram and TikTok followers" },
+        ]}
       />
 
-      <Section title="Vision, goals and objectives">
+      <Section id="content" title="Vision, goals and objectives">
         <div className="grid gap-6 md:grid-cols-3">
           <Card
             title={
@@ -99,18 +106,7 @@ function AchievementsPage() {
         </div>
       </Section>
 
-      <Section title="Highlights" muted>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl border border-border bg-card p-6">
-              <p className="text-4xl font-extrabold tracking-tight text-primary">{s.value}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Objectives vs results">
+      <Section title="Objectives vs results" muted>
         <DataTable
           head={["Objective", "Result", "Achieved?"]}
           rows={[
@@ -227,7 +223,10 @@ function AchievementsPage() {
         <SalesCharts />
       </Section>
 
+      <Insights />
       <Section
+        id="engagement"
+        muted
         title="Social media engagement"
         intro={
           <>
@@ -239,35 +238,28 @@ function AchievementsPage() {
           </>
         }
       >
+        <p className="mb-3 font-semibold">Public post totals · 22 December 2026</p>
         <EngagementTable />
-        <p className="mt-5 leading-relaxed">
-          In our 21 December 2026 public snapshot, Instagram showed 198 followers and 12 posts, with
-          48 public likes on the 10 posts whose likes are visible. TikTok showed 238 profile likes
-          and 7,373 views across 11 posts. Our{" "}
-          <a
-            className="font-semibold text-primary underline"
-            href="https://www.tiktok.com/@off.revutap/video/7715443521959873844"
-            target="_blank"
-            rel="noreferrer"
-          >
-            teaser
-          </a>{" "}
-          led with 2,157 views. Followers are summed across accounts and may overlap.
-        </p>
-        <div className="mt-6">
-          <Todo>
-            Add both platforms’ total interactions (likes, comments, shares and saves) from Insights
-            and Analytics before calculating rates. Likes on the two 15 Nov Instagram posts are
-            hidden publicly.
-          </Todo>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Instagram insights screenshot" aspect="aspect-video" />
-          <ImageSlot label="TikTok analytics screenshot" aspect="aspect-video" />
+        <div className="mt-6 max-w-3xl space-y-3 leading-relaxed">
+          <h3 className="font-bold">Methodology</h3>
+          <p>
+            We counted cumulative interactions on each public post and applied the course formula
+            using the follower count on 22 December. TikTok showed likes, comments, shares and saves
+            for all 11 posts.
+          </p>
+          <p>
+            Instagram showed nine photo or carousel posts and three reels. Like counts were hidden
+            on two posts, and share and save totals were unavailable. We counted 52 visible likes
+            and two comments, so the average engagement rate was at least 2.27%.
+          </p>
+          <p>
+            The dashboard charts above cover shorter periods ending 20 December. We kept those
+            figures separate from the public counts to avoid double counting.
+          </p>
         </div>
       </Section>
 
-      <Section title="Customer feedback" muted>
+      <Section title="Customer feedback">
         <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
           Customers who bought from our expo booth on 8 December 2026 were happy to pose with their
           goodies, and we thanked them publicly on Instagram.
