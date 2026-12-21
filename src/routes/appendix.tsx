@@ -74,7 +74,7 @@ function AppendixPage() {
           <Photo
             src="/photos/expo-price-list.jpg"
             alt="Expo price list poster"
-            caption="Hard-sell: expo price list"
+            caption="Hard-sell: expo price list (ornaments later reduced to RM3/RM4)"
             aspect="aspect-square"
             fit="contain"
           />

@@ -144,7 +144,7 @@ function AchievementsPage() {
           <Photo
             src="/photos/expo-price-list.jpg"
             alt="RevuTap expo price list poster: stickers, ornaments and squishies"
-            caption="Our expo price list poster (hard-sell)."
+            caption="Our expo price list poster (hard-sell). It shows ornaments at RM6, but they turned out smaller than expected, so we sold them at RM3 (mini) and RM4 (standard) on the day."
             aspect="aspect-[1/1.414]"
             fit="contain"
           />

@@ -9,6 +9,12 @@ export const Route = createFileRoute("/problems-and-future")({
 
 const problems = [
   {
+    problem:
+      "At the expo, the ornaments we received were smaller than we expected, so RM6 each (the price on our poster) felt too high for what customers got.",
+    solution:
+      "We cut the price on the day to RM3 for mini and RM4 for standard ornaments, and told customers at the booth. We sold 31 ornaments (RM110), the most items of any product line after stickers.",
+  },
+  {
     problem: "Business owners did not know what NFC was, and some did not trust a student company.",
     solution:
       "We brought a working demo stand so owners could tap it with their own phone, and sent formal quotations and invoices to look professional.",
