@@ -71,12 +71,6 @@ function TeamPage() {
             </Link>
           ))}
         </div>
-        <div className="mt-6">
-          <Todo>
-            Each member still needs to review their draft and add examples of their work and an
-            eUsahawan screenshot.
-          </Todo>
-        </div>
       </Section>
 
       <Section
