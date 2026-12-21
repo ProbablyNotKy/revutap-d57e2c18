@@ -13,6 +13,7 @@ import {
   Layers,
 } from "lucide-react";
 import { Card, ImageSlot, PageHero, Section } from "@/components/site/report";
+import { Stand3D } from "@/components/site/Stand3D";
 import { EMAIL } from "@/components/site/SiteLayout";
 import { BusinessModelCanvas } from "@/components/site/Bmc";
 import { DataTable } from "@/components/site/report";
@@ -91,7 +92,25 @@ function ProductPage() {
         intro="A custom acrylic stand that turns a happy customer into a Google review in a few seconds."
       />
 
-      <Section title="What's in the stand">
+      <Section title="Meet the stand">
+        <div className="grid items-center gap-10 lg:grid-cols-5">
+          <div className="lg:col-span-3">
+            <Stand3D />
+          </div>
+          <div className="lg:col-span-2">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              A clear acrylic stand that holds an A5 insert designed for each business, with an NFC
+              tag and a QR code behind the "Tap your phone here" circle. Customers tap or scan, and
+              the Google review form opens straight away.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Move over the model to tilt it, and switch between the black and white inserts.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="What's in the stand" muted>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {parts.map((p) => (
             <Card
