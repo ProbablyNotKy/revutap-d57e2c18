@@ -12,7 +12,7 @@ import {
   Link2,
   Layers,
 } from "lucide-react";
-import { Card, Section } from "@/components/site/report";
+import { Card, ImageSlot, Section } from "@/components/site/report";
 import { ProductHero } from "@/components/site/ProductHero";
 import { EMAIL } from "@/components/site/SiteLayout";
 import { BusinessModelCanvas } from "@/components/site/Bmc";
@@ -103,29 +103,20 @@ function ProductPage() {
             </Card>
           ))}
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-            <img
-              src="/product/stand-white.jpg"
-              alt="RevuTAP acrylic stand with the white insert, showing the Google review QR code and tap prompt"
-              loading="lazy"
-              className="aspect-[3/4] w-full object-cover"
-            />
-            <figcaption className="px-5 py-4 text-sm font-medium text-muted-foreground">
-              White insert version
-            </figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-            <img
-              src="/product/stand-black.jpg"
-              alt="RevuTAP acrylic stand with the black insert, showing the Google review QR code and tap prompt"
-              loading="lazy"
-              className="aspect-[3/4] w-full object-cover"
-            />
-            <figcaption className="px-5 py-4 text-sm font-medium text-muted-foreground">
-              Black insert version
-            </figcaption>
-          </figure>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <ImageSlot label="Product photo: stand on a counter" />
+          <img
+            src="/product/stand-black.jpg"
+            alt="RevuTAP acrylic stand with the black insert, showing the Google review QR code and tap prompt"
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
+          <img
+            src="/product/stand-white.jpg"
+            alt="RevuTAP acrylic stand with the white insert, showing the Google review QR code and tap prompt"
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
         </div>
       </Section>
 
