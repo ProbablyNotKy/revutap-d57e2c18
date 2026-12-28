@@ -5,7 +5,7 @@ import { totalSales } from "@/content/results";
 import { followerTotal } from "@/content/social";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Eye, Flag, MapPin, Target } from "lucide-react";
-import { Card, DataTable, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
+import { Card, DataTable, Photo, Section } from "@/components/site/report";
 import { EngagementTable } from "@/components/site/Engagement";
 import { ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { InstagramPostGrid } from "@/components/site/InstagramPosts";
@@ -265,16 +265,6 @@ function AchievementsPage() {
           goodies, and we thanked them publicly on Instagram.
         </p>
         <InstagramPostGrid posts={postsOfType("Customer feedback")} />
-        <div className="mt-8">
-          <Todo>
-            Results from a feedback form sent to clients (charts or screenshots) and 1 to 3 short
-            quotes from business owners.
-          </Todo>
-        </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ImageSlot label="Feedback form results" />
-          <ImageSlot label="Client testimonial" />
-        </div>
       </Section>
     </>
   );
