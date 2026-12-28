@@ -11,9 +11,8 @@ import {
 } from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Card, DataTable, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
+import { Card, DataTable, Photo, Section } from "@/components/site/report";
 import { DarkHero } from "@/components/site/DarkHero";
-import { team } from "@/content/team";
 import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
 import { expoCostTotal, expoSalesTotal, rm } from "@/content/expo";
 import {
@@ -269,21 +268,6 @@ function FinancialPage() {
               The portal matches this report&apos;s figures.
             </div>
           </dl>
-        </div>
-        <h3 className="mb-4 mt-12 text-lg font-bold">Each member&apos;s dashboard</h3>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((m) => (
-            <div key={m.slug}>
-              <ImageSlot label={`eUsahawan screenshot: ${m.name}`} aspect="aspect-video" />
-              <Link
-                to="/team/$slug"
-                params={{ slug: m.slug }}
-                className="mt-2 inline-block text-sm font-semibold text-primary"
-              >
-                {m.name}
-              </Link>
-            </div>
-          ))}
         </div>
       </Section>
     </>

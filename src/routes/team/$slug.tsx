@@ -96,11 +96,7 @@ function PortfolioPage() {
         </div>
       </Section>
 
-      <Section title="eUsahawan portal">
-        <ImageSlot label={`eUsahawan portal screenshot for ${m.name}`} aspect="aspect-video" />
-      </Section>
-
-      <Section title="Skills gained" muted>
+      <Section title="Skills gained">
         <div className="flex flex-wrap gap-3">
           {!m.skills.length && <Todo>Add skills developed during the project.</Todo>}
           {m.skills.map((s) => (
@@ -114,7 +110,7 @@ function PortfolioPage() {
         </div>
       </Section>
 
-      <Section title="My reflection">
+      <Section title="My reflection" muted>
         <blockquote className="border-l-4 border-primary pl-5 text-lg leading-relaxed text-muted-foreground">
           {m.reflection || "Personal reflection pending."}
         </blockquote>
