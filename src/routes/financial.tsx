@@ -11,7 +11,7 @@ import {
 } from "@/content/results";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Card, DataTable, ImageSlot, Section, Todo } from "@/components/site/report";
+import { Card, DataTable, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
 import { DarkHero } from "@/components/site/DarkHero";
 import { team } from "@/content/team";
 import { ExpoCostTable, ExpoSalesTable, ExpoSummary } from "@/components/site/Expo";
@@ -242,9 +242,36 @@ function FinancialPage() {
       <Section
         title="eUsahawan portal"
         muted
-        intro="Screenshots of each member's eUsahawan portal records."
+        intro="Our sales and expenses are recorded in the eUsahawan (Go-eCommerce) portal under one team account, so every member sees the same dashboard."
       >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <Photo
+            src="/photos/eusahawan-team-dashboard.jpg"
+            alt="Go-eCommerce dashboard showing yearly sales RM2,249.00, yearly expenses RM606.14 and total profit RM1,642.86"
+            caption="Team eUsahawan dashboard, shared by all 8 members."
+            aspect="aspect-[2/1]"
+            fit="contain"
+          />
+          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            {[
+              ["Yearly sales", "RM2,249.00"],
+              ["Yearly expenses", "RM606.14"],
+              ["Total profit", "RM1,642.86"],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-card p-5">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  {k}
+                </dt>
+                <dd className="mt-1 text-2xl font-bold">{v}</dd>
+              </div>
+            ))}
+            <div className="bg-card p-5 text-sm text-muted-foreground">
+              The portal matches this report&apos;s figures.
+            </div>
+          </dl>
+        </div>
+        <h3 className="mb-4 mt-12 text-lg font-bold">Each member&apos;s own login</h3>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m) => (
             <div key={m.slug}>
               <ImageSlot label={`eUsahawan screenshot: ${m.name}`} aspect="aspect-video" />
