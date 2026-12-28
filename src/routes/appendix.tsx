@@ -153,7 +153,7 @@ function AppendixPage() {
         />
       </Section>
 
-      <Section title="Customer and local business feedback" muted>
+      <Section title="Customer feedback" muted>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {instagramPosts
             .filter((p) => p.type === "Customer feedback")
@@ -167,9 +167,6 @@ function AppendixPage() {
                 fit="contain"
               />
             ))}
-          <ImageSlot label="Feedback form results" />
-          <ImageSlot label="Client testimonial (Island Rollers Legacy)" />
-          <ImageSlot label="Feedback from other local businesses" />
         </div>
       </Section>
 
