@@ -22,13 +22,21 @@ function PortfolioPage() {
 
   return (
     <>
-      <section className="bg-muted">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-[240px_1fr]">
+      <section
+        data-dark-hero
+        className="relative -mt-[65px] overflow-hidden bg-[#05070d] text-white"
+      >
+        <div className="pointer-events-none absolute -left-[10%] top-[10%] h-[60vmin] w-[90vmin] rounded-full bg-[#1B2A6B] opacity-70 blur-[130px]" />
+        <div className="pointer-events-none absolute -bottom-[20%] right-[5%] h-[40vmin] w-[60vmin] rounded-full bg-star/15 blur-[120px]" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="film-grain" />
+        </div>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-[calc(65px+7vh)] md:grid-cols-[260px_1fr] md:pb-20">
           {m.photo ? (
             <img
               src={m.photo}
               alt={m.name}
-              className="aspect-[3/4] w-full rounded-3xl object-cover"
+              className="rise aspect-[3/4] w-full rounded-3xl object-cover shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15"
             />
           ) : (
             <ImageSlot label="Photo" aspect="aspect-square" />
@@ -36,19 +44,22 @@ function PortfolioPage() {
           <div>
             <Link
               to="/team"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-white/60 transition hover:text-star"
             >
               <ArrowLeft className="h-4 w-4" /> All members
             </Link>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-primary">
+            <p className="rise mt-6 text-[11px] font-semibold uppercase tracking-[0.5em] text-star">
               Individual e-Portfolio
             </p>
-            <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
+            <h1
+              style={{ animationDelay: "120ms" }}
+              className="rise mt-4 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl"
+            >
               {m.name}
             </h1>
-            <p className="mt-2 text-lg font-semibold">{m.role}</p>
-            <p className="text-sm text-muted-foreground">Student ID: {m.studentId || "—"}</p>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{m.summary}</p>
+            <p className="mt-3 text-lg font-semibold text-star">{m.role}</p>
+            <p className="text-sm text-white/45">Student ID: {m.studentId || "—"}</p>
+            <p className="mt-5 max-w-2xl leading-relaxed text-white/65">{m.summary}</p>
           </div>
         </div>
       </section>

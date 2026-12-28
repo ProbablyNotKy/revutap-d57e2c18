@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { ImageIcon, PencilLine } from "lucide-react";
 
-/** Page banner used at the top of every report page. */
+/**
+ * Dark cinematic page opener used at the top of report pages, matching the full-screen
+ * heroes on Home, Product and Marketing. The header floats over it (data-dark-hero).
+ */
 export function PageHero({
   eyebrow,
   title,
@@ -12,12 +15,32 @@ export function PageHero({
   intro?: ReactNode;
 }) {
   return (
-    <section className="bg-muted">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>
-        <h1 className="mt-3 break-words text-3xl sm:text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
+    <section
+      data-dark-hero
+      className="relative -mt-[65px] flex min-h-[72svh] flex-col justify-end overflow-hidden bg-[#05070d] text-white"
+    >
+      <div className="pointer-events-none absolute -left-[10%] top-[10%] h-[60vmin] w-[90vmin] rounded-full bg-[#1B2A6B] opacity-70 blur-[130px]" />
+      <div className="pointer-events-none absolute -bottom-[20%] right-[5%] h-[40vmin] w-[60vmin] rounded-full bg-star/15 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.7)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="film-grain" />
+      </div>
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-16 pt-[calc(65px+12vh)] md:pb-24">
+        <p className="rise text-[11px] font-semibold uppercase tracking-[0.5em] text-star">
+          {eyebrow}
+        </p>
+        <h1
+          style={{ animationDelay: "120ms" }}
+          className="rise mt-5 max-w-4xl text-balance break-words text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl"
+        >
+          {title}
+        </h1>
+        <div className="draw-x mt-8 h-px w-40 bg-gradient-to-r from-star to-transparent" />
         {intro && (
-          <div className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          <div
+            style={{ animationDelay: "260ms" }}
+            className="rise mt-6 max-w-2xl text-lg leading-relaxed text-white/60"
+          >
             {intro}
           </div>
         )}
@@ -26,7 +49,7 @@ export function PageHero({
   );
 }
 
-/** A titled block of content within a report page. */
+/** A titled block of content within a report page. Fades up as it scrolls into view. */
 export function Section({
   id,
   title,
@@ -41,13 +64,20 @@ export function Section({
   muted?: boolean;
 }) {
   return (
-    <section id={id} className={`scroll-mt-20 py-14 ${muted ? "bg-muted" : ""}`}>
+    <section id={id} className={`scroll-mt-20 py-16 md:py-20 ${muted ? "bg-muted" : ""}`}>
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
-        {intro && (
-          <div className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{intro}</div>
-        )}
-        <div className="mt-8">{children}</div>
+        <div data-reveal>
+          <span className="mb-4 block h-[3px] w-10 rounded-full bg-star" />
+          <h2 className="text-balance text-3xl font-extrabold tracking-tight md:text-4xl">
+            {title}
+          </h2>
+          {intro && (
+            <div className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{intro}</div>
+          )}
+        </div>
+        <div data-reveal className="mt-10">
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -63,7 +93,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-border bg-card p-6 ${className}`}>
+    <div className={`spotlight rounded-2xl border border-border bg-card p-6 ${className}`}>
       {title && <h3 className="text-lg font-bold">{title}</h3>}
       <div
         className={

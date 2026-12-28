@@ -45,7 +45,7 @@ This repository is the team's **report website**. It started as a one-page sales
 - Cost per stand: acrylic RM7.20, NFC sticker RM0.39 (50 pcs bulk for RM19.71), printed insert RM1.00, so RM8.59 total (no packaging). Island Rollers order cost RM429.71 (360 + 19.71 + 50), gross profit RM1,570.29. Marketing cost RM0 (free: calls and personal connections). Software and website RM0 (free, built in-house). No delivery cost is shown (owner's decision). Fixed costs RM52.95 (5 demo stands x RM8.59 = RM42.95, test prints RM10.00; planning figures the owner asked for), so break-even is 2 stands (52.95 / 31.41 = 1.69). Total expenses RM606.14, net profit RM1,642.86. Data in `src/content/costing.ts`; the Financial page calculates margins and statements from it.
 - Quotation terms: RM, no SST, 30-day validity, 50% deposit and balance on delivery, delivery quoted separately.
 - Prospecting: a list of 21 cafes around UMS (1Borneo, Alamesra, Kingfisher, Telipok) for walk-in visits.
-- Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme currently uses the original blue from Lovable).
+- Brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 (the site theme in `src/styles.css` uses these since 28 Dec 2026: navy primary, gold `star`, cream background).
 - Team: 8 members. Founder: Khairul Iznill bin Rusli. Another teammate owns the Team and member portfolio pages (`src/routes/team/`, `src/content/team.ts`); other agents should not edit them unless that teammate asks. Layout note (22 Dec 2026, at the owner's request): the Team page now opens with `TeamHero.tsx` (the member ring); the data still comes only from `src/content/team.ts`, so editing members there updates the ring and the grid together.
 - Start-up capital: RM320 (8 members x RM40), used as opening cash. Closing cash RM1,962.86; balance sheet: cash RM1,962.86 = capital RM320 + retained profit RM1,642.86, no liabilities. Totals are calculated in `src/content/results.ts`.
 
@@ -70,8 +70,8 @@ This repository is the team's **report website**. It started as a one-page sales
 | `/appendix` | `src/routes/appendix.tsx` | Transaction documents, social screenshots and insights, postings, feedback, gallery |
 
 Shared pieces:
-- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links. The header turns transparent over the dark full-screen heroes on Home, Product, Marketing, Achievements and Financial (list in `useOverlayHeader`). On Team the hero is taller (sticky), so it marks its end with `data-dark-hero`.
-- `src/components/site/report.tsx`: `PageHero`, `Section`, `Card`, `DataTable`, and the placeholder components below.
+- `src/components/site/SiteLayout.tsx`: header nav (`navItems`), footer, social links. Every page opens on a dark hero marked `data-dark-hero`; the header floats over it (`useOverlayHeader`) and has a gold scroll-progress line. `useSiteMotion` fades up every `[data-reveal]` element on scroll and moves the gold hover spotlight on `.spotlight` cards. Dark footer with a marquee.
+- `src/components/site/report.tsx`: `PageHero` (dark cinematic opener), `Section` (reveals on scroll), `Card` (gold spotlight), `DataTable`, and the placeholder components below.
 - `src/components/site/Engagement.tsx`: engagement table (the live calculator was removed from Achievements at the owner's request).
 - `src/components/site/Bmc.tsx`: Business Model Canvas.
 - `src/content/team.ts`: members and portfolio text. `src/content/social.ts`: followers, posts and total engagement per platform (rates are calculated automatically).

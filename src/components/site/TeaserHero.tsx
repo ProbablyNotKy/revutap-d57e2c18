@@ -78,7 +78,7 @@ export function TeaserHero() {
   const showCaption = playing && time > 0.4 && time < 3.6;
 
   return (
-    <section
+    <section data-dark-hero
       className="relative -mt-[65px] h-[100svh] min-h-[620px] overflow-hidden bg-black text-white"
       aria-label="RevuTAP teaser"
     >

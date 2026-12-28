@@ -29,7 +29,7 @@ export function ProductHero() {
   });
 
   return (
-    <section
+    <section data-dark-hero
       className="relative -mt-[65px] flex min-h-[100svh] flex-col overflow-hidden bg-[#05070d] text-white"
       aria-label="The RevuTAP stand"
     >

@@ -37,7 +37,7 @@ export function MarketingHero() {
   });
 
   return (
-    <section className="relative -mt-[65px] flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[#05070d] px-5 pb-20 pt-[calc(65px+3vh)] text-white">
+    <section data-dark-hero className="relative -mt-[65px] flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[#05070d] px-5 pb-20 pt-[calc(65px+3vh)] text-white">
       {/* Atmosphere */}
       <div className="pointer-events-none absolute left-1/2 top-[58%] h-[70vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1B2A6B] opacity-60 blur-[130px]" />
       <div className="pointer-events-none absolute left-1/2 top-[60%] h-[40vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-[#F6EBD9]/10 blur-[110px] [animation-duration:5s]" />

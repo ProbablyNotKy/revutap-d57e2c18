@@ -65,27 +65,28 @@
 }
 
 :root {
+  /* RevuTap brand: navy #1B2A6B, gold #F5B800, cream #F6EBD9 */
   --radius: 1rem;
-  --background: oklch(0.995 0.002 250);
-  --foreground: oklch(0.2 0.03 260);
+  --background: oklch(0.988 0.006 85);
+  --foreground: oklch(0.22 0.05 268);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.03 260);
+  --card-foreground: oklch(0.22 0.05 268);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.03 260);
-  --primary: oklch(0.56 0.21 258);
-  --primary-glow: oklch(0.68 0.17 240);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.965 0.01 250);
-  --secondary-foreground: oklch(0.25 0.04 260);
-  --muted: oklch(0.965 0.008 250);
-  --muted-foreground: oklch(0.52 0.03 255);
-  --accent: oklch(0.94 0.04 250);
-  --accent-foreground: oklch(0.4 0.17 258);
+  --popover-foreground: oklch(0.22 0.05 268);
+  --primary: oklch(0.38 0.13 268);
+  --primary-glow: oklch(0.52 0.15 262);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.96 0.015 85);
+  --secondary-foreground: oklch(0.25 0.06 268);
+  --muted: oklch(0.962 0.016 82);
+  --muted-foreground: oklch(0.48 0.035 265);
+  --accent: oklch(0.94 0.055 88);
+  --accent-foreground: oklch(0.3 0.1 268);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.012 250);
-  --input: oklch(0.92 0.012 250);
-  --ring: oklch(0.56 0.21 258);
+  --border: oklch(0.905 0.02 80);
+  --input: oklch(0.905 0.02 80);
+  --ring: oklch(0.38 0.13 268);
   --star: oklch(0.8 0.16 80);
 }
 
@@ -167,4 +168,69 @@ html { scroll-behavior: smooth; }
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Midnight & Gold motion system ---------- */
+::selection { background: oklch(0.8 0.16 80 / 0.35); }
+
+/* Scroll reveal: elements with data-reveal fade up when they enter the screen (SiteLayout). */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js-reveal [data-reveal].in { opacity: 1; transform: none; filter: none; }
+
+/* Gold spotlight that follows the cursor over cards. */
+.spotlight { position: relative; isolation: isolate; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1), box-shadow 0.4s, border-color 0.4s; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), oklch(0.8 0.16 80 / 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+@media (hover: hover) {
+  .spotlight:hover {
+    transform: translateY(-3px);
+    border-color: oklch(0.8 0.16 80 / 0.55);
+    box-shadow: 0 24px 60px -28px oklch(0.38 0.13 268 / 0.45);
+  }
+}
+
+/* Page enter */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in { animation: page-in 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+
+/* Hero text rise (CSS-only, works before hydration) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise { animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+
+/* Gold line that draws in under hero titles */
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.draw-x { transform-origin: left; animation: draw-x 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both; }
+
+/* Endless marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .page-in, .rise, .draw-x, .marquee { animation: none; }
 }

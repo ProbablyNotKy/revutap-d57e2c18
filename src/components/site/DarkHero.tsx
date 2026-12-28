@@ -44,7 +44,7 @@ export function DarkHero({
   });
 
   return (
-    <section className="relative -mt-[65px] flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#05070d] px-6 pb-24 pt-[calc(65px+6vh)] text-white">
+    <section data-dark-hero className="relative -mt-[65px] flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#05070d] px-6 pb-24 pt-[calc(65px+6vh)] text-white">
       {/* Atmosphere */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[75vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1B2A6B] opacity-55 blur-[130px]" />
       <div className="pointer-events-none absolute bottom-[8%] left-1/2 h-[20vmin] w-[70vmin] -translate-x-1/2 rounded-full bg-star/10 blur-[100px]" />
