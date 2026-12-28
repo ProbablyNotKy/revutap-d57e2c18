@@ -10,7 +10,10 @@ export type Member = {
   contributions: { title: string; detail: string }[];
   skills: string[];
   reflection: string;
-  evidence: string[];
+  /** One real challenge this member faced and how they handled it. */
+  challenge: { problem: string; solution: string };
+  /** Key lessons, shown as a list. */
+  learned: string[];
   draft: boolean;
 };
 
@@ -22,7 +25,7 @@ function portfolio(
   role: string,
   summary: string,
   responsibilities: string[],
-  work: Pick<Member, "contributions" | "skills" | "reflection" | "evidence">,
+  work: Pick<Member, "contributions" | "skills" | "reflection" | "challenge" | "learned">,
 ): Member {
   return {
     slug,
@@ -66,11 +69,37 @@ export const team: Member[] = [
           detail:
             "I checked in with operations about the stands and with finance about the deposit and final payment.",
         },
+        {
+          title: "Representing the team",
+          detail:
+            "I spoke for RevuTAP with our first bulk client and at the course expo, and made sure what we promised matched what the team could deliver.",
+        },
+        {
+          title: "Keeping our story consistent",
+          detail:
+            "I checked that our quotation, invoice, social posts and this report all used the same prices, dates and figures.",
+        },
       ],
-      skills: ["Team leadership", "Work planning", "Client communication"],
+      skills: [
+        "Team leadership",
+        "Work planning",
+        "Client communication",
+        "Decision making",
+        "Problem solving",
+      ],
       reflection:
-        "The carnival and the stand delivery were only two days apart. That taught me to ask what each person needed from the rest of us. Next time, I’d work backwards from delivery day and leave more time for testing.",
-      evidence: ["Weekly meeting notes", "Redacted order timeline"],
+        "The carnival and the stand delivery were only two days apart. That taught me to ask what each person needed from the rest of us. Next time, I’d work backwards from delivery day and leave more time for testing.\n\nRunning RevuTAP showed me that a small team can deliver a real order if everyone knows exactly what they own. I want to keep using weekly check-ins and written task lists in my future projects.",
+      challenge: {
+        problem:
+          "The expo on 8 December and the delivery of 50 stands on 10 December landed in the same week, and both needed most of the team.",
+        solution:
+          "I split the week into two tracks: operations focused on assembling and testing stands, while marketing and sales ran the booth. We checked in every evening on WhatsApp so nothing slipped.",
+      },
+      learned: [
+        "A leader's job is mostly removing blockers for others",
+        "Working backwards from a deadline makes the plan realistic",
+        "Clear, written agreements with a client prevent misunderstandings",
+      ],
     },
   ),
   portfolio(
@@ -100,11 +129,37 @@ export const team: Member[] = [
           detail:
             "I helped arrange shifts so everyone knew when to take over and who to look for at the booth.",
         },
+        {
+          title: "Keeping members updated",
+          detail:
+            "I posted short summaries in our WhatsApp group after each meeting so members who missed it knew their tasks.",
+        },
+        {
+          title: "Setting up and packing down",
+          detail:
+            "I helped set up the display at Foyer PPIB in the morning and pack the remaining stock away at the end of the day.",
+        },
       ],
-      skills: ["Scheduling", "Team coordination", "Event preparation"],
+      skills: [
+        "Scheduling",
+        "Team coordination",
+        "Event preparation",
+        "Communication",
+        "Time management",
+      ],
       reflection:
-        "A checklist is only useful if someone knows they’re responsible for each item. For the next carnival, I’d put a name beside every item and check the list with the team the night before.",
-      evidence: ["Weekly task list", "Booth checklist or shift schedule"],
+        "A checklist is only useful if someone knows they’re responsible for each item. For the next carnival, I’d put a name beside every item and check the list with the team the night before.\n\nAs assistant manager I learned to support the manager without stepping on anyone's role. Next time I want to plan shifts a week earlier and share them in one place everyone can see.",
+      challenge: {
+        problem:
+          "Some members had classes during booth hours, so at times the booth was short of people.",
+        solution:
+          "I swapped shifts around everyone's timetables and asked members with free periods to cover the busiest hours.",
+      },
+      learned: [
+        "Following up is as important as planning",
+        "A shared checklist saves time on the day",
+        "Flexible shifts keep a student team running",
+      ],
     },
   ),
   portfolio(
@@ -131,11 +186,36 @@ export const team: Member[] = [
           detail:
             "I compared our RM249 in sales with the RM123.48 we spent on stock and packaging. That left us with RM125.52.",
         },
+        {
+          title: "Costing each stand",
+          detail:
+            "I worked out the cost of one stand (acrylic RM7.20, NFC sticker RM0.39, insert RM1.00), which gave RM8.59 per stand and the margin on each sale.",
+        },
+        {
+          title: "Preparing the statements",
+          detail:
+            "I helped put together the income statement, cash flow and balance sheet so they all tied back to the same sales and expense records.",
+        },
       ],
-      skills: ["Bookkeeping", "Invoicing", "Costing"],
+      skills: [
+        "Bookkeeping",
+        "Invoicing",
+        "Costing",
+        "Financial statements",
+        "Attention to detail",
+      ],
       reflection:
-        "The sticker sales showed me why units matter. We sold 81 stickers in 27 bundles, so I had to use the bundle count when checking the money collected. I’d put the selling unit beside each price from the start.",
-      evidence: ["Redacted invoice or receipt", "Booth sales and cost sheet"],
+        "The sticker sales showed me why units matter. We sold 81 stickers in 27 bundles, so I had to use the bundle count when checking the money collected. I’d put the selling unit beside each price from the start.\n\nFinance felt abstract in class, but tracking real money made it concrete. I now understand why a business needs to separate sales, costs and capital from day one.",
+      challenge: {
+        problem: "We had to pay for materials before the client finished paying for the 50 stands.",
+        solution:
+          "I made sure we asked for a 50% deposit (RM1,000) on the purchase order and recorded the balance (RM1,000) against a separate receipt on delivery.",
+      },
+      learned: [
+        "Every ringgit needs a document behind it",
+        "Deposits protect a small business's cash flow",
+        "Costing per unit makes pricing decisions easier",
+      ],
     },
   ),
   portfolio(
@@ -165,11 +245,37 @@ export const team: Member[] = [
           detail:
             "I compared views across our TikTok posts and recorded the follower counts for both accounts.",
         },
+        {
+          title: "Building the brand look",
+          detail:
+            "I kept our posts in RevuTAP's navy, gold and cream colours so the accounts looked consistent and professional.",
+        },
+        {
+          title: "Promoting the expo",
+          detail:
+            "I planned the booth announcement and price posts so students knew where to find us at Foyer PPIB.",
+        },
       ],
-      skills: ["Content planning", "Copywriting", "Social media reporting"],
+      skills: [
+        "Content planning",
+        "Copywriting",
+        "Social media reporting",
+        "Brand consistency",
+        "Audience research",
+      ],
       reflection:
-        "Our teaser had 2,157 views, the most of the TikTok posts we checked. I still wanted to know how many people went on to ask about a stand. Next time, I’d keep a weekly record of enquiries alongside views.",
-      evidence: ["Campaign calendar or package post", "Instagram Insights or TikTok Analytics"],
+        "Our teaser had 2,157 views, the most of the TikTok posts we checked. I still wanted to know how many people went on to ask about a stand. Next time, I’d keep a weekly record of enquiries alongside views.\n\nMarketing RevuTAP taught me to think about who is watching and what we want them to do next. In future I would add a clear call to action, like a WhatsApp link, to every post.",
+      challenge: {
+        problem:
+          "Business owners are a small audience on Instagram and TikTok, and most of our views came from people who did not follow us.",
+        solution:
+          "I mixed educational posts about Google reviews with clear package offers, so posts were useful to anyone while still speaking to business owners.",
+      },
+      learned: [
+        "Short videos that show the product reach the most people",
+        "Views are not the same as enquiries",
+        "A posting plan keeps the accounts active during busy weeks",
+      ],
     },
   ),
   portfolio(
@@ -196,11 +302,37 @@ export const team: Member[] = [
           detail:
             "I worked on the carnival poster and caption, including the date, Foyer PPIB and our booth number, D20 L.",
         },
+        {
+          title: "Writing captions",
+          detail:
+            "I wrote short captions that explained the tap in one sentence and pointed viewers to our booth or our WhatsApp.",
+        },
+        {
+          title: "Taking booth photos",
+          detail:
+            "I helped capture photos of customers with their goodies at the expo, which we later used for our thank-you posts.",
+        },
       ],
-      skills: ["Video editing", "Product filming", "Poster design"],
+      skills: [
+        "Video editing",
+        "Product filming",
+        "Poster design",
+        "Storytelling",
+        "Caption writing",
+      ],
       reflection:
-        "I found it easier to explain NFC by showing the tap first. If I filmed the demo again, I’d hold the shot on the review form a little longer so people watching without sound could follow along.",
-      evidence: ["Product video or editing timeline", "Carnival poster or caption"],
+        "I found it easier to explain NFC by showing the tap first. If I filmed the demo again, I’d hold the shot on the review form a little longer so people watching without sound could follow along.\n\nI enjoyed turning a technical idea into something people get at a glance. Next time I would plan a shot list before filming so editing is faster.",
+      challenge: {
+        problem:
+          "NFC is hard to explain in words, and many viewers did not understand what the stand did.",
+        solution:
+          "I changed the videos to show a hand tapping the stand and the review form opening on screen within the first few seconds.",
+      },
+      learned: [
+        "Showing beats explaining",
+        "The first seconds decide whether people keep watching",
+        "Good photos at events become content later",
+      ],
     },
   ),
   portfolio(
@@ -227,11 +359,36 @@ export const team: Member[] = [
           detail:
             "I checked the business name, quantity and preferred design with the client before passing the details to operations.",
         },
+        {
+          title: "Handling questions",
+          detail:
+            "I answered owners' common questions: whether customers need an app (no), what happens if NFC is off (use the QR code) and how long setup takes.",
+        },
+        {
+          title: "Serving customers at the booth",
+          detail:
+            "I helped sell stickers, ornaments and squishies at the expo and explained the price change on the ornaments to customers.",
+        },
       ],
-      skills: ["Sales demonstrations", "Customer service", "Order coordination"],
+      skills: [
+        "Sales demonstrations",
+        "Customer service",
+        "Order coordination",
+        "Handling objections",
+        "Active listening",
+      ],
       reflection:
-        "The easiest way for me to explain the stand was to ask where customers usually paid. That gave us a place to picture it in the shop. Next time, I’d let the owner try it on their own phone earlier in the conversation.",
-      evidence: ["Redacted prospect list", "Product demonstration or redacted order notes"],
+        "The easiest way for me to explain the stand was to ask where customers usually paid. That gave us a place to picture it in the shop. Next time, I’d let the owner try it on their own phone earlier in the conversation.\n\nTalking to real business owners made me more confident. I learned that listening to their concerns first made my explanation much more convincing.",
+      challenge: {
+        problem: "Some business owners were unsure about buying from a student company.",
+        solution:
+          "I brought a working demo stand so they could try it themselves, and explained that we issue formal quotations, invoices and receipts like any supplier.",
+      },
+      learned: [
+        "Trust comes before a sale",
+        "Let customers try the product early",
+        "Write down order details and confirm them back",
+      ],
     },
   ),
   portfolio(
@@ -261,11 +418,37 @@ export const team: Member[] = [
           detail:
             "I tested the tap on each stand and checked the count against the order for 50 stands before delivery.",
         },
+        {
+          title: "Using a setup checklist",
+          detail:
+            "I followed a step-by-step checklist for each stand: check the Place ID, write the tag, lock it, then test with a phone.",
+        },
+        {
+          title: "Packing for delivery",
+          detail:
+            "I packed the tested stands carefully so the acrylic and inserts arrived without scratches.",
+        },
       ],
-      skills: ["NFC programming", "Product assembly", "Quality control"],
+      skills: [
+        "NFC programming",
+        "Product assembly",
+        "Quality control",
+        "Process discipline",
+        "Packing and handling",
+      ],
       reflection:
-        "A phone can read a tag even when the link leads to the wrong place. I learned to check the business name on the review form every time. For another bulk order, I’d keep the tested stands on a separate table.",
-      evidence: ["Stand assembly photo", "NFC test or delivery checklist"],
+        "A phone can read a tag even when the link leads to the wrong place. I learned to check the business name on the review form every time. For another bulk order, I’d keep the tested stands on a separate table.\n\nOperations is where promises become real products. I am proud that our order went out tested, and next time I would build in a spare day for testing.",
+      challenge: {
+        problem:
+          "Programming and testing 50 stands by hand took a long time, and one mistake could reach the client.",
+        solution:
+          "I separated untested and tested stands, tested every tag on a phone and checked the business name on the review form before packing.",
+      },
+      learned: [
+        "A checklist turns a fiddly job into a routine",
+        "Test everything before it leaves your hands",
+        "Quality checks are cheaper than fixing mistakes after delivery",
+      ],
     },
   ),
   portfolio(
@@ -295,11 +478,31 @@ export const team: Member[] = [
           detail:
             "I counted the stickers, ornaments and squishies before and after the carnival and helped compare the figures with the sales record.",
         },
+        {
+          title: "Backing up the NFC tag",
+          detail:
+            "I made sure every insert carried a QR code as a backup for phones without NFC or with NFC switched off.",
+        },
+        {
+          title: "Helping with stock at the booth",
+          detail:
+            "I helped restock the display during the expo and kept the leftover items together for future events.",
+        },
       ],
-      skills: ["QR code setup", "Product testing", "Stock control"],
+      skills: ["QR code setup", "Product testing", "Stock control", "Record keeping", "Teamwork"],
       reflection:
-        "Counting stickers took more care than I expected because we bought them by the piece and sold them in bundles of three. Next time, I’d record both pieces and bundles on the stock sheet so the closing count is easier to check.",
-      evidence: ["Printed QR code test", "Opening and closing stock sheet"],
+        "Counting stickers took more care than I expected because we bought them by the piece and sold them in bundles of three. Next time, I’d record both pieces and bundles on the stock sheet so the closing count is easier to check.\n\nSupporting operations showed me how many small checks go into one finished stand. I would like to keep improving how we record stock so it is quicker at the next event.",
+      challenge: {
+        problem:
+          "Stickers were bought by the piece but sold in bundles of three, which made counts confusing.",
+        solution:
+          "I recorded both pieces and bundles on the stock sheet so our closing count could be checked against the sales record.",
+      },
+      learned: [
+        "Always have a backup for technology",
+        "Units matter when counting stock",
+        "Small details make a product feel finished",
+      ],
     },
   ),
 ];

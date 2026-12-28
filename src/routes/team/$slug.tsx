@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, Lightbulb } from "lucide-react";
 import { Card, ImageSlot, Section, Todo } from "@/components/site/report";
 import { getMember, team } from "@/content/team";
 
@@ -79,24 +79,44 @@ function PortfolioPage() {
       </Section>
 
       <Section title="What I did" muted>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {!m.contributions.length && (
-            <Todo>Add personal contributions and supporting evidence.</Todo>
-          )}
+        <div className="grid gap-6 md:grid-cols-2">
+          {!m.contributions.length && <Todo>Add personal contributions.</Todo>}
           {m.contributions.map((c) => (
-            <Card key={c.title} title={c.title}>
+            <Card
+              key={c.title}
+              title={c.title}
+              className="md:[&:last-child:nth-child(odd)]:col-span-2"
+            >
               {c.detail}
             </Card>
           ))}
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {m.evidence.map((label) => (
-            <ImageSlot key={label} label={label} />
-          ))}
+      </Section>
+
+      <Section title="A challenge I faced">
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-destructive" /> The problem
+              </span>
+            }
+          >
+            {m.challenge.problem}
+          </Card>
+          <Card
+            title={
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-primary" /> How I handled it
+              </span>
+            }
+          >
+            {m.challenge.solution}
+          </Card>
         </div>
       </Section>
 
-      <Section title="Skills gained">
+      <Section title="Skills gained and lessons learned" muted>
         <div className="flex flex-wrap gap-3">
           {!m.skills.length && <Todo>Add skills developed during the project.</Todo>}
           {m.skills.map((s) => (
@@ -108,10 +128,20 @@ function PortfolioPage() {
             </span>
           ))}
         </div>
+        <ul className="mt-8 grid gap-3 md:grid-cols-3">
+          {m.learned.map((l) => (
+            <li
+              key={l}
+              className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
+            >
+              <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-star" /> {l}
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section title="My reflection" muted>
-        <blockquote className="border-l-4 border-primary pl-5 text-lg leading-relaxed text-muted-foreground">
+      <Section title="My reflection">
+        <blockquote className="whitespace-pre-line border-l-4 border-star pl-5 text-lg leading-relaxed text-muted-foreground">
           {m.reflection || "Personal reflection pending."}
         </blockquote>
         <div className="mt-10">
