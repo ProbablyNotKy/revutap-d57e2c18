@@ -12,7 +12,7 @@ import {
   Link2,
   Layers,
 } from "lucide-react";
-import { Card, ImageSlot, Section } from "@/components/site/report";
+import { Card, Section } from "@/components/site/report";
 import { ProductHero } from "@/components/site/ProductHero";
 import { EMAIL } from "@/components/site/SiteLayout";
 import { BusinessModelCanvas } from "@/components/site/Bmc";
@@ -103,12 +103,11 @@ function ProductPage() {
             </Card>
           ))}
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <ImageSlot label="Product photo: stand on a counter" />
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           <img
             src="/product/stand-black.jpg"
             srcSet="/product/stand-black-480.jpg 480w, /product/stand-black-800.jpg 800w, /product/stand-black-1200.jpg 1200w, /product/stand-black.jpg 1920w"
-            sizes="(min-width: 768px) 33vw, 92vw"
+            sizes="(min-width: 768px) 50vw, 92vw"
             alt="RevuTAP acrylic stand with the black insert, showing the Google review QR code and tap prompt"
             loading="lazy"
             decoding="async"
@@ -117,7 +116,7 @@ function ProductPage() {
           <img
             src="/product/stand-white.jpg"
             srcSet="/product/stand-white-480.jpg 480w, /product/stand-white-800.jpg 800w, /product/stand-white-1200.jpg 1200w, /product/stand-white.jpg 1920w"
-            sizes="(min-width: 768px) 33vw, 92vw"
+            sizes="(min-width: 768px) 50vw, 92vw"
             alt="RevuTAP acrylic stand with the white insert, showing the Google review QR code and tap prompt"
             loading="lazy"
             decoding="async"
