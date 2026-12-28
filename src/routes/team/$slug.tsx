@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Lightbulb } from "lucide-react";
-import { Card, ImageSlot, Section, Todo } from "@/components/site/report";
+import { Card, ImageSlot, Photo, Section, Todo } from "@/components/site/report";
 import { getMember, team } from "@/content/team";
 
 export const Route = createFileRoute("/team/$slug")({
@@ -140,7 +140,19 @@ function PortfolioPage() {
         </ul>
       </Section>
 
-      <Section title="My reflection">
+      <Section title="eUsahawan portal">
+        <div className="max-w-3xl">
+          <Photo
+            src="/photos/eusahawan-team-dashboard.jpg"
+            alt="Go-eCommerce dashboard showing yearly sales RM2,249.00, yearly expenses RM606.14 and total profit RM1,642.86"
+            caption="Dashboard from one member's account. All 8 of us entered the same team figures in our own accounts, so each dashboard shows the same totals."
+            aspect="aspect-[2/1]"
+            fit="contain"
+          />
+        </div>
+      </Section>
+
+      <Section title="My reflection" muted>
         <blockquote className="whitespace-pre-line border-l-4 border-star pl-5 text-lg leading-relaxed text-muted-foreground">
           {m.reflection || "Personal reflection pending."}
         </blockquote>
