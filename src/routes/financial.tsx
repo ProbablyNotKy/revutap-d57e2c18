@@ -242,13 +242,13 @@ function FinancialPage() {
       <Section
         title="eUsahawan portal"
         muted
-        intro="Our sales and expenses are recorded in the eUsahawan (Go-eCommerce) portal under one team account, so every member sees the same dashboard."
+        intro="Each member has their own eUsahawan (Go-eCommerce) account, and we all entered the same team sales and expenses, so every member's dashboard shows the same figures."
       >
         <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
           <Photo
             src="/photos/eusahawan-team-dashboard.jpg"
             alt="Go-eCommerce dashboard showing yearly sales RM2,249.00, yearly expenses RM606.14 and total profit RM1,642.86"
-            caption="Team eUsahawan dashboard, shared by all 8 members."
+            caption="eUsahawan dashboard from one member's account. Every member recorded the same team figures."
             aspect="aspect-[2/1]"
             fit="contain"
           />
@@ -270,7 +270,7 @@ function FinancialPage() {
             </div>
           </dl>
         </div>
-        <h3 className="mb-4 mt-12 text-lg font-bold">Each member&apos;s own login</h3>
+        <h3 className="mb-4 mt-12 text-lg font-bold">Each member&apos;s dashboard</h3>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m) => (
             <div key={m.slug}>
